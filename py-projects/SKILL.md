@@ -23,7 +23,7 @@ description: Conventions for creating, structuring, and maintaining Python proje
   ```
 
   `hatch version` updates `_version.py` and prints the old and new versions; `uv lock` syncs the project's version in `uv.lock`. Neither touches git.
-- Commit, merge, tag, and push as described in `git-release`. Don't tag; CI does.
+- Commit, merge, tag, and push as described in `git-workflow`. Don't tag; CI does.
 
 ## Templates
 

@@ -1,14 +1,29 @@
 ---
 name: git-workflow
-description: Branch, merge, and push strategy for repositories the user authors. Use whenever committing, finishing, or pushing work (features, fixes, docs, refactors) in a repo the user owns. Not for repos owned by others, where you follow their contribution rules.
+description: How to commit, branch, merge, push, bump versions and release for this user, including the identity to commit under. Use whenever creating a git commit in any repository, when finishing or pushing work (features, fixes, docs, refactors), and when the user says bump, release, cut a version, or ship a new version. The branching and release rules apply only to repos the user authors; in repos owned by others, follow their contribution rules.
 ---
 
 # Git Workflow
 
 ## Which repos
 
-- Applies to repos the user authored: remote owner is `1npo`, or `pyproject.toml`/package metadata lists them as author. Commits are made as Claude (see `git-commit`), so don't judge authorship from `git log`.
-- Elsewhere (forks, other people's projects), follow that project's conventions instead.
+- [Commits](#commits) applies in every repository.
+- [Strategy](#strategy), [Finishing](#finishing-commit-this--ship-it) and [Bump and release](#bump-and-release) apply to repos the user authored: remote owner is `1npo`, or `pyproject.toml`/package metadata lists them as author. Commits are made as Claude, so don't judge authorship from `git log`.
+- Elsewhere (forks, other people's projects), follow that project's conventions for branching, merging and releasing instead.
+
+## Commits
+
+- Author and commit as Claude, never under the user's git identity.
+- Set the identity per command; never change the repo's or the global git config:
+
+  ```sh
+  git -c user.name="Claude Opus 5.5" -c user.email="noreply@anthropic.com" commit ...
+  ```
+
+  Use the name of the model actually running if it isn't Opus 5.5.
+- After committing, confirm with `git log -1 --format='%an <%ae> | %cn <%ce>'`.
+- Don't rewrite already-pushed commits that were made under the user's name.
+- Keep any attribution trailer the session requires (e.g. `Co-Authored-By:`).
 
 ## Strategy
 
@@ -19,11 +34,34 @@ description: Branch, merge, and push strategy for repositories the user authors.
 
 ## Finishing ("commit this" / "ship it")
 
-1. Commit on the branch (see `git-commit`).
+1. Commit on the branch (see [Commits](#commits)).
 2. Switch to `main` and merge the branch with `git merge --no-ff <branch>`, so the branch stays visible in history.
 3. Push `main` to the remote: `git push origin main`.
 4. Delete the merged branch locally (`git branch -d`), and on the remote if it was ever pushed.
 
 - If there's no remote, stop after the merge and say so.
 - Stop and ask on merge conflicts or failing tests; don't resolve by guessing.
-- A version bump + release follows the same path; see `git-release`.
+- A version bump + release follows the same path; see [Bump and release](#bump-and-release).
+
+## Bump and release
+
+Bumping triggers a release, which CI performs on push to `main`.
+
+- Versions are SemVer (`MAJOR.MINOR.PATCH`). If the user doesn't say which part, infer it from the changes since the last tag (breaking -> major, feature -> minor, fix/docs -> patch) and state your choice.
+- Use the language-specific bump tool; never hand-edit version strings. Find it in the `<lang>-projects` skill (Python: `py-projects`). If the language has no tool there yet, say so and ask rather than improvising.
+- Claude never creates release tags. CI tags and publishes when a push to `main` contains a new version. A bump is therefore a release, and merging it to `main` is what triggers it.
+
+### Steps
+
+1. Make sure the work to release is merged to `main`, the tree is clean, and tests pass.
+2. Create a branch `chore/release-X.Y.Z` from `main`.
+3. Run the bump tool on that branch. It edits the version file(s) (and lockfile) and prints the new version.
+4. Commit as `Bump version to X.Y.Z` (see [Commits](#commits)).
+5. Merge into `main` with `--no-ff` and push `main`, as in [Finishing](#finishing-commit-this--ship-it).
+6. Report the new version, and that CI will tag `vX.Y.Z` and publish. Check with `git ls-remote --tags origin vX.Y.Z` if asked.
+
+### CI
+
+- The release workflow (`release.yaml` in `py-projects/templates/.github/workflows/`) runs the test workflow, then tags `vX.Y.Z` if that tag doesn't exist yet, then publishes.
+- Publishing is currently a no-op echo. PyPI (public apps) and a self-hosted Gitea (private apps) are planned.
+- If a repo has no release workflow, say so instead of tagging locally; offer to add it from the template.
