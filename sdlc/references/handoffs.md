@@ -1,0 +1,45 @@
+# Phases and handoffs
+
+How work moves from one session to the next.
+
+## Fresh sessions
+
+Planning always happens in a new session. This tests whether the docs stand on their own. If the planner finds a decision missing or contradictory, it asks you and, with your approval, fixes the doc where the answer belongs, instead of guessing or putting the answer in a prompt.
+
+## Priming prompts
+
+Every phase ends with a priming prompt ([template](../assets/handoff-prompt.md)):
+
+- **one sentence**, ready to copy and paste, that names the phase and the file holding it;
+- with the **model** for that next phase and why ([model-policy.md](model-policy.md)).
+
+You select the model when you start the session. Naming it doesn't switch it.
+
+- A blocked or incomplete phase hands off **the same work**, not the next phase.
+- The last phase says no further prompt is needed.
+- A change that needs no work folder is finished in the session that starts it, so it has no handoff.
+
+## What goes in the file, not the prompt
+
+The file the sentence points to holds what to read, the goal, the current state, how to verify and the open issues.
+
+It also holds any team exceptions that apply ([team-processes.md](team-processes.md)), so a new session doesn't depend on a stored project record. If no file can hold this information, it goes in the prompt after the sentence.
+
+## Plans split into phases
+
+A plan with more than one build session is written so that the one sentence is enough to start any of them.
+
+- Give each phase its own heading, `## Session <n>: <title>`, and use the same name everywhere.
+- Make each phase section self-contained:
+  - what to read first, and which skills to load;
+  - numbered steps, with any order that matters;
+  - the deliverables, and how each is checked;
+  - the cut line: what to drop or defer if the session runs out of room;
+  - the acceptance criteria;
+  - the branch and release steps.
+- Write it as ordinary plan text, not as a block to paste. Don't create separate prompt files or clipboard scripts.
+- Put anything every phase shares, such as conventions and constraints, once near the top, and have each phase read it.
+- Each phase starts by checking what earlier phases recorded or cut (git log, changelog, the plan) and picks up work moved to it.
+- Each phase writes its results (decisions, deviations, what was cut) back into the plan under its heading.
+
+Any request to write such a plan asks for this layout, either in the sentence or in the file it points to.
