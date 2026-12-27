@@ -1,4 +1,4 @@
-# The SDLC
+# The Agentic SDLC
 
 How you build and look after software, in any project, personal or professional. In these documents "you" is the person who owns the process, and "the agent" is whatever carries it out with you.
 

@@ -1,19 +1,24 @@
 # skills
 
-My agent skills for [Claude Code](https://code.claude.com/docs). Their core is my software lifecycle (the **SDLC**): the stages a change goes through, what I approve at each one and how the agent carries it out. The other skills cover how I like git, documentation and particular languages handled.
+My suite of agent skills.
+
+The core is a set of skills that define my agent-assisted software development workflow (**agentic SDLC**). I use these at each stage of the agentic SDLC to define, plan, build, review, release, and maintain changes to my projects.
+
+The other skills provide useful reusable tools, or enforce my preferences on things like git workflows, documentation, testing, and language-specific project setups.
 
 > [!IMPORTANT]
-> **Start with [The SDLC](sdlc/references/sdlc.md).** It defines the stages, principles and structure that the skills are built around.
-
-```text
-   ┌──→ Define → Plan → Build → Review → Release ──┐
-   │                                               │
-   └─────────────────  Maintain  ←─────────────────┘
-```
+> **Read [The Agentic SDLC](sdlc/references/sdlc.md) document first.** It describes the workflow
+> that these skills support.
+>
+> ```text
+>    ┌──→ Define → Plan → Build → Review → Release ──┐
+>    │                                               │
+>    └─────────────────  Maintain  ←─────────────────┘
+> ```
 
 ## Skills
 
-### SDLC (the core)
+### Agentic SDLC
 
 | Stage | Skill | What it does |
 |---|---|---|
@@ -30,7 +35,7 @@ My agent skills for [Claude Code](https://code.claude.com/docs). Their core is m
 
 Only you can start `sdlc-release`, `sdlc-health-check` and `sdlc-explore`; the agent can start the others.
 
-### Supporting
+### Other
 
 | Skill | What it does |
 |---|---|
@@ -39,12 +44,6 @@ Only you can start `sdlc-release`, `sdlc-health-check` and `sdlc-explore`; the a
 | [`py-projects`](py-projects/SKILL.md) | Conventions for Python projects. |
 | [`py-unit-tests`](py-unit-tests/SKILL.md) | How to write and run Python unit tests. |
 | [`c-projects`](c-projects/SKILL.md) | Conventions for C projects, including Pebble apps. |
-
-## Built to outlast model upgrades
-
-Rich Sutton's [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) is that general methods that make use of more computation end up beating methods built on what people think they know. As models improve, much of the harness around them, including some skills, will become obsolete.
-
-Most of these skills try to be resistant to that. They should mostly stay relevant because they are primarily about my workflow and preferences: what I want to approve, how I want work recorded and handed over, and how I like things done. A better model still has to be told those.
 
 ## Usage
 
@@ -67,15 +66,9 @@ ln -s ~/.agents/skills ~/.claude/skills   # only if ~/.claude/skills doesn't exi
 
 The skills follow the [Agent Skills specification](https://agentskills.io/specification).
 
-## Goals and status
-
-These record how I work, so expect opinions rather than general-purpose defaults. Fork and adapt them.
-
-Status: active, a solo personal project. **Note (2026-12-27):** the SDLC skills are new and have mostly been tried on throwaway projects. Parts of `py-projects` and `c-projects` are still TODO.
-
 ## Documentation
 
-- [The SDLC](sdlc/references/sdlc.md): stages, principles and the split between documents and skills
+- [The Agentic SDLC](sdlc/references/sdlc.md): stages, principles and the split between documents and skills
 - [SDLC index](sdlc/README.md): every SDLC document and template
 - [Project documentation standard](sdlc/references/project-documentation.md): what goes in a project's `docs/`
 - [Handoffs](sdlc/references/handoffs.md): fresh sessions and priming prompts
@@ -83,11 +76,10 @@ Status: active, a solo personal project. **Note (2026-12-27):** the SDLC skills 
 
 ## Acknowledgements
 
-Thank you to [Matt Pocock](https://github.com/mattpocock), whose [skills](https://github.com/mattpocock/skills) gave me three starting points:
-
-- `grilling`, now the [interview technique](sdlc/references/grilling.md)
-- `codebase-design`, now the [vocabulary](sdlc/references/vocabulary.md), [design principles](sdlc/references/design-principles.md) and [design it twice](sdlc-define/references/design-it-twice.md)
-- [`domain-modeling`](domain-modeling/SKILL.md), still its own skill
+- Thank you to [Matt Pocock](https://github.com/mattpocock), whose [skills](https://github.com/mattpocock/skills) gave me three starting points:
+  - `grilling`, now the [interview technique](sdlc/references/grilling.md)
+  - `codebase-design`, now the [vocabulary](sdlc/references/vocabulary.md), [design principles](sdlc/references/design-principles.md) and [design it twice](sdlc-define/references/design-it-twice.md)
+  - [`domain-modeling`](domain-modeling/SKILL.md), still its own skill
 
 ## License
 
