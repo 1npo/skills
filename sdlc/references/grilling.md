@@ -28,11 +28,11 @@ A question that depends on another question still open belongs in a later round.
 [RECOMMENDATION] 2. <the recommended answer>
 ```
 
-Word each question so that "yes" accepts the recommendation.
+Word each question so that "yes" accepts the recommendation. A question on a major decision has no recommendation line at first (see below).
 
 ## Your leaning comes first
 
-On a [major decision](vocabulary.md), **you state your leaning before seeing a recommendation**. This applies in every interview and in design comparisons. You may answer "no leaning"; you then get the tradeoffs explained first, and the recommendation after.
+On a [major decision](vocabulary.md), **you state your leaning before seeing a recommendation**. This applies in every interview and in design comparisons, except that step 3.2 of Define (the `sdlc-define` skill) sets which decisions get it in Define's Design part. You may answer "no leaning"; you then get the tradeoffs explained first, and the recommendation after.
 
 ## Facts and decisions
 

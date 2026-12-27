@@ -105,13 +105,13 @@ Grill each requirement for testability:
 | 3.15 Update documentation | Finalize `design.md` and update the living docs and index | - | Yes, affected docs | Yes |
 | 3.16 Set project rules | Propose documentation and change rules for `CLAUDE.md` or `AGENTS.md` | - | If adopted rules are missing | If rules are missing or need updating |
 
-Major findings send you back to the relevant design step. A changed design gets another understanding check where needed. After step 3.13, adding or changing an interface, module dependency or data ownership, even to fill a gap, stops for your approval again before the docs record it as approved. ADRs may be drafted during design; the project documentation standard says when one becomes accepted.
+Major findings send you back to the relevant design step. A changed design gets another understanding check where needed. After step 3.13, filling a gap with a new or changed interface, dependency or data ownership counts as a change under the change protocol. ADRs may be drafted during design; the project documentation standard says when one becomes accepted.
 
 **Light escalates to Full** when the work needs a new module or changes module responsibilities or data ownership. A change to an existing interface can stay Light, but still needs approval.
 
 ### Your leaning comes first
 
-On a major decision, **you state your leaning before seeing a recommendation**, as `sdlc`'s grilling technique describes. Step 3.2 says which decisions get this treatment in Design.
+The rule is in `sdlc`'s grilling technique. Step 3.2 says which decisions get it in Design.
 
 Compare alternatives against the same ranked quality attributes and constraints.
 
