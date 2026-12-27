@@ -10,7 +10,7 @@ The version or branch you name. Otherwise the current branch, or what is on `mai
 
 ## Steps
 
-1. **Check for unreviewed work.** Work from a work folder has passed Review when its `design.md` is Done; look at every work folder that the released commits touch, or whose plan names a released branch. If any of what would be released hasn't, warn loudly, say which work and what is unchecked, and **ask you to confirm a second time**. Changes without a work folder release normally.
+1. **Check for unreviewed work** in everything that would be released, and warn as `git-workflow` describes.
 2. **Show the version and what will be merged**, then carry straight on without waiting.
 3. **Merge, bump and push.** Merge the work into `main`, run the tests, bump the version, and push `main` once the bump is merged.
 4. **Watch CI/CD** until it finishes.
