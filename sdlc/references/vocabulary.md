@@ -53,4 +53,4 @@ Interfaces aren't only functions. They include HTTP endpoints, CLI commands, eve
 
 ---
 
-Parts of this file are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see [LICENSE](../LICENSE)).
+Parts of this file are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).

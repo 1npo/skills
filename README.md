@@ -81,6 +81,14 @@ Status: active, a solo personal project. **Note (2026-12-27):** the SDLC skills 
 - [Handoffs](sdlc/references/handoffs.md): fresh sessions and priming prompts
 - [Model policy](sdlc/references/model-policy.md): which model to use when
 
+## Acknowledgements
+
+Thank you to [Matt Pocock](https://github.com/mattpocock), whose [skills](https://github.com/mattpocock/skills) gave me three starting points:
+
+- `grilling`, now the [interview technique](sdlc/references/grilling.md)
+- `codebase-design`, now the [vocabulary](sdlc/references/vocabulary.md), [design principles](sdlc/references/design-principles.md) and [design it twice](sdlc-define/references/design-it-twice.md)
+- [`domain-modeling`](domain-modeling/SKILL.md), still its own skill
+
 ## License
 
-MIT. See [LICENSE](LICENSE). Some skills adapt text from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT); their folders carry that license.
+MIT. See [LICENSE](LICENSE). Text adapted from Matt Pocock's skills is under [their MIT license](LICENSE-mattpocock).

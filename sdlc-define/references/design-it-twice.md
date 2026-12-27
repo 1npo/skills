@@ -44,4 +44,4 @@ Then recommend the strongest design and say why. Propose a hybrid if parts combi
 
 ---
 
-Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see [LICENSE](../LICENSE)).
+Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).

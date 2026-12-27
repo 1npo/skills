@@ -45,4 +45,4 @@ The interview is complete when the frontier is empty: every branch visited, ever
 
 ---
 
-Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see [LICENSE](../LICENSE)).
+Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
