@@ -7,9 +7,11 @@ description: How to write and maintain a project's documentation - README, user 
 
 This file holds the rules for every document. Before writing or changing one of the documents below, also read its instructions, linked in the last column. Read only the ones you need.
 
-## Required documents
+## Which documents a project needs
 
-Every project has all four. Create them at project start, not "later".
+Every project has a README and a license. Create them at project start, not "later".
+
+The two guides depend on the project. Add a user guide when people use it and need more than the README can hold, and a developer guide when maintaining it takes more than the README can hold. Once a guide is needed, write it then, not "later". If the user says a guide isn't needed, don't propose it again; a project that follows the SDLC records that as the `sdlc` project documentation standard says.
 
 | Document | Location | Audience | Instructions |
 |---|---|---|---|
@@ -19,7 +21,7 @@ Every project has all four. Create them at project start, not "later".
 | License | `LICENSE` (repo root) | Anyone reusing the code | see [License](#license) |
 
 - Add other documents (changelog, contributing, ADRs) only when they have a real purpose. Don't create empty placeholders. A `CONTRIBUTING.md` is a few lines pointing to the developer guide. If the project archives old plans, say in the archive that they are history, not guidance.
-- Where a language ecosystem has its own conventional doc tooling or location, follow it in addition to these, not instead of them. The files above still exist. See the relevant language skill.
+- Where a language ecosystem has its own conventional doc tooling or location, follow it in addition to these, not instead of them. The files the project needs still exist. See the relevant language skill.
 
 ## License
 
@@ -34,7 +36,7 @@ Every project has all four. Create them at project start, not "later".
 The bar: a reader who has never seen the project finds the answer quickly, understands it on the first read, and can act on it without asking anyone.
 
 - **Keep it in sync.** A change that alters behavior, options, setup, architecture, or workflow updates the affected docs in the same change. Docs that are out of date are bugs. Before finishing any task, ask which docs it touches.
-- **One source of truth.** State each fact in one place and link to it from elsewhere. The README links to the guides; it doesn't duplicate them. A one-line summary with a link is fine, and so is repeating a command so that a recipe works on its own. Each guide opens with one sentence on what it covers, then a link to the other guide for readers in the wrong place.
+- **One source of truth.** State each fact in one place and link to it from elsewhere. The README links to the guides; it doesn't duplicate them. A one-line summary with a link is fine, and so is repeating a command so that a recipe works on its own. Each guide opens with one sentence on what it covers, then, if there is another guide, a link to it for readers in the wrong place.
 - **Concise.** Cut filler, history, and marketing. Prefer a table, list, or command over a paragraph.
 - **Show, don't describe.** Prefer a runnable command or example with its expected output over prose about it.
 - **Verified.** Commands and examples must work as written. Run them (or the closest equivalent) before documenting them. Take flags, defaults, paths, env vars and error messages from the code or from real output, and copy messages word for word. Never invent any of these, or a number, or a reason for a decision: ask, or leave it out.

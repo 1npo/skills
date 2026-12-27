@@ -1,6 +1,6 @@
 # Developer Guide
 
-Everything a developer needs to maintain the project, from clone to release. Every project has one.
+Everything a developer needs to maintain the project, from clone to release.
 
 ## Standard
 
