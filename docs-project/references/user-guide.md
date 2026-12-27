@@ -1,6 +1,6 @@
 # User Guide
 
-A comprehensive, always-current reference and tutorial for people who *use* the project (not those who modify it). Every project has one.
+A comprehensive, always-current reference and tutorial for people who *use* the project (not those who modify it).
 
 ## Currency rule
 

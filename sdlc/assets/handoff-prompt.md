@@ -1,5 +1,5 @@
 Model: <model>, <effort> (<why this phase needs it>)
 
 ```text
-<One sentence that names the phase and the file holding it.>
+/<next stage's command> <what it acts on, and which session or phase>
 ```

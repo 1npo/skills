@@ -35,17 +35,26 @@ description: How to commit, branch, merge, push, bump versions and release for t
 ## Finishing ("commit this" / "ship it")
 
 1. Commit on the branch (see [Commits](#commits)).
-2. Switch to `main` and merge the branch with `git merge --no-ff <branch>`, so the branch stays visible in history.
-3. Push `main` to the remote: `git push origin main`.
-4. Delete the merged branch locally (`git branch -d`), and on the remote if it was ever pushed.
+2. Check for [unreviewed work](#unreviewed-work).
+3. Switch to `main` and merge the branch with `git merge --no-ff <branch>`, so the branch stays visible in history.
+4. Push `main` to the remote: `git push origin main`.
+5. Delete the merged branch locally (`git branch -d`), and on the remote if it was ever pushed.
 
 - If there's no remote, stop after the merge and say so.
-- Stop and ask on merge conflicts or failing tests; don't resolve by guessing.
+- Stop and ask on merge conflicts, or tests that fail before the push; don't resolve by guessing.
 - A version bump + release follows the same path; see [Bump and release](#bump-and-release).
+
+### Unreviewed work
+
+Work from a `docs/work/` folder has passed review when that folder's `design.md` is Done. Before merging or releasing, check every work folder that the commits concerned touch, or whose `plan.md` names one of the branches.
+
+If any isn't Done, warn loudly, say which work and what is unchecked, and ask the user to confirm a second time, even though they already asked to ship or release. End your turn there, and carry on only after a clear yes to that warning. Changes without a work folder need no check.
 
 ## Bump and release
 
 Bumping triggers a release, which CI performs on push to `main`.
+
+`/sdlc-release` runs a release: these steps, plus following CI until the release is published. Only the user can start it, so when they ask to bump, release or cut a version without it, tell them to type it.
 
 - Versions are SemVer (`MAJOR.MINOR.PATCH`). If the user doesn't say which part, infer it from the changes since the last tag (breaking -> major, feature -> minor, fix/docs -> patch) and state your choice.
 - Use the language-specific bump tool; never hand-edit version strings. Find it in the `<lang>-projects` skill (Python: `py-projects`). If the language has no tool there yet, say so and ask rather than improvising.
@@ -58,7 +67,7 @@ Bumping triggers a release, which CI performs on push to `main`.
 3. Run the bump tool on that branch. It edits the version file(s) (and lockfile) and prints the new version.
 4. Commit as `Bump version to X.Y.Z` (see [Commits](#commits)).
 5. Merge into `main` with `--no-ff` and push `main`, as in [Finishing](#finishing-commit-this--ship-it).
-6. Report the new version, and that CI will tag `vX.Y.Z` and publish. Check with `git ls-remote --tags origin vX.Y.Z` if asked.
+6. Report the new version, and that CI will tag `vX.Y.Z` and publish. Check with `git ls-remote --tags origin vX.Y.Z` if asked, and always in `/sdlc-release`.
 
 ### CI
 

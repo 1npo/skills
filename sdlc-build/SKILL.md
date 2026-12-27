@@ -1,0 +1,28 @@
+---
+name: sdlc-build
+description: Carry out one or more sessions of an approved plan.md, with tests, docs kept in step and commits on a branch. Use when asked to build a session or slice of a plan in docs/work/. Not for changes without an approved plan, which start with sdlc-define, or for reviewing finished work.
+---
+
+# Build
+
+The procedure is [build.md](references/build.md). This file says how you carry it out.
+
+## Before anything else
+
+1. Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and name it.
+2. Read [build.md](references/build.md) in full, and `sdlc`'s team processes (if one applies), lifecycle, change protocol, design principles, project documentation standard, handoffs, model policy and handoff template.
+3. If this file, `build.md` or an `sdlc` document disagree, **stop** and report both passages.
+
+## Running the procedure
+
+- Load the skills the session's section names, the language and testing skills that apply, and `docs-project` when the README or guides change. Commit following `git-workflow`.
+- For a session that needs its own worktree, reuse the one it already has, or create it with `git worktree add -b <branch> <path> <work branch>`, outside the main working tree.
+- At "how far to go", end your turn and wait.
+- Switch to the session's branch before changing any file. If you can't, stop and say so.
+- When something needs approval, end your turn and say what is waiting on the user.
+
+## Several sessions
+
+- Give each parallel session its own subagent: the plan and design paths, its session number, its worktree and branch, the skills to load (including `sdlc` and `git-workflow`), the documents step 2 lists and `build.md`. Use the model and effort the approved plan names.
+- A subagent can't ask the user anything. Tell it to commit what is safe, stop and return the question. Ask it yourself once the independent sessions have finished.
+- Check each branch's results yourself before combining. Remove the worktrees of finished sessions, and keep those of waiting ones.

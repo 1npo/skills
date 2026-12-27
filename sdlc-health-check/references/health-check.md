@@ -1,0 +1,66 @@
+# Health check
+
+A health check looks for documentation gaps, drift between docs and code, and other departures from the standard. It works across the whole lifecycle and isn't a stage.
+
+The shared rules it uses are in the `sdlc` skill: its vocabulary, design principles, project documentation standard, change protocol, team processes, handoffs and templates. Team processes apply first.
+
+## Scope and standard
+
+One run covers one repository: source, tests, project metadata, lockfiles, CI/CD and all documentation.
+
+It judges them against the SDLC skills, `docs-project`, `git-workflow` and the language skill, using the same standard files as the stages do. It reports every real gap however it arose, including a requirement added to the standard after the project was set up.
+
+## Checks
+
+| Check | What it looks at | Judged against |
+|---|---|---|
+| README and license | README, license file and license metadata | `docs-project` |
+| Guides | User and developer guides, and what they describe | `docs-project` |
+| Docs layout and index | `docs/` and its index | `sdlc` |
+| Product and language | PRD, glossary and ADRs, against the code | `sdlc`, `sdlc-define` |
+| Architecture | Architecture and module docs, against the code | `sdlc` |
+| Records | Work folders, change requests and incident records | `sdlc`, `sdlc-define`, `sdlc-plan`, `sdlc-maintain` |
+| Tests | Tests, and the behavior they should cover | `sdlc`, the language skill |
+| Code | Source and its conventions | `sdlc`, the language skill |
+| Metadata and versions | Manifests, lockfiles and version files | the language skill, `git-workflow` |
+| CI/CD and release | Pipelines and release automation | the language skill, `git-workflow`, `sdlc-release` |
+| Git practice | Branches and commits | `git-workflow` |
+| Agent instructions | `CLAUDE.md` or `AGENTS.md` | `sdlc` |
+| Unattended operation | Anything that runs without someone watching | the advice below |
+
+Add a check when the repository has something these don't cover. If there is no skill for the language, say so and judge by the others.
+
+## What the project needs
+
+Work out what the project needs from its content, or from your description: which documents, including guides, and what release automation, such as publishing to crates.io or PyPI.
+
+If you say an inferred document isn't needed, record it in `docs/README.md` as the project documentation standard says, and don't ask again.
+
+For anything that runs unattended, recommend a way for it to report its own failures. This is advice, not a requirement.
+
+## Past checks
+
+Each run is saved as `docs/health-checks/<date>.md`, starting from the `sdlc` skill's health check template.
+
+Read past reports first. **Skip a check when both of these are unchanged since it last ran:**
+
+- the area of the repository it looks at;
+- the standard it is judged against.
+
+The reports themselves aren't part of any area.
+
+A skipped check keeps its earlier result, and its open findings are reported again. Run the check when you can't tell whether something changed.
+
+## Report, then change
+
+1. **Report** the findings. Saving the report and listing it in the index are the only changes made before you agree to more.
+2. **Ask** before changing anything.
+3. After you agree, on a branch:
+   - fix agent-maintained files;
+   - draft changes to the others for your approval.
+4. **Code and CI changes go to Define.** Offer to start it here, or give its priming prompt.
+5. Commit the report with the fixes. With nothing to fix, ask whether to commit it.
+
+The branch isn't merged or pushed until you ask for that. Until then, a run from `main` doesn't see the report.
+
+In a team project, the team processes say whether the report can be added to the repository at all.

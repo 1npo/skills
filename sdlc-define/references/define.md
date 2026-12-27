@@ -10,7 +10,7 @@ The shared rules it uses are in the `sdlc` skill: its vocabulary, design princip
 
 | Level | When it fits |
 |---|---|
-| **Skip** | The change needs no work folder (as the project documentation standard defines it). Also vibe-coded apps and personal tools that don't follow the standard, and accidental invocation |
+| **Skip** | The change needs no work folder (as the project documentation standard defines it). Also throwaway vibe-coded apps and accidental invocation |
 | **Light** | A contained change in an existing project that fits its architecture |
 | **Full** | New serious projects, large features, new modules or major architectural changes |
 
@@ -32,7 +32,7 @@ The request may be a message or a change request file under `docs/requests/`. Re
 
 Unfinished work is a `design.md` whose status is Exploring or Defining.
 
-**Skip ends Define here, without creating or changing anything.** It doesn't suspend the rules of a project that already follows the standard. The change then goes ahead as ordinary work under those rules. The project documentation standard says what happens if it turns out bigger than it looked.
+**Skip ends Define here, without creating or changing anything.** It doesn't suspend the project's rules. The change then goes ahead as ordinary work under those rules. The project documentation standard says what happens if it turns out bigger than it looked.
 
 ## Part 2: Understand
 
@@ -144,7 +144,7 @@ Ask one at a time. You answer in your own words; gaps are explained and then che
 
 For a new project, foundation setup means type checks, tests and CI before feature work.
 
-The planning prompt must work without a planning skill: it names the `design.md` and asks the planner to plan it following the Plan section of the `sdlc` skill's lifecycle document.
+The planning prompt is a priming prompt under the handoffs rules.
 
 ## Saving progress
 
