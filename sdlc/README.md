@@ -4,7 +4,6 @@
 sdlc/                                  # Shared rules, templates and this index
 ├── SKILL.md                           # [LIVING | HUMAN] Which documents the agent reads for each task
 ├── README.md                          # [LIVING | HUMAN] This index
-├── LICENSE                            # [LIVING | HUMAN] MIT license for the adapted text
 ├── references/                        # How you work
 │   ├── sdlc.md                        # [LIVING | HUMAN] Lifecycle, stages, principles and skill structure
 │   ├── vocabulary.md                  # [LIVING | HUMAN] Terms, including what an interface is
@@ -29,7 +28,6 @@ sdlc/                                  # Shared rules, templates and this index
     └── handoff-prompt.md              # [LIVING | HUMAN] Priming prompt format
 sdlc-define/                           # The Define stage
 ├── SKILL.md                           # [LIVING | HUMAN] How the agent runs Define
-├── LICENSE                            # [LIVING | HUMAN] MIT license for the adapted text
 └── references/                        # How Define works
     ├── define.md                      # [LIVING | HUMAN] The Define procedure and levels
     └── design-it-twice.md             # [LIVING | HUMAN] Alternative designs from parallel subagents
@@ -62,8 +60,7 @@ sdlc-explore/                          # An interview about an idea
 └── references/                        # What exploring does
     └── explore.md                     # [LIVING | HUMAN] What an exploration does
 domain-modeling/                       # Project language and decisions
-├── SKILL.md                           # [LIVING | HUMAN] Glossary and ADR work during design
-└── LICENSE                            # [LIVING | HUMAN] MIT license for the adapted text
+└── SKILL.md                           # [LIVING | HUMAN] Glossary and ADR work during design
 
 # LIVING: maintained to reflect the current process
 # HUMAN: changes in meaning require your approval

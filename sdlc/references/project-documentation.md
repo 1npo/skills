@@ -141,4 +141,4 @@ If a change that started without one turns out to be bigger, the agent stops, ex
 
 ---
 
-The glossary and ADR rules are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see [LICENSE](../LICENSE)).
+The glossary and ADR rules are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).

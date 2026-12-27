@@ -22,4 +22,4 @@ Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and
 
 ---
 
-Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see [LICENSE](LICENSE)).
+Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).

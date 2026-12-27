@@ -71,4 +71,4 @@ Deepening usually changes interfaces or dependencies, so [change-protocol.md](ch
 
 ---
 
-Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see [LICENSE](../LICENSE)).
+Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
