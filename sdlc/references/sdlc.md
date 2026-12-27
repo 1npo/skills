@@ -105,7 +105,7 @@ A health check looks for documentation gaps, drift between docs and code, and ot
 
 ## Exploring an idea
 
-`/sdlc-explore` interviews you about an idea without starting a change. It isn't a stage.
+Exploring isn't a stage. The `sdlc-explore` skill holds its procedure.
 
 ## Docs and skills
 

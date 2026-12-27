@@ -21,7 +21,7 @@ Start three or more subagents at once, each with a fresh context and a different
 - minimize the interface: one to three entry points, with the most leverage each;
 - maximize flexibility for many uses and extension;
 - make the most common caller's case trivial;
-- extend the current design, where that is sensible;
+- extend the current design, when [Define](define.md) calls for that option;
 - separate cross-seam dependencies with adapters, where there are any.
 
 Give each its own brief: relevant file paths, coupling, dependency category, what sits behind the seam, the ranked quality attributes and constraints, and the paths of the SDLC vocabulary, the design principles and the project glossary so they name things consistently.
@@ -36,7 +36,7 @@ Each returns:
 
 ## 3. Present and compare
 
-Present the designs one at a time, then compare them in prose by **depth**, **locality** and **seam placement**. Keep the comparison neutral.
+Present the designs one at a time, then compare them in prose by **depth**, **locality** and **seam placement**, and against what [Define](define.md) says alternatives are judged by. Keep the comparison neutral.
 
 On a major decision, **ask your leaning before recommending**.
 

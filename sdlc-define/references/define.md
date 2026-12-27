@@ -1,6 +1,6 @@
 # Define
 
-Define agrees what to build and how it should be structured, including architecture and interfaces. It starts from an idea, a story or a change request and ends with approved requirements and design and a prompt for planning in a new session. It doesn't write the implementation plan or build production features.
+Define starts from an idea, a story or a change request and ends with approved requirements and design and a prompt for planning in a new session. It doesn't write the implementation plan or build production features.
 
 It has four parts: **Choose the level**, **Understand**, **Design** and **Hand off**.
 
@@ -105,7 +105,7 @@ Grill each requirement for testability:
 | 3.15 Update documentation | Finalize `design.md` and update the living docs and index | - | Yes, affected docs | Yes |
 | 3.16 Set project rules | Propose documentation and change rules for `CLAUDE.md` or `AGENTS.md` | - | If adopted rules are missing | If rules are missing or need updating |
 
-Major findings send you back to the relevant design step. A changed design gets another understanding check where needed. ADRs may be drafted during design; the project documentation standard says when one becomes accepted.
+Major findings send you back to the relevant design step. A changed design gets another understanding check where needed. After step 3.13, adding or changing an interface, module dependency or data ownership, even to fill a gap, stops for your approval again before the docs record it as approved. ADRs may be drafted during design; the project documentation standard says when one becomes accepted.
 
 **Light escalates to Full** when the work needs a new module or changes module responsibilities or data ownership. A change to an existing interface can stay Light, but still needs approval.
 
@@ -127,13 +127,17 @@ It comes after design work and any challenge to it, and **before final approval*
 
 Ask one at a time. You answer in your own words; gaps are explained and then checked with another scenario. Persistent confusion may mean the design or its docs need work.
 
+### Waiving checks
+
+**You can waive a check**: the understanding check, a spike, the stress test or the independent challenge. Say so directly. The agent says once what you lose, records the waiver in `design.md` and carries on. The agent never waives one itself, and hurrying isn't a waiver. Waiving a check doesn't give an approval.
+
 ## Part 4: Hand off
 
 | Step | What happens | Skip | Light | Full |
 |---|---|---|---|---|
 | 4.1 Check the handoff | Check requirement coverage, links, consistency, approvals and the documentation index | - | Yes | Yes |
 | 4.2 Carry work forward | Record chosen conversion actions, foundation setup and nonblocking questions | - | Yes | Yes |
-| 4.3 Recommend a model | Choose the planning model and effort, with a reason | - | Yes | Yes |
+| 4.3 Recommend a model | Choose the planning model and effort under the model policy | - | Yes | Yes |
 | 4.4 Produce the planning prompt | Save it in `design.md`, show it to you and end Define | - | Yes | Yes |
 
 **An unresolved question that affects requirements or architecture blocks the handoff.**
