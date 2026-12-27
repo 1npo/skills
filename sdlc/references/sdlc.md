@@ -15,19 +15,21 @@ Where a team or employer process applies, read [team-processes.md](team-processe
 | Stage | Purpose | Ends with | Skill | Status |
 |---|---|---|---|---|
 | **Define** | Agree what to build and how it should be structured, including architecture and interfaces | Approved requirements and design | `sdlc-define` | Defined |
-| **Plan** | Decide how to deliver it | An approved plan | `sdlc-plan` (not built) | Manual |
-| **Build** | Implement and verify it, keeping docs synchronized | Working changes that pass checks | `sdlc-build` (not built) | Manual |
-| **Review** | Assess, fix and reconcile | Accepted work with matching docs | `sdlc-review` (not built) | Manual |
-| **Release** | Make it available safely | A verified release | `sdlc-release` (only if needed) | Manual |
-| **Maintain** | Keep released software useful and healthy | Needs assessed and routed | `sdlc-maintain` (not built) | Manual |
+| **Plan** | Decide how to deliver it | An approved plan | `sdlc-plan` | Defined |
+| **Build** | Implement and verify it, keeping docs synchronized | Working changes that pass checks | `sdlc-build` | Defined |
+| **Review** | Assess, fix and reconcile | Accepted work with matching docs | `sdlc-review` | Defined |
+| **Release** | Make it available safely | A verified release | `sdlc-release` | Defined |
+| **Maintain** | Keep released software useful and healthy | Needs assessed and routed | `sdlc-maintain` | Defined |
 
 **Status** means:
 
 - **Defined:** the procedure is written down and a skill carries it out.
-- **Manual:** expectations are described here; you and the agent follow them without a stage skill.
+- **Manual:** expectations are described; you and the agent follow them without a stage skill.
 - **Not yet defined:** nothing is settled yet.
 
-A stage gets a skill only when there is a repeatable procedure for it to carry out.
+A stage gets a skill only when there is a repeatable procedure for it to carry out. Each skill holds its stage's procedure.
+
+You and the agent can start Define, Plan, Build, Review and Maintain. **Only you can start Release**, the health check and exploring.
 
 ## Principles
 
@@ -36,72 +38,17 @@ A stage gets a skill only when there is a repeatable procedure for it to carry o
 - **Every change to a project starts with Define.** Define decides how much process the change needs, which can be none.
 - **Feedback goes backward from any stage.** Building or reviewing can expose a bad plan, requirement or design. Changed requirements, design or interfaces need renewed approval.
 - **Verification happens throughout Build.** Review is a separate assessment of the result.
+- **Every personal project follows the standard at some level.** Not every project needs every document, but what it has conforms to the relevant parts of these skills.
 - **Projects are checked against the current standard.** No process versions are tracked.
 
-## Define
+## Between the stages
 
-The procedure is in the `sdlc-define` skill. Define includes design, not only requirements. It can expose weak assumptions, but it doesn't replace research into whether an idea is worth pursuing.
-
-## Plan
-
-Start planning as [handoffs.md](handoffs.md) describes. The planner reads the work's `design.md`, the docs it links and the code, and writes `plan.md` in the same work folder. It contains:
-
-- scope and source documents;
-- ordered vertical slices and their dependencies;
-- acceptance criteria and verification for each slice;
-- a coverage table: every in-scope requirement and changed behavior, the slice that delivers it and how it is verified;
-- how slices group into sessions, laid out as [handoffs.md](handoffs.md) describes, with a model for each ([model-policy.md](model-policy.md));
-- progress, deviations and the latest priming prompt.
-
-**You approve the plan before anything is built.**
-
-- A **walking skeleton** is the thinnest working path through the important parts of the system, such as a request that passes from the UI through a module and storage to a fake email sender and back. Start with one unless an existing proven path already covers it.
-- A **vertical slice** produces an observable, testable result ("create and view a pending invite"), rather than one layer ("the whole database"). Group small slices into one session when sensible.
-- Some broad refactors need a **staged migration** instead of vertical slices.
-
-| Requirement or behavior | Slice | Verification |
-|---|---|---|
-| `FR-004`: invite a teammate | 1 | End-to-end test |
-| `INVITES-B001`: no duplicate pending invite | 3 | Interface behavior test |
-| `NFR-002`: authorized users only | 1 | Permission failure tests |
-
-## Build
-
-- Follow the approved plan, one session at a time, on the plan's vertical slices.
-- Implement and verify together.
-- Keep docs synchronized as you go, under [change-protocol.md](change-protocol.md).
-- Each session records its results and hands off as [handoffs.md](handoffs.md) describes.
-
-## Review
-
-Review assesses the finished work from three directions:
-
-- **Spec:** the requested behavior was built, without unrequested scope.
-- **Standards:** project conventions and code quality are met.
-- **Architecture:** interfaces, dependencies and data ownership are respected, and the docs are current.
-
-Review also owns **reconciliation**: fix the findings, reconcile the code and docs with the requirements and design, recheck what changed, and review it again where needed. Approved deviations are recorded. Accepted work has its `design.md` marked Done.
-
-## Release
-
-Release depends on the project: deploying a service, publishing a package or delivering an installer. Use the project's own pipeline and runbooks, and verify the result. It stays manual unless a repeatable procedure appears.
-
-## Maintain
-
-Maintain is the junction between the end of one loop and the start of the next. It covers:
-
-- **Support** users and answer questions.
-- **Observe** the running or released software.
-- **Learn** from how it is used.
-- **Assess** the changes that are needed.
-- **Route** them. Software changes start at Define, however small.
-- **Retire** software, or decide to.
-
-Investigation and operational actions, such as restarting a service, can happen within Maintain. An urgent mitigation, such as a rollback, may follow a release or incident procedure, with deferred checks and docs completed afterward.
+- **Define** includes design, not only requirements. It can expose weak assumptions, but it doesn't replace research into whether an idea is worth pursuing.
+- Each phase ends with a priming prompt for the next, as [handoffs.md](handoffs.md) describes.
 
 ## Health check
 
-A health check looks for documentation gaps, drift between docs and code, and other departures from the standard. It works across the whole lifecycle and isn't a stage. It uses the same standard files as the stages do, and reports every real gap however it arose, including a requirement added to the standard after the project was set up. It has no skill yet.
+A health check audits a project against the standard. It works across the whole lifecycle and isn't a stage. The `sdlc-health-check` skill holds its procedure.
 
 ## Exploring an idea
 

@@ -4,13 +4,15 @@ The standard for the docs of a project that uses this SDLC. Terms are in [vocabu
 
 ## Layout
 
-All standard project docs live in `docs/`.
+All standard project docs live in `docs/`, apart from the root `README.md` and `LICENSE`.
 
 ```text
 docs/
 ├── README.md              # Index of the docs
 ├── PRD.md                 # Product intent and requirements
 ├── GLOSSARY.md            # Project language
+├── user-guide.md          # For people using the project (owned by docs-project)
+├── developer-guide.md     # For people maintaining it (owned by docs-project)
 ├── architecture/
 │   ├── overview.md        # Modules and how they relate
 │   └── modules/
@@ -19,6 +21,10 @@ docs/
 │   └── NNNN-<slug>.md     # Architectural decision records
 ├── requests/
 │   └── <date>-<slug>.md   # Your written change requests
+├── incidents/
+│   └── <date>-<slug>.md   # Serious incidents, written when you ask
+├── health-checks/
+│   └── <date>.md          # One report per health check
 └── work/
     └── <date>-<slug>/
         ├── design.md      # Scope, design and approvals for one effort
@@ -26,6 +32,12 @@ docs/
 ```
 
 Create a file or folder only when there is something to put in it, and drop the parts of a template that don't apply. Dates are `YYYY-MM-DD`.
+
+## Which documents a project needs
+
+The `docs-project` skill covers the root `README.md`, the license and the user and developer guides, including which of them a project needs. Every document in `docs/` that this standard describes depends on the project.
+
+A document you have said isn't needed is noted in one line under "Not needed" in the documentation index, and isn't proposed again.
 
 ## Living documents and records
 
@@ -39,12 +51,15 @@ Create a file or folder only when there is something to put in it, and drop the 
 
 | Document | Kind | Control |
 |---|---|---|
-| `README.md` | Living | Agent |
+| `docs/README.md` | Living | Agent |
 | `PRD.md`, `GLOSSARY.md`, architecture docs | Living | Human |
+| Root `README.md`, `LICENSE`, user and developer guides | Living | Human |
 | ADRs | Record | Human |
 | Change requests | Record | Human (the agent never edits them) |
 | `design.md` | Record | Human |
-| `plan.md` | Record | Agent |
+| `plan.md` | Record | Agent (approving it is a Plan step) |
+| Incident records | Record | Human |
+| Health check reports | Record | Agent |
 
 ## Documentation index
 
@@ -109,6 +124,10 @@ When a change is too long to describe in a message, write it in `docs/requests/<
 
 - You own the file. The agent doesn't edit it.
 - It stays there afterward as a record, is listed in the index, and is linked from `design.md` when there is a work folder.
+
+## Incident records and health checks
+
+`docs/incidents/` holds records of serious incidents. `docs/health-checks/` holds the reports of health checks. The `sdlc-maintain` and `sdlc-health-check` skills say when and how.
 
 ## Work records
 
