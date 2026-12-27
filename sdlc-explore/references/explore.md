@@ -15,4 +15,4 @@ When the interview is done, offer to save the result.
 
 ## Continuing
 
-First check whether the idea is in or about an existing project. If it is, end by asking whether to continue with `sdlc-define`. If it isn't, don't ask.
+First check whether the idea is in or about an existing project (one with source files, a manifest or a git repository). If it is, end by asking whether to continue with `sdlc-define`. If it isn't, don't ask.

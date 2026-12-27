@@ -14,7 +14,7 @@ The shared rules it uses are in the `sdlc` skill: its vocabulary, design princip
 | **Light** | A contained change in an existing project that fits its architecture |
 | **Full** | New serious projects, large features, new modules or major architectural changes |
 
-The agent recommends a level and explains why. **You choose.**
+The agent recommends a level and explains why. **You choose.** A request to hurry, or to just build it, isn't an approval of anything that is still waiting on you.
 
 In the tables below, **Yes** means the step runs, **-** means it doesn't and **If** states its condition. A step that runs may only confirm that nothing needs to change.
 
@@ -29,6 +29,8 @@ In the tables below, **Yes** means the step runs, **-** means it doesn't and **I
 | 1.5 Confirm the level | You make the choice | Yes | Yes | Yes |
 
 The request may be a message or a change request file under `docs/requests/`. Read the whole file and choose the level from it.
+
+Unfinished work is a `design.md` whose status is Exploring or Defining.
 
 **Skip ends Define here, without creating or changing anything.** It doesn't suspend the rules of a project that already follows the standard. The change then goes ahead as ordinary work under those rules. The project documentation standard says what happens if it turns out bigger than it looked.
 
@@ -109,7 +111,7 @@ Major findings send you back to the relevant design step. A changed design gets 
 
 ### Your leaning comes first
 
-A **major decision** is one that shapes modules, interfaces, data or important qualities and involves a significant choice; step 3.2 says which get this treatment in Design. On a major decision, **you state your leaning before seeing a recommendation**. This applies in interviews, including explorations, and in design comparisons. You may answer "no leaning"; you then get the tradeoffs explained first, and the recommendation after.
+On a major decision, **you state your leaning before seeing a recommendation**, as `sdlc`'s grilling technique describes. Step 3.2 says which decisions get this treatment in Design.
 
 Compare alternatives against the same ranked quality attributes and constraints.
 
@@ -142,7 +144,7 @@ The planning prompt must work without a planning skill: it names the `design.md`
 
 ## Saving progress
 
-Throughout Light and Full, save progress, approvals and open questions in `design.md`, so another session can resume. Where `design.md` can't be kept in the project, use the location agreed with you. If the level needs to change, explain why and ask.
+Throughout Light and Full, save progress, approvals and open questions in `design.md`, so another session can resume. Its status is Defining until the planning prompt is produced, then Approved. Where `design.md` can't be kept in the project, use the location agreed with you. If the level needs to change, explain why and ask.
 
 ## Outputs
 

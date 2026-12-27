@@ -17,7 +17,7 @@ The procedure is [explore.md](references/explore.md). This file says how you car
 ## Running it
 
 - If the user gave no idea or question, ask for it.
-- Check whether you are in a project (source files, a manifest or a git repository) and whether it has `docs/README.md` in the standard's form. Use a subagent for anything beyond a quick look.
-- Interview as the grilling technique describes. Change nothing while interviewing.
+- Find out what `explore.md`'s saving and continuing rules depend on. Use a subagent for anything beyond a quick look.
+- Interview as the grilling technique describes.
 - To save, read `sdlc`'s project documentation standard and `design.md` template first.
 - If the user wants to continue with Define, call the Skill tool with `sdlc-define` and pass it what was decided.

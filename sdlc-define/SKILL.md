@@ -17,14 +17,13 @@ The procedure is [define.md](references/define.md). This file says how you carry
 
 ## Running the procedure
 
-Work through the parts and steps in order. Say which part you are starting. At each gate and each "you choose", end your turn and wait for the answer. A request to hurry or to "just build it" is not an approval: say what is still waiting on the user.
+Work through the parts and steps in order. Say which part you are starting. At each gate and each "you choose", end your turn and wait for the answer, saying what is waiting on the user.
 
 | Where | What to do |
 |---|---|
-| Part 1 | Look only. Create and edit nothing until the user confirms the level |
-| Step 1.2 | Search `docs/work/` for a `design.md` that isn't Done, or the location the user names |
+| Step 1.2 | Search `docs/work/`, or the location the user names |
 | Step 2.1 | Send subagents to survey. Keep their conclusions, not file dumps |
-| Steps 2.4 and 2.7, and any other questioning | Use `sdlc`'s grilling technique |
+| Steps 2.4 and 2.7, and other interviews (not the check at 3.12) | Use `sdlc`'s grilling technique |
 | Step 2.5 onward | Call the Skill tool with `domain-modeling` when a term is new, vague or conflicting, and at step 3.14 |
 | Part 3 | Read `sdlc`'s design principles and change protocol first |
 | Step 3.3, Full | Follow [design-it-twice.md](references/design-it-twice.md) |
@@ -33,9 +32,9 @@ Work through the parts and steps in order. Say which part you are starting. At e
 
 ## Saving progress
 
-From step 2.9, write to `design.md` after each approval, decision and round of answers, so an interrupted session loses little. Before then, nothing is saved.
+Once `design.md` exists (step 2.9), update it after each approval, decision and round of answers, so an interrupted session loses little.
 
 ## Stopping
 
-- After Skip, say that Define is over and carry on with the change as ordinary work.
-- After Light or Full, end with the planning prompt. Don't start planning or building, even if asked in the same session: give the prompt for a new one.
+- After Skip, say that Define is over.
+- After Light or Full, the planning prompt is the last thing in your reply.

@@ -25,7 +25,7 @@ docs/
         └── plan.md        # Slices, sessions and progress
 ```
 
-Create a file or folder only when there is something to put in it. Dates are `YYYY-MM-DD`.
+Create a file or folder only when there is something to put in it, and drop the parts of a template that don't apply. Dates are `YYYY-MM-DD`.
 
 ## Living documents and records
 
@@ -98,6 +98,7 @@ Write an ADR ([template](../assets/adr.md)) only for a decision that is all of:
 
 The size of the project or change doesn't matter.
 
+- Keep each section to a sentence or two. Say which alternatives were rejected and why, and which consequences aren't obvious.
 - Number them in order: `0001-<slug>.md`, `0002-<slug>.md`.
 - An ADR stays **Proposed** until you approve the decision. A declined one is marked Rejected.
 - **Never delete an ADR.** A changed decision gets a new ADR. Once it is accepted, mark the old one "Superseded by", link them both ways and keep the old reasoning as it was.

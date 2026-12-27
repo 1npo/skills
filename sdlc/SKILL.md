@@ -29,7 +29,7 @@ The procedure for defining a change is in the `sdlc-define` skill.
 
 ## Templates
 
-Copy a template when you create the matching file, and drop the parts that don't apply.
+Start from the template when you create the matching file.
 
 | File | Template |
 |---|---|

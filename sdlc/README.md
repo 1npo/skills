@@ -44,6 +44,8 @@ domain-modeling/                       # Project language and decisions
 
 ## Command table
 
+This is the finished workflow, assuming every command gets built. [sdlc.md](references/sdlc.md#stages) says which are built.
+
 `<work>` stands for a folder such as `docs/work/2026-12-27-team-invites`.
 
 | Command | How you'd use it | Practical example |

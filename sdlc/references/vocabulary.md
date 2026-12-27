@@ -20,6 +20,7 @@ Interfaces aren't only functions. They include HTTP endpoints, CLI commands, eve
 
 | Term | Meaning |
 |---|---|
+| **Major decision** | One that shapes modules, interfaces, data or important qualities and involves a significant choice |
 | **System** | The whole application or product software |
 | **Module** | Anything with an interface and a hidden implementation, at any scale: a function, a class, a package or a slice through several layers |
 | **Architectural module** | A module you design and control, with its own doc |

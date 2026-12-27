@@ -18,7 +18,7 @@ Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and
 - **Test with scenarios.** Invent edge cases that force a precise line between two concepts.
 - **Check against the code.** When the user says how something works, see whether the code agrees, and surface any contradiction: "The code cancels whole Orders, but you said partial cancellation is possible. Which is right?"
 - **Write terms down as they are settled**, one at a time, not in a batch at the end.
-- **Offer ADRs sparingly**, only when the standard's criteria are all met. Keep each section to a sentence or two. Say which alternatives were rejected and why, and which consequences aren't obvious.
+- **Offer ADRs sparingly**, only when the standard's criteria are all met.
 
 ---
 

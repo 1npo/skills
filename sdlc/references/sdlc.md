@@ -80,7 +80,7 @@ Review assesses the finished work from three directions:
 - **Standards:** project conventions and code quality are met.
 - **Architecture:** interfaces, dependencies and data ownership are respected, and the docs are current.
 
-Review also owns **reconciliation**: fix the findings, reconcile the code and docs with the requirements and design, recheck what changed, and review it again where needed. Approved deviations are recorded.
+Review also owns **reconciliation**: fix the findings, reconcile the code and docs with the requirements and design, recheck what changed, and review it again where needed. Approved deviations are recorded. Accepted work has its `design.md` marked Done.
 
 ## Release
 

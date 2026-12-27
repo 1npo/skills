@@ -30,7 +30,9 @@ A question that depends on another question still open belongs in a later round.
 
 Word each question so that "yes" accepts the recommendation.
 
-**Major decisions work differently.** Ask for your leaning and leave the recommendation out until you have answered. Which decisions count, and what happens when you have no leaning, is set by Define's procedure in the `sdlc-define` skill.
+## Your leaning comes first
+
+On a [major decision](vocabulary.md), **you state your leaning before seeing a recommendation**. This applies in every interview and in design comparisons. You may answer "no leaning"; you then get the tradeoffs explained first, and the recommendation after.
 
 ## Facts and decisions
 
