@@ -32,7 +32,7 @@ Word each question so that "yes" accepts the recommendation. A question on a maj
 
 ## Your leaning comes first
 
-On a [major decision](vocabulary.md), **you state your leaning before seeing a recommendation**. This applies in every interview and in design comparisons, except that step 3.2 of Define (the `sdlc-define` skill) sets which decisions get it in Define's Design part. You may answer "no leaning"; you then get the tradeoffs explained first, and the recommendation after.
+On a [major decision](vocabulary.md), **you state your leaning before seeing a recommendation**. This applies to every major decision, in every interview and design comparison. You can adjust that by saying so, for example to only the biggest decisions. You may answer "no leaning"; you then get the tradeoffs explained first, and the recommendation after.
 
 ## Facts and decisions
 

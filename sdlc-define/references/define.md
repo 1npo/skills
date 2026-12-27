@@ -89,7 +89,7 @@ Grill each requirement for testability:
 | Step | What happens | Skip | Light | Full |
 |---|---|---|---|---|
 | 3.1 Identify key decisions | Find choices affecting modules, interfaces, data or important qualities | - | Yes | Yes |
-| 3.2 State initial leanings | You respond before seeing the agent's recommendation | - | If there is a significant choice | Yes, for the two or three biggest decisions |
+| 3.2 State initial leanings | You respond before seeing the agent's recommendation | - | If there is a major decision | Yes, for every major decision |
 | 3.3 Explore alternatives | Produce genuine options, including extending the current design where sensible | - | A brief comparison, if there is a significant choice | Yes: [separate subagents under different constraints](design-it-twice.md) |
 | 3.4 Run spikes | Test important unproven assumptions with throwaway code | - | If a specific risk calls for it | If needed |
 | 3.5 Compare and choose | Compare options, recommend one and get your tentative choice | - | Yes, confirm the approach | Yes |
@@ -111,7 +111,7 @@ Major findings send you back to the relevant design step. A changed design gets 
 
 ### Your leaning comes first
 
-The rule is in `sdlc`'s grilling technique. Step 3.2 says which decisions get it in Design.
+The rule, and how you can adjust it, is in `sdlc`'s grilling technique.
 
 Compare alternatives against the same ranked quality attributes and constraints.
 
