@@ -4,7 +4,29 @@ Apply these wherever code is designed or restructured. The terms are defined in 
 
 ## Deep modules
 
-Prefer deep modules: a small interface with a lot behind it. When designing an interface, ask:
+Prefer deep modules: a small interface with a lot behind it.
+
+```
+Deep module
+
+┌─────────────────────┐
+│   Small Interface   │  ← Few methods, simple params
+├─────────────────────┤
+│                     │
+│  Deep Implementation│  ← Complex logic hidden
+│                     │
+└─────────────────────┘
+
+Shallow module (avoid)
+
+┌─────────────────────────────────┐
+│       Large Interface           │  ← Many methods, complex params
+├─────────────────────────────────┤
+│  Thin Implementation            │  ← Just passes through
+└─────────────────────────────────┘
+```
+
+When designing an interface, ask:
 
 - Can there be fewer operations?
 - Can the parameters be simpler?
