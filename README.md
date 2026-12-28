@@ -48,6 +48,21 @@ My goals in defining this workflow with agent skills are to:
 1. Stay in the loop when making changes to any of my projects
 1. Stay aware of the design and behavior of my software as it changes
 
+It works like this:
+
+* I kick off each stage in this process with a skill using a slash-command
+* Completing one cycle of this process produces a new application or a change to an existing application
+
+The hypothesis is that following a structured process like this will help make sure that:
+
+* Change requests are well-thought-out
+* Conventions are followed when implementing changes
+* Gates, checks, and reviews are performed when they should be
+* Documentation for human review is clearly defined, concise, relevant, and digestible
+* Human- and agent-managed documentation (eg, plan, session, or memory files) are kept separate
+* All documentation is maintained and kept current
+* All projects following this standard are built and documented in a consistent way
+
 ### Stages
 
 ```mermaid
@@ -95,27 +110,9 @@ Skills that support the stages:
 
 `<work>` is a folder such as `docs/work/2026-12-27-team-invites`.
 
-### Principles
-
-- **I stay the designer.** I approve requirements, design, interfaces and plans, and I should be able to reason about what I approve.
-- **Written artifacts carry decisions** between sessions and give reviews something to check against.
-- **Every change to a project starts with Define.** Define decides how much process the change needs, which can be none.
-- **Feedback goes backward from any stage.** Building or reviewing can expose a bad plan, requirement or design. Changed requirements, design or interfaces need renewed approval.
-- **Verification happens throughout Build.** Review is a separate assessment of the result.
-- **I read the design, agents work from the plan.** `design.md` is a short account of what an effort set out to do and what it produced, with the relevant code explained when a change is high-impact. `plan.md` holds the agents' plan, notes and progress.
-- **Every personal project follows the standard at some level.** Not every project needs every document, but what it has conforms to the relevant parts of these skills.
-- **Projects are checked against the current standard.** No process versions are tracked.
-
-### Between the stages
-
-- **Define includes design**, not only requirements. It can expose weak assumptions, but it doesn't replace research into whether an idea is worth pursuing.
-- **Define can prototype.** When I need to use something to say what I want, agents build throwaway versions before I approve the requirements.
-- **The Plan stage is skipped** when a change fits in one build session: `/sdlc-build <work>/design.md`. Progress still goes in `plan.md`.
-- **Each stage ends with a priming prompt** for the next: one sentence that I paste into a new session, as [handoffs](sdlc/references/handoffs.md) describes.
-
 ### Project documentation layout
 
-A project that uses this workflow keeps its standard docs in `docs/`:
+A project that uses this workflow keeps its documentation in this layout:
 
 ```text
 docs/
@@ -136,11 +133,6 @@ docs/
         ├── design.md      # For me: what was asked, designed and produced
         └── plan.md        # For agents: plan, notes and progress
 ```
-
-- **Living documents** describe the project as it is now and are kept current.
-- **Records** preserve a decision or an individual effort.
-- **Changes in meaning need my approval**, except in what the agent maintains: `docs/README.md`, `plan.md`, health check reports and the Outcome section of `design.md`. I approve a plan as part of the Plan stage.
-- **A work folder is skipped** only when a change fits in one session and alters no requirement, interface, module dependency or data ownership, or when Define's levels allow Skip for another reason.
 
 The [project documentation standard](sdlc/references/project-documentation.md) has the full rules.
 
