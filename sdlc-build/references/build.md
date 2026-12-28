@@ -2,7 +2,7 @@
 
 Build implements an approved plan and verifies it, keeping docs synchronized. It ends with commits on a branch.
 
-The shared rules it uses are in the `sdlc` skill: its lifecycle principles, change protocol, design principles, project documentation standard, team processes, handoffs and model policy. Team processes apply first.
+The shared rules it uses are in the `sdlc` skill: its change protocol, design principles, project documentation standard, team processes, handoffs and model policy. Team processes apply first.
 
 ## Inputs
 
@@ -39,7 +39,7 @@ The agent asks, unless your request already says:
 
 ## If the plan is wrong
 
-Building can expose a bad plan, requirement or design. Stop, say what you found and take it back to the doc where it belongs, as the lifecycle principles describe for feedback.
+Building can expose a bad plan, requirement or design. Stop, say what you found and take it back to the doc where it belongs.
 
 ## Hand off
 
