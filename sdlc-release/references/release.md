@@ -2,7 +2,7 @@
 
 Release makes accepted work available and verifies that it got there. It comes after Review.
 
-The shared rules it uses are in the `sdlc` skill: its change protocol, project documentation standard and team processes. Team processes apply first: where the team releases its own way, follow theirs. Use the project's own pipeline and runbooks. Branching, merging, bumping and pushing follow `git-workflow`, and the language skill names the bump tool.
+The shared rules it uses are in the `sdlc` skill: its change protocol and project documentation standard. Use the project's own pipeline and runbooks. Branching, merging, bumping and pushing follow `git-workflow`, and the language skill names the bump tool.
 
 ## What is released
 

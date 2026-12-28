@@ -11,7 +11,7 @@ Interview you using the grilling technique in the `sdlc` skill. Apart from savin
 When the interview is done, offer to save the result.
 
 - **In a project that follows the standard:** propose `docs/work/<date>-<slug>/design.md` with status Exploring, updating that file if the work already has one, and keep the documentation index current.
-- **In any other project, or outside one:** ask where to save it. Team rules about adding files apply.
+- **In any other project, or outside one:** ask where to save it.
 
 ## Continuing
 

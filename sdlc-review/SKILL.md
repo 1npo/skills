@@ -1,6 +1,6 @@
 ---
 name: sdlc-review
-description: Review finished work from a docs/work/ folder against its design and plan (spec, standards, architecture and bugs), then fix what the user approves and reconcile the docs. Use after the last build session of planned work. Not for only hunting bugs in a diff, which is code-review.
+description: Review finished work from a docs/work/ folder against its design and any plan (spec, standards, architecture and bugs), then fix what the user approves and reconcile the docs. Use after the build of work in docs/work/ is finished. Not for only hunting bugs in a diff, which is code-review.
 ---
 
 # Review
@@ -10,7 +10,7 @@ The procedure is [review.md](references/review.md). This file says how you carry
 ## Before anything else
 
 1. Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and name it.
-2. Read [review.md](references/review.md) in full, and `sdlc`'s team processes (if one applies), vocabulary, design principles, change protocol, project documentation standard, lifecycle, handoffs, model policy and handoff template.
+2. Read [review.md](references/review.md) in full, and `sdlc`'s vocabulary, design principles, change protocol, project documentation standard, handoffs, model policy and handoff template.
 3. If this file, `review.md` or an `sdlc` document disagree, **stop** and report both passages.
 
 ## Assessing

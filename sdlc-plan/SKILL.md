@@ -10,12 +10,12 @@ The procedure is [plan.md](references/plan.md). This file says how you carry it 
 ## Before anything else
 
 1. Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and name it.
-2. Read [plan.md](references/plan.md) in full, and `sdlc`'s team processes (if one applies), vocabulary, project documentation standard, handoffs, model policy, plan template and handoff template.
+2. Read [plan.md](references/plan.md) in full, and `sdlc`'s vocabulary, project documentation standard, handoffs, model policy, plan template and handoff template.
 3. If this file, `plan.md` or an `sdlc` document disagree, **stop** and report both passages.
 
 ## Running the procedure
 
-- If no `design.md` was named, look in `docs/work/` for approved work without a plan, and confirm which one.
+- If no `design.md` was named, look in `docs/work/` for approved work without an approved plan, and confirm which one.
 - Send subagents to read the code. Keep their conclusions, not file dumps.
 - Ask the delivery round in the question format of `sdlc`'s grilling technique, then end your turn.
 - Before marking sessions independent, check which files and interfaces each would change.
