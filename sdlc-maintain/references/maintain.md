@@ -2,7 +2,7 @@
 
 Maintain keeps released software useful and healthy. It is the junction between the end of one loop and the start of the next.
 
-The shared rules it uses are in the `sdlc` skill: its project documentation standard, team processes, handoffs and templates. Team processes apply first.
+The shared rules it uses are in the `sdlc` skill: its project documentation standard, handoffs and templates.
 
 ## What it covers
 
@@ -33,8 +33,4 @@ Typical inputs are an alert email, an expected email that didn't arrive and log 
 
 ## Urgent mitigation
 
-An urgent mitigation, such as a rollback, may follow a release or incident procedure, with deferred checks and docs completed afterward. It still asks first.
-
-## Incident records
-
-`docs/incidents/<date>-<slug>.md` records a serious incident, starting from the `sdlc` skill's incident template. **Write one only when you ask for it.** Ordinary bugs and issues don't get one, and the agent doesn't create one on its own.
+An urgent mitigation, such as a rollback, may follow a release procedure, with deferred checks and docs completed afterward. It still asks first.

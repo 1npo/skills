@@ -2,7 +2,7 @@
 
 A health check looks for documentation gaps, drift between docs and code, and other departures from the standard. It works across the whole lifecycle and isn't a stage.
 
-The shared rules it uses are in the `sdlc` skill: its vocabulary, design principles, project documentation standard, change protocol, team processes, handoffs and templates. Team processes apply first.
+The shared rules it uses are in the `sdlc` skill: its vocabulary, design principles, project documentation standard, change protocol, handoffs and templates.
 
 ## Scope and standard
 
@@ -17,9 +17,9 @@ It judges them against the SDLC skills, `documentation`, `git-workflow` and the 
 | README and license | README, license file and license metadata | `documentation` |
 | Guides | User and developer guides, and what they describe | `documentation` |
 | Docs layout and index | `docs/` and its index | `sdlc` |
-| Product and language | PRD, glossary and ADRs, against the code | `sdlc`, `sdlc-define` |
+| Language | The glossary, against the code | `sdlc` |
 | Architecture | Architecture and module docs, against the code | `sdlc` |
-| Records | Work folders, change requests and incident records | `sdlc`, `sdlc-define`, `sdlc-plan`, `sdlc-maintain` |
+| Records | Work folders and change requests | `sdlc`, `sdlc-define`, `sdlc-plan` |
 | Tests | Tests, and the behavior they should cover | `sdlc`, the language skill |
 | Code | Source and its conventions | `sdlc`, the language skill |
 | Metadata and versions | Manifests, lockfiles and version files | the language skill, `git-workflow` |
@@ -62,5 +62,3 @@ A skipped check keeps its earlier result, and its open findings are reported aga
 5. Commit the report with the fixes. With nothing to fix, ask whether to commit it.
 
 The branch isn't merged or pushed until you ask for that. Until then, a run from `main` doesn't see the report.
-
-In a team project, the team processes say whether the report can be added to the repository at all.

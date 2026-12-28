@@ -1,6 +1,6 @@
 ---
 name: sdlc-build
-description: Carry out one or more sessions of an approved plan.md, with tests, docs kept in step and commits on a branch. Use when asked to build a session or slice of a plan in docs/work/. Not for changes without an approved plan, which start with sdlc-define, or for reviewing finished work.
+description: Build an approved change from docs/work/ - sessions of an approved plan.md, or a one-session change that skips the Plan stage - with tests, docs kept in step and commits on a branch. Use when asked to build a design.md, or a session or slice of a plan. Not for changes without an approved design, which start with sdlc-define, or for reviewing finished work.
 ---
 
 # Build
@@ -10,7 +10,7 @@ The procedure is [build.md](references/build.md). This file says how you carry i
 ## Before anything else
 
 1. Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and name it.
-2. Read [build.md](references/build.md) in full, and `sdlc`'s team processes (if one applies), lifecycle, change protocol, design principles, project documentation standard, handoffs, model policy and handoff template.
+2. Read [build.md](references/build.md) in full, and `sdlc`'s change protocol, design principles, project documentation standard, handoffs, model policy and handoff template.
 3. If this file, `build.md` or an `sdlc` document disagree, **stop** and report both passages.
 
 ## Running the procedure

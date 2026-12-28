@@ -2,11 +2,13 @@
 
 Plan starts from an approved design and ends with an approved `plan.md` and the prompt for the first build session. It builds nothing.
 
-The shared rules it uses are in the `sdlc` skill: its vocabulary, project documentation standard, team processes, handoffs, model policy, grilling question format and templates. Team processes apply first.
+A change that fits in one build session can skip Plan, as Define says. If you start Plan for one anyway, plan it and update the design's `Plan` line.
+
+The shared rules it uses are in the `sdlc` skill: its vocabulary, project documentation standard, handoffs, model policy, grilling question format and templates.
 
 ## Inputs
 
-- The work's `design.md`, with status Approved. Any other status means Define isn't finished: say so and stop.
+- The work's `design.md`, with status Approved, and the notes in its `plan.md`. Any other status means Define isn't finished: say so and stop.
 - The docs it links, and the code.
 
 Start in a new session. The handoffs document says why, and what to do about a missing or contradictory decision.
@@ -15,7 +17,7 @@ Start in a new session. The handoffs document says why, and what to do about a m
 
 1. **Read** the inputs.
 2. **Ask about delivery** in one round, in the grilling question format: the order of the slices and how the sessions split.
-3. **Draft `plan.md`** in the work folder, starting from the `sdlc` skill's plan template.
+3. **Draft the plan in `plan.md`**, following the `sdlc` skill's plan template and keeping the notes already there.
 4. **Get your approval.** You approve the plan before anything is built. Its status is Draft until then, and Approved afterward.
 5. **Commit** the work folder and any doc fixes on the work branch.
 6. **Hand off.** With more than one build session, show them as a table for reference: what each delivers, what it depends on, which others it can run alongside and its model. Then give the priming prompt for session 1. With one session, give its prompt.

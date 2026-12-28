@@ -14,21 +14,27 @@ Status: Planned | Partial | Implemented
 
 ### <Operation or other interface element>
 
-#### Signature
+Defined in: <link to the source file>
 
 #### Inputs
 
-Types, meaning, constraints and defaults.
+Meaning, units, constraints and defaults that the types don't show.
 
 #### Outputs
 
-Types and meaning, including empty or partial results.
+Meaning, including empty or partial results.
 
 #### Errors
 
 What can fail, how it's reported and what the caller should do.
 
-### Shared types and constants
+#### Side effects and ordering
+
+What else changes, and what must happen first.
+
+### Shared constants and limits
+
+What they mean and where they're defined.
 
 ### Caller requirements
 

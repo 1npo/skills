@@ -11,7 +11,7 @@ The procedure is [explore.md](references/explore.md). This file says how you car
 ## Before anything else
 
 1. Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and name it.
-2. Read [explore.md](references/explore.md), and `sdlc`'s grilling technique, vocabulary and team processes (if one applies).
+2. Read [explore.md](references/explore.md), and `sdlc`'s grilling technique and vocabulary.
 3. If this file, `explore.md` or an `sdlc` document disagree, **stop** and report both passages.
 
 ## Running it

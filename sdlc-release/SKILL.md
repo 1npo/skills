@@ -11,7 +11,7 @@ The procedure is [release.md](references/release.md). This file says how you car
 ## Before anything else
 
 1. Call the Skill tool with `sdlc` and `git-workflow`, and with the language skill if there is one. If `sdlc` or `git-workflow` is missing or fails to load, **stop** and name it.
-2. Read [release.md](references/release.md) in full, and `sdlc`'s team processes (if one applies), change protocol and project documentation standard.
+2. Read [release.md](references/release.md) in full, and `sdlc`'s change protocol and project documentation standard.
 3. If this file, `release.md`, `git-workflow` or an `sdlc` document disagree, **stop** and report both passages.
 
 ## Running the procedure

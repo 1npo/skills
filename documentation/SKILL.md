@@ -20,7 +20,7 @@ The two guides depend on the project. Add a user guide when people use it and ne
 | Developer guide | `docs/developer-guide.md` (or `docs/developer-guide/`) | People maintaining the project | [references/developer-guide.md](references/developer-guide.md) |
 | License | `LICENSE` (repo root) | Anyone reusing the code | see [License](#license) |
 
-- Add other documents (changelog, contributing, ADRs) only when they have a real purpose. Don't create empty placeholders. A `CONTRIBUTING.md` is a few lines pointing to the developer guide. If the project archives old plans, say in the archive that they are history, not guidance.
+- Add other documents (changelog, contributing) only when they have a real purpose. Don't create empty placeholders. A `CONTRIBUTING.md` is a few lines pointing to the developer guide. If the project archives old plans, say in the archive that they are history, not guidance.
 - Where a language ecosystem has its own conventional doc tooling or location, follow it in addition to these, not instead of them. The files the project needs still exist. See the relevant language skill.
 
 ## License

@@ -4,7 +4,22 @@ How work moves from one session to the next.
 
 ## Fresh sessions
 
-Planning always happens in a new session. This tests whether the docs stand on their own. If the planner finds a decision missing or contradictory, it asks you and, with your approval, fixes the doc where the answer belongs, instead of guessing or putting the answer in a prompt.
+The phase after Define, whether Plan or Build, always happens in a new session. This tests whether the docs stand on their own. If that session finds a decision missing or contradictory, it asks you and, with your approval, fixes the doc where the answer belongs, instead of guessing or putting the answer in a prompt.
+
+## Progress across sessions
+
+**Working progress goes in `plan.md`**, whether or not the Plan stage ran. The [project documentation standard](project-documentation.md#work-records) says how it differs from `design.md`.
+
+Each session reads both files first and **updates `plan.md` as the work goes**, so an interrupted session loses little. It is up to date before the session ends, including when the work is blocked or incomplete.
+
+| What | Where in `plan.md` |
+|---|---|
+| What a planned session did, decided or cut | Results, under its session heading |
+| Where the work stands | Progress |
+| Departures from what was approved | Deviations |
+| What the next session needs | Next phase |
+
+A parallel session writes only under its own session heading. Whoever combines the branches updates the rest.
 
 ## Priming prompts
 
@@ -17,8 +32,9 @@ Every phase ends with a priming prompt ([template](../assets/handoff-prompt.md))
 | After | The prompt |
 |---|---|
 | Define | `/sdlc-plan <work>/design.md` |
+| Define, when no plan is needed | `/sdlc-build <work>/design.md` |
 | Plan, or a build session with more to follow | `/sdlc-build session <n> of <work>/plan.md` |
-| The last build session | `/sdlc-review <work>` |
+| The last build session, or a build that skipped Plan | `/sdlc-review <work>` |
 | Review | `/sdlc-release <work branch>` |
 | Maintain or a health check, when a software change is needed | `/sdlc-define <the change>` |
 
@@ -32,9 +48,7 @@ You select the model when you start the session. Naming it doesn't switch it.
 
 ## What goes in the file, not the prompt
 
-The file the sentence points to holds what to read, the goal, the current state, how to verify and the open issues.
-
-It also holds any team exceptions that apply ([team-processes.md](team-processes.md)), so a new session doesn't depend on a stored project record. If no file can hold this information, it goes in the prompt after the sentence.
+`plan.md` holds what to read, the goal, the current state, how to verify and the open issues. The sentence names a file or folder, and the new session reads both work files.
 
 ## Plans split into phases
 

@@ -5,11 +5,17 @@ Date: YYYY-MM-DD
 Design: [design.md](design.md)
 Work branch: <type>/<slug>
 
+<!-- The agent's working file. Status is Approved once you approve the plan at the Plan stage. -->
+
+## Notes
+
+<Survey of the affected area, conversion actions and other working notes.>
+
 ## Scope and sources
 
 ## Shared by every session
 
-<Conventions, constraints and applicable team exceptions, or none.>
+<Conventions and constraints, or none.>
 
 ## Slices
 
@@ -53,5 +59,13 @@ Read first: <docs, code and skills>
 ## Deviations
 
 ## Next phase
+
+Read first: <docs and code>
+Goal: <what the phase produces>
+Current state: <branch, commit, uncommitted changes>
+Verification: <required checks>
+Open issues: <items or none>
+
+Priming prompt:
 
 <Model, reason and the one sentence, in the handoff format>

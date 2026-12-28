@@ -1,15 +1,15 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology or writing or editing a GLOSSARY.md.
 ---
 
 # Domain Modeling
 
-Actively build and sharpen the project's language and record its decisions as you design. Only reading `docs/GLOSSARY.md` to use its words doesn't need this skill. It is for changing the model.
+Actively build and sharpen the project's language as you design. Only reading `docs/GLOSSARY.md` to use its words doesn't need this skill. It is for changing the model.
 
 ## Before anything else
 
-Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and name it. Then read its project documentation standard, which says where the glossary and ADRs live, what goes in them, when a decision deserves an ADR and what needs approval. Use its glossary and ADR templates. If this file disagrees with any of them, stop and report both passages.
+Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and name it. Then read its project documentation standard, which says where the glossary lives, what goes in it and what needs approval. Use its glossary template. If this file disagrees with any of them, stop and report both passages.
 
 ## During the session
 
@@ -18,7 +18,6 @@ Call the Skill tool with `sdlc`. If it is missing or fails to load, **stop** and
 - **Test with scenarios.** Invent edge cases that force a precise line between two concepts.
 - **Check against the code.** When the user says how something works, see whether the code agrees, and surface any contradiction: "The code cancels whole Orders, but you said partial cancellation is possible. Which is right?"
 - **Write terms down as they are settled**, one at a time, not in a batch at the end.
-- **Offer ADRs sparingly**, only when the standard's criteria are all met.
 
 ---
 
