@@ -1,6 +1,6 @@
 ---
-name: py-projects
-description: Conventions for creating, structuring, and maintaining Python projects, including the version bump tool. Use when working on a Python project, and whenever bumping or releasing one. Not for other languages. (Structure and Setup sections are still TODO.)
+name: projects-py
+description: Conventions for creating, structuring, and maintaining Python projects, including unit test layout and the version bump tool. Use when working on a Python project, writing its tests, and whenever bumping or releasing one. Not for other languages. (Structure and Setup sections are still TODO.)
 ---
 
 # Python Project Conventions
@@ -12,6 +12,15 @@ description: Conventions for creating, structuring, and maintaining Python proje
 ## Project Management
 
 - Use `uv` for project management
+
+## Unit tests
+
+The `unit-tests` skill has the rules for every language. In Python:
+
+- Put unit tests under `tests/unit/`, and mirror the source tree from inside that folder: `src/pkg/foo.py` -> `tests/unit/pkg/test_foo.py`. Never mirror from the `tests/` root.
+- Keep shared fixtures in `conftest.py`, and fakes and other helpers beside it, at the `tests/` root, outside `tests/unit/`.
+- Put each function or method under test in its own class named `Test<Unit>` (e.g. `TestParseDate`, `TestOrderTotal`), with every test case for it as a method. No module-level test functions.
+- Name test methods `test_<scenario>_<expected result>`, e.g. `TestParseDate.test_empty_string_raises_value_error`.
 
 ## Versioning
 

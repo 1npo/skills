@@ -1,5 +1,5 @@
 ---
-name: c-projects
+name: projects-c
 description: Conventions for creating, structuring, and maintaining C projects, including code formatting. Use when working on a C project (including Pebble apps). Not for other languages. (Structure and Setup sections are still TODO.)
 ---
 
@@ -18,7 +18,7 @@ description: Conventions for creating, structuring, and maintaining C projects, 
 - Every C project uses the Linux kernel's `.clang-format`, placed at the project root. Copy it from `templates/.clang-format` in this skill's directory:
 
   ```sh
-  cp ~/.claude/skills/c-projects/templates/.clang-format .
+  cp ~/.claude/skills/projects-c/templates/.clang-format .
   ```
 
   Don't edit it per project; if a rule seems wrong, say so and ask.

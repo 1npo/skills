@@ -8,14 +8,14 @@ The shared rules it uses are in the `sdlc` skill: its vocabulary, design princip
 
 One run covers one repository: source, tests, project metadata, lockfiles, CI/CD and all documentation.
 
-It judges them against the SDLC skills, `docs-project`, `git-workflow` and the language skill, using the same standard files as the stages do. It reports every real gap however it arose, including a requirement added to the standard after the project was set up.
+It judges them against the SDLC skills, `documentation`, `git-workflow` and the language skill, using the same standard files as the stages do. It reports every real gap however it arose, including a requirement added to the standard after the project was set up.
 
 ## Checks
 
 | Check | What it looks at | Judged against |
 |---|---|---|
-| README and license | README, license file and license metadata | `docs-project` |
-| Guides | User and developer guides, and what they describe | `docs-project` |
+| README and license | README, license file and license metadata | `documentation` |
+| Guides | User and developer guides, and what they describe | `documentation` |
 | Docs layout and index | `docs/` and its index | `sdlc` |
 | Product and language | PRD, glossary and ADRs, against the code | `sdlc`, `sdlc-define` |
 | Architecture | Architecture and module docs, against the code | `sdlc` |

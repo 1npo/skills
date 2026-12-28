@@ -11,8 +11,8 @@ docs/
 ├── README.md              # Index of the docs
 ├── PRD.md                 # Product intent and requirements
 ├── GLOSSARY.md            # Project language
-├── user-guide.md          # For people using the project (owned by docs-project)
-├── developer-guide.md     # For people maintaining it (owned by docs-project)
+├── user-guide.md          # For people using the project (owned by documentation)
+├── developer-guide.md     # For people maintaining it (owned by documentation)
 ├── architecture/
 │   ├── overview.md        # Modules and how they relate
 │   └── modules/
@@ -35,7 +35,7 @@ Create a file or folder only when there is something to put in it, and drop the 
 
 ## Which documents a project needs
 
-The `docs-project` skill covers the root `README.md`, the license and the user and developer guides, including which of them a project needs. Every document in `docs/` that this standard describes depends on the project.
+The `documentation` skill covers the root `README.md`, the license and the user and developer guides, including which of them a project needs. Every document in `docs/` that this standard describes depends on the project.
 
 A document you have said isn't needed is noted in one line under "Not needed" in the documentation index, and isn't proposed again.
 

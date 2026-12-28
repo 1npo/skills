@@ -10,7 +10,7 @@ The procedure is [health-check.md](references/health-check.md). This file says h
 
 ## Before anything else
 
-1. Call the Skill tool with `sdlc`, `docs-project` and `git-workflow`, and with the language skill if there is one. If `sdlc`, `docs-project` or `git-workflow` is missing or fails to load, **stop** and name it.
+1. Call the Skill tool with `sdlc`, `documentation` and `git-workflow`, and with the language skill if there is one. If `sdlc`, `documentation` or `git-workflow` is missing or fails to load, **stop** and name it.
 2. Read [health-check.md](references/health-check.md) in full, and `sdlc`'s team processes (if one applies), vocabulary, design principles, project documentation standard, change protocol, handoffs, model policy, health check template and handoff template.
 3. If this file, `health-check.md` or an `sdlc` document disagree, **stop** and report both passages.
 
