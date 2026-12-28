@@ -43,7 +43,7 @@ This is my current SDLC workflow for agentic-assisted software development. It's
 
 My goals in defining this workflow with agent skills are to:
 
-1. Establish a structured proceess for shipping software with agents
+1. Establish a structured process for shipping software with agents
 1. Keep consistent human-readable documentation across all my projects
 1. Help me stay knowledgeable about the design and behavior of my software as it changes
 1. Keep me in the loop
