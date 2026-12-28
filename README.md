@@ -2,7 +2,7 @@
 
 My suite of agent skills.
 
-The core is a set of skills that define my agent-assisted software development workflow (**agentic SDLC**). I use these at each stage of the agentic SDLC to define, plan, build, review, release, and maintain changes to my projects.
+The core is a set of skills that define my agent-assisted software development workflow (**agentic SDLC**). I use these at each stage of the agentic SDLC to define, plan, build, review, release, and make changes to my projects.
 
 The other skills provide useful reusable tools, or enforce my preferences on things like git workflows, documentation, testing, and language-specific project setups.
 
