@@ -39,14 +39,14 @@ The skills follow the [Agent Skills specification](https://agentskills.io/specif
 
 ## Agentic SDLC
 
-This is my current SDLC workflow for agentic-assisted software development. It's a traditional SDLC reshaped to account for the fact that agents now write most code and draft most documentation.
+This is my current workflow for agent-assisted software development. It's a traditional SDLC process reshaped to account for the fact that agents now write most code and draft most documentation.
 
 My goals in defining this workflow with agent skills are to:
 
-1. Establish a structured process for shipping software with agents
+1. Establish a structured process for shipping personal software with agents
 1. Keep consistent human-readable documentation across all my projects
-1. Help me stay knowledgeable about the design and behavior of my software as it changes
-1. Keep me in the loop
+1. Stay in the loop when making changes to any of my projects
+1. Stay aware of the design and behavior of my software as it changes
 
 ### Stages
 
@@ -78,7 +78,7 @@ The six main stages, in order:
 | Step | Stage | Skill | Invoked by | Purpose | Ends with | Example |
 |---|---|---|---|---|---|---|
 | 1 | Define | [`sdlc-define`](sdlc-define/SKILL.md) | | Agree what to build and how to structure it, including architecture and interfaces | Approved requirements and design | `/sdlc-define add team invitations` |
-| 2 | Plan | [`sdlc-plan`](sdlc-plan/SKILL.md) | | Decide how to deliver it, as slices and build sessions | An approved plan | `/sdlc-plan <work>/design.md` |
+| 2 | Plan | [`sdlc-plan`](sdlc-plan/SKILL.md) | | Decide how to deliver it, as slices and build sessions, if the work can't be done in one session | An approved plan | `/sdlc-plan <work>/design.md` |
 | 3 | Build | [`sdlc-build`](sdlc-build/SKILL.md) | | Implement it and verify it with tests on a branch, keeping docs in step | Working changes that pass checks | `/sdlc-build session 1 of <work>/plan.md` |
 | 4 | Review | [`sdlc-review`](sdlc-review/SKILL.md) | | Check the work against its spec, standards and architecture, look for bugs and fix what I approve | Accepted work with matching docs | `/sdlc-review <work>` |
 | 5 | Release | [`sdlc-release`](sdlc-release/SKILL.md) | Human only | Make it available safely | A verified release | `/sdlc-release 1.4.0` |
@@ -121,8 +121,8 @@ A project that uses this workflow keeps its standard docs in `docs/`:
 docs/
 ├── README.md              # Index of the docs
 ├── GLOSSARY.md            # Project language
-├── user-guide.md          # For people using the project (owned by documentation)
-├── developer-guide.md     # For people maintaining it (owned by documentation)
+├── USER_GUIDE.md          # For people using the project (owned by documentation)
+├── DEVELOPER_GUIDE.md     # For people maintaining it (owned by documentation)
 ├── architecture/
 │   ├── overview.md        # Modules and how they relate
 │   └── modules/

@@ -16,8 +16,8 @@ The two guides depend on the project. Add a user guide when people use it and ne
 | Document | Location | Audience | Instructions |
 |---|---|---|---|
 | README | `README.md` (repo root) | Anyone landing on the repo | [references/readme.md](references/readme.md) |
-| User guide | `docs/user-guide.md` (or `docs/user-guide/` once it outgrows one file) | People using the project | [references/user-guide.md](references/user-guide.md) |
-| Developer guide | `docs/developer-guide.md` (or `docs/developer-guide/`) | People maintaining the project | [references/developer-guide.md](references/developer-guide.md) |
+| User guide | `docs/USER_GUIDE.md` (or `docs/user-guide/` once it outgrows one file) | People using the project | [references/user-guide.md](references/user-guide.md) |
+| Developer guide | `docs/DEVELOPER_GUIDE.md` (or `docs/developer-guide/`) | People maintaining the project | [references/developer-guide.md](references/developer-guide.md) |
 | License | `LICENSE` (repo root) | Anyone reusing the code | see [License](#license) |
 
 - Add other documents (changelog, contributing) only when they have a real purpose. Don't create empty placeholders. A `CONTRIBUTING.md` is a few lines pointing to the developer guide. If the project archives old plans, say in the archive that they are history, not guidance.

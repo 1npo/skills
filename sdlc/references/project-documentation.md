@@ -10,8 +10,8 @@ All standard project docs live in `docs/`, apart from the root `README.md` and `
 docs/
 ├── README.md              # Index of the docs
 ├── GLOSSARY.md            # Project language
-├── user-guide.md          # For people using the project (owned by documentation)
-├── developer-guide.md     # For people maintaining it (owned by documentation)
+├── USER_GUIDE.md          # For people using the project (owned by documentation)
+├── DEVELOPER_GUIDE.md     # For people maintaining it (owned by documentation)
 ├── architecture/
 │   ├── overview.md        # Modules and how they relate
 │   └── modules/

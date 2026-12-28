@@ -37,8 +37,8 @@ Optional, only if useful: a short feature list, supported platforms.
 
 Group links by audience. Each group is a lead-in line linking the guide, then a bulleted list of links to the important top-level sections of that guide (`guide.md#section`), not just the guide itself:
 
-- `For users, in the [user guide](docs/user-guide.md):` getting started, common tasks, scheduling/deployment, troubleshooting, and any detail docs a user needs (configuration reference, supported sites).
-- `For contributors, in the [developer guide](docs/developer-guide.md):` getting started, architecture, how to make changes, testing, and release.
+- `For users, in the [user guide](docs/USER_GUIDE.md):` getting started, common tasks, scheduling/deployment, troubleshooting, and any detail docs a user needs (configuration reference, supported sites).
+- `For contributors, in the [developer guide](docs/DEVELOPER_GUIDE.md):` getting started, architecture, how to make changes, testing, and release.
 
 Include a group only for a guide the project has. Replace "users" and "contributors" with the real audience when it's known, such as "For the data engineer". For a guide split into pages, link its `index.md` and the pages that matter most.
 
@@ -68,19 +68,19 @@ name do-the-thing input.txt
 
 ## Documentation
 
-For users, in the [user guide](docs/user-guide.md):
+For users, in the [user guide](docs/USER_GUIDE.md):
 
-- [Getting started](docs/user-guide.md#getting-started)
-- [Usage by task](docs/user-guide.md#usage-by-task)
-- [Troubleshooting](docs/user-guide.md#troubleshooting)
+- [Getting started](docs/USER_GUIDE.md#getting-started)
+- [Usage by task](docs/USER_GUIDE.md#usage-by-task)
+- [Troubleshooting](docs/USER_GUIDE.md#troubleshooting)
 
-For contributors, in the [developer guide](docs/developer-guide.md):
+For contributors, in the [developer guide](docs/DEVELOPER_GUIDE.md):
 
-- [Getting started](docs/developer-guide.md#getting-started)
-- [Architecture](docs/developer-guide.md#architecture)
-- [How to make changes](docs/developer-guide.md#how-to-make-changes)
-- [Testing](docs/developer-guide.md#testing)
-- [Build, release and deploy](docs/developer-guide.md#build-release-and-deploy)
+- [Getting started](docs/DEVELOPER_GUIDE.md#getting-started)
+- [Architecture](docs/DEVELOPER_GUIDE.md#architecture)
+- [How to make changes](docs/DEVELOPER_GUIDE.md#how-to-make-changes)
+- [Testing](docs/DEVELOPER_GUIDE.md#testing)
+- [Build, release and deploy](docs/DEVELOPER_GUIDE.md#build-release-and-deploy)
 
 ## License
 
