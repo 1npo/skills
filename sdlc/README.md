@@ -5,7 +5,6 @@ sdlc/                                  # Shared rules, templates and this index
 ├── SKILL.md                           # [LIVING | HUMAN] Which documents the agent reads for each task
 ├── README.md                          # [LIVING | HUMAN] This index
 ├── references/                        # How you work
-│   ├── sdlc.md                        # [LIVING | HUMAN] Lifecycle, stages, principles and skill structure
 │   ├── vocabulary.md                  # [LIVING | HUMAN] Terms, including what an interface is
 │   ├── design-principles.md           # [LIVING | HUMAN] Deep modules, seams, deepening and testability
 │   ├── project-documentation.md       # [LIVING | HUMAN] A project's docs/ standard and work folders
@@ -66,21 +65,6 @@ domain-modeling/                       # Project language and decisions
 # HUMAN: changes in meaning require your approval
 ```
 
-## Command table
+## Stages and commands
 
-[sdlc.md](references/sdlc.md#stages) says what each stage is for and which commands only you can start.
-
-`<work>` stands for a folder such as `docs/work/2026-12-27-team-invites`.
-
-| Command | How you'd use it | Practical example |
-|---|---|---|
-| `/sdlc-define` | **You type it** to start every change | `/sdlc-define add team invitations` |
-| `/sdlc-explore` | **Only you type it**, to be interviewed about an idea without starting a change | `/sdlc-explore should this tool store data in SQLite or flat files?` |
-| `/sdlc-plan` | **You paste it** from Define's priming prompt, in a new session | `/sdlc-plan <work>/design.md` |
-| `/sdlc-build` | **You paste it** once per build session | `/sdlc-build session 1 of <work>/plan.md` |
-| `/sdlc-review` | **You paste it** after the last build session | `/sdlc-review <work>` |
-| `/sdlc-maintain` | **You type it**, or the agent starts it, for a problem, support question or retirement | `/sdlc-maintain users get invitation emails twice` |
-| `/sdlc-health-check` | **Only you type it**, whenever you want to audit a project | `/sdlc-health-check` |
-| `/sdlc-release` | **Only you type it**, when you're ready to ship | `/sdlc-release 1.4.0` |
-| `/domain-modeling` | **Mostly the agent**, during Define. You'd type it to settle a term or record a decision by itself. | `/domain-modeling is it "invite" or "invitation"?` |
-| `/sdlc` | **The agent**, when another command loads the shared rules. You'd rarely type it. | `/sdlc what counts as an interface change?` |
+The [root README](../README.md#stages) says what each stage is for, who can start each skill and how.

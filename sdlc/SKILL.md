@@ -1,6 +1,6 @@
 ---
 name: sdlc
-description: Shared rules for the user's software lifecycle - stages, vocabulary, design principles, project documentation standard, change protocol, team processes, handoffs, model policy, interview technique and templates. Load before designing or restructuring code, writing or changing a project's docs/ files, changing an interface, module dependency or data ownership, planning or building from a docs/work/ design.md or plan.md, or writing a priming prompt, and whenever another skill says to load sdlc.
+description: Shared rules for the user's software lifecycle - vocabulary, design principles, project documentation standard, change protocol, team processes, handoffs, model policy, interview technique and templates. Load before designing or restructuring code, writing or changing a project's docs/ files, changing an interface, module dependency or data ownership, planning or building from a docs/work/ design.md or plan.md, or writing a priming prompt, and whenever another skill says to load sdlc.
 ---
 
 # SDLC
@@ -15,7 +15,6 @@ If a team or employer process applies, or might, read [team-processes.md](refere
 
 | Task | Read |
 |---|---|
-| Understand the stages, or where a request belongs | [sdlc.md](references/sdlc.md) |
 | Any discussion that uses design terms | [vocabulary.md](references/vocabulary.md) |
 | Any design or restructuring of code, at any size | [vocabulary.md](references/vocabulary.md), [design-principles.md](references/design-principles.md) |
 | Read or write a project's `docs/` | [project-documentation.md](references/project-documentation.md) |
