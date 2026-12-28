@@ -57,7 +57,7 @@ Bumping triggers a release, which CI performs on push to `main`.
 `/sdlc-release` runs a release: these steps, plus following CI until the release is published. Only the user can start it, so when they ask to bump, release or cut a version without it, tell them to type it.
 
 - Versions are SemVer (`MAJOR.MINOR.PATCH`). If the user doesn't say which part, infer it from the changes since the last tag (breaking -> major, feature -> minor, fix/docs -> patch) and state your choice.
-- Use the language-specific bump tool; never hand-edit version strings. Find it in the `<lang>-projects` skill (Python: `py-projects`). If the language has no tool there yet, say so and ask rather than improvising.
+- Use the language-specific bump tool; never hand-edit version strings. Find it in the `projects-<lang>` skill (Python: `projects-py`). If the language has no tool there yet, say so and ask rather than improvising.
 - Claude never creates release tags. CI tags and publishes when a push to `main` contains a new version. A bump is therefore a release, and merging it to `main` is what triggers it.
 
 ### Steps
@@ -71,6 +71,6 @@ Bumping triggers a release, which CI performs on push to `main`.
 
 ### CI
 
-- The release workflow (`release.yaml` in `py-projects/templates/.github/workflows/`) runs the test workflow, then tags `vX.Y.Z` if that tag doesn't exist yet, then publishes.
+- The release workflow (`release.yaml` in `projects-py/templates/.github/workflows/`) runs the test workflow, then tags `vX.Y.Z` if that tag doesn't exist yet, then publishes.
 - Publishing is currently a no-op echo. PyPI (public apps) and a self-hosted Gitea (private apps) are planned.
 - If a repo has no release workflow, say so instead of tagging locally; offer to add it from the template.

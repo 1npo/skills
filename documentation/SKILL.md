@@ -1,5 +1,5 @@
 ---
-name: docs-project
+name: documentation
 description: How to write and maintain a project's documentation - README, user guide, developer guide and license - in any language or project type. Covers which documents a project needs, what goes in each, wording, formatting, and how to verify them. Use when creating a project, when writing, rewriting, updating or reviewing any documentation, and whenever a change affects features, options, commands, configuration, output, setup, architecture, conventions, or the build/test/release workflow, even if the user doesn't mention docs.
 ---
 

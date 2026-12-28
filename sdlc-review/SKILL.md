@@ -16,7 +16,7 @@ The procedure is [review.md](references/review.md). This file says how you carry
 ## Assessing
 
 - If this session built the work, say that review needs a new session and give the prompt for it.
-- Run the project's checks first. Load the language and testing skills that apply, and `docs-project`; give them to the standards reviewer and use them when fixing.
+- Run the project's checks first. Load the language and testing skills that apply, and `documentation`; give them to the standards reviewer and use them when fixing.
 - Start three subagents at once, each with a fresh context: **spec**, **standards** and **architecture**. Give each the work folder, the base and work branches, and only the documents and skills for its direction. Don't give them your opinion of the work.
 - Call the Skill tool with `code-review` on the work branch for bugs. Don't ask for `max` or `ultra` unless the user does.
 - Verify each finding against the code before reporting it, and merge duplicates.

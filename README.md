@@ -4,7 +4,7 @@ My suite of agent skills.
 
 The core is a set of skills that define my agent-assisted software development workflow (**agentic SDLC**). I use these at each stage of the agentic SDLC to define, plan, build, review, release, and make changes to my projects.
 
-The other skills provide useful reusable tools, or enforce my preferences on things like git workflows, documentation, testing, and language-specific project setups.
+The other skills are useful tools or give the model my preferences and conventions.
 
 > [!IMPORTANT]
 > **Read [The Agentic SDLC](sdlc/references/sdlc.md) document first.** It describes the workflow
@@ -40,10 +40,10 @@ Only you can start `sdlc-release`, `sdlc-health-check` and `sdlc-explore`; the a
 | Skill | What it does |
 |---|---|
 | [`git-workflow`](git-workflow/SKILL.md) | How to commit, branch, merge, push and release. |
-| [`docs-project`](docs-project/SKILL.md) | How to write a project's README, guides and license. |
-| [`py-projects`](py-projects/SKILL.md) | Conventions for Python projects. |
-| [`py-unit-tests`](py-unit-tests/SKILL.md) | How to write and run Python unit tests. |
-| [`c-projects`](c-projects/SKILL.md) | Conventions for C projects, including Pebble apps. |
+| [`documentation`](documentation/SKILL.md) | How to write a project's README, guides and license. |
+| [`unit-tests`](unit-tests/SKILL.md) | How to write and run unit tests in any language. |
+| [`projects-c`](projects-c/SKILL.md) | Conventions for C projects, including Pebble apps. |
+| [`projects-py`](projects-py/SKILL.md) | Conventions for Python projects, including their test layout. |
 
 ## Usage
 
