@@ -1,10 +1,12 @@
-# <Work title>
-
+---
 Status: Exploring | Defining | Approved | Done
 Level: Light | Full (omit while Exploring)
 Date: YYYY-MM-DD
 Plan: Needed | Not needed, one session (set at the handoff)
-Request: <link to the change request file, or the request in a sentence>
+Request: "<path to the change request file, or the request in a sentence>"
+---
+
+# <Work title>
 
 <!-- Written for you, not for agents. Keep it short: a line or two per point, and drop sections with nothing to say. Notes and progress go in plan.md. -->
 

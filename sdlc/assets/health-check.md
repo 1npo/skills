@@ -1,6 +1,8 @@
-# Health check: YYYY-MM-DD
-
+---
 Commit: <commit the checks ran at>
+---
+
+# Health check: YYYY-MM-DD
 
 ## Findings
 
