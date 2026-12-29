@@ -43,7 +43,7 @@ For anything that runs unattended, recommend a way for it to report its own fail
 When the checks are complete and the project's documentation doesn't align with the standard, ask the user: "Do you want me to migrate the documentation to the structure this standard defines?" Ask it as its own question, apart from approval to fix other findings, and say what would move, be renamed, be split or be created.
 
 - Ask it every run that finds such a gap. Don't migrate without a yes, and don't leave the gaps to the list of findings without asking.
-- A yes covers every documentation gap: file names and locations, the index, the glossary, the architecture docs, splitting guides that have outgrown one file, missing sections, and change requests and plans. Only a document the user has said isn't needed is left out.
+- A yes covers every documentation gap: file names and locations, the index, the glossary, the architecture docs, missing sections, and change requests and plans. Only a document the user has said isn't needed is left out.
 - Changes in meaning are still drafts for the user to review.
 - Don't invent what a record would have held, such as a design for work that is already done.
 

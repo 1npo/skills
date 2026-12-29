@@ -26,6 +26,8 @@ docs/
         └── plan.md        # For agents: plan, notes and progress
 ```
 
+`USER_GUIDE.md` and `DEVELOPER_GUIDE.md` are always those files. The `documentation` skill says when an extra page may go in `user-guide/` or `developer-guide/`.
+
 Create a file or folder only when there is something to put in it, and drop the parts of a template that don't apply. Dates are `YYYY-MM-DD`.
 
 ## Which documents a project needs

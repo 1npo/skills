@@ -67,4 +67,4 @@ This section is a convenience. Nothing else in the guide may depend on it; every
 - Verify instructions by following them literally from a clean state when feasible.
 - Document the *why* where code can't (decisions, constraints, trade-offs); don't narrate what the code obviously does.
 - Keep it navigable: a table of contents, stable headings, and links to files by relative path.
-- Keep it on one page while it can still be searched comfortably with Ctrl+F, up to roughly 600 lines. Past that, split into `docs/developer-guide/` with an `index.md` linking every page.
+- Keep it in `docs/DEVELOPER_GUIDE.md`, however long it gets. [SKILL.md](../SKILL.md#which-documents-a-project-needs) says when a page may go in `docs/developer-guide/`.
