@@ -53,9 +53,4 @@ Then, across the recipes:
 - Document defaults and error behavior, not just the happy path.
 - No implementation details unless they change what the user sees; those go in the developer guide.
 - Remove documentation for removed features; note renames/removals in the changelog if the project keeps one.
-- Large guides: split into `docs/user-guide/` with an `index.md` that links every page and says what each is for. Split when recipes or reference tables start to bury the getting-started material. A split that works well:
-  - `index.md`: overview, installation, getting started, running it, configuration, secrets, troubleshooting, limitations
-  - `recipes.md`: usage by task
-  - a reference page named for what it lists, such as `commands.md` or `workflows.md`, with a table per category and an explanation of its columns
-
-  Each page links back to the index.
+- Keep it in `docs/USER_GUIDE.md`, however long it gets. [SKILL.md](../SKILL.md#which-documents-a-project-needs) says when a page may go in `docs/user-guide/`.

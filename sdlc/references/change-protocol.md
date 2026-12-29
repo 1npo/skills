@@ -24,7 +24,7 @@ Internal changes that preserve interfaces, dependencies and data ownership proce
 
 No single check is enough, so use the layers that apply:
 
-- **Project instructions** (`CLAUDE.md` or `AGENTS.md`) that carry this protocol into every session.
+- **Project instructions** (`AGENTS.md`, which `CLAUDE.md` imports) that carry this protocol into every session.
 - **CI checks** for public entry points and allowed dependencies.
 - **Generated interface reports**, where the language supports them.
 - **Review** of behavior, errors, side effects and type meanings, which signature checks can't verify.

@@ -4,7 +4,7 @@ The standard for the docs of a project that uses this SDLC. Terms are in [vocabu
 
 ## Layout
 
-All standard project docs live in `docs/`, apart from the root `README.md` and `LICENSE`.
+All standard project docs live in `docs/`, apart from the root `README.md`, `LICENSE`, `AGENTS.md` and `CLAUDE.md`.
 
 ```text
 docs/
@@ -26,7 +26,13 @@ docs/
         └── plan.md        # For agents: plan, notes and progress
 ```
 
+`USER_GUIDE.md` and `DEVELOPER_GUIDE.md` are always those files. The `documentation` skill says when an extra page may go in `user-guide/` or `developer-guide/`.
+
 Create a file or folder only when there is something to put in it, and drop the parts of a template that don't apply. Dates are `YYYY-MM-DD`.
+
+## Agent instructions
+
+Instructions for agents go in `AGENTS.md` at the repository root. `CLAUDE.md` beside it contains only `@AGENTS.md`, so that Claude Code reads the same file. Never write instructions into `CLAUDE.md`; if it already holds some, move them to `AGENTS.md`.
 
 ## Which documents a project needs
 
@@ -47,18 +53,26 @@ A document you have said isn't needed is noted in one line under "Not needed" in
 | Document | Kind | Control |
 |---|---|---|
 | `docs/README.md` | Living | Agent |
-| `GLOSSARY.md`, architecture docs | Living | Human |
-| Root `README.md`, `LICENSE`, user and developer guides | Living | Human |
-| Change requests | Record | Human (the agent never edits them) |
+| `docs/GLOSSARY.md` | Living | Human |
+| `docs/USER_GUIDE.md` | Living | Human |
+| `docs/DEVELOPER_GUIDE.md` | Living | Human |
+| Extra pages in `docs/user-guide/` and `docs/developer-guide/` | Living | Human |
+| `docs/architecture/overview.md` | Living | Human |
+| `docs/architecture/modules/<module>.md` | Living | Human |
+| Root `README.md` | Living | Human |
+| `LICENSE` | Living | Human |
+| `AGENTS.md` | Living | Human |
+| `CLAUDE.md`, which holds only `@AGENTS.md` | Living | Agent |
+| Change requests, `docs/requests/` | Record | Human (the agent never edits them) |
 | `design.md` | Record | Human, except its Outcome and High-impact changes sections, which the agent writes |
 | `plan.md` | Record | Agent (approving it is a Plan step) |
-| Health check reports | Record | Agent |
+| Health check reports, `docs/health-checks/` | Record | Agent |
 
 ## Documentation index
 
 `docs/README.md` is a **plain-text tree, never a table**, of the actual current documentation folders and files ([template](../assets/documentation-index.md)).
 
-- Each line has a comment describing the file or folder. Files are labeled `[LIVING|RECORD | HUMAN|AGENT]`.
+- Each line has a comment describing the file or folder. A comment says what the file holds and nothing else: no status or ownership tags, and no legend.
 - No wildcards, placeholder names or files that don't exist.
 - Update the tree when docs are added, removed or renamed, and the comments when descriptions or statuses change.
 - While a project's conversion to this standard is incomplete, list the uncovered areas in plain text below the tree.

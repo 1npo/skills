@@ -110,7 +110,7 @@ A prototype answers a question about what you want, such as how a flow should fe
 | 3.12 Check your understanding | Test whether you can reason about the design | - | Yes, one or two scenarios | Yes, covering the major flows and decisions |
 | 3.13 Approve the design | **You approve** module responsibilities and seams, interfaces, dependencies and data ownership | - | Yes | Yes |
 | 3.14 Update documentation | Finalize `design.md` and update the living docs and index | - | Yes, affected docs | Yes |
-| 3.15 Set project rules | Propose documentation and change rules for `CLAUDE.md` or `AGENTS.md` | - | If adopted rules are missing | If rules are missing or need updating |
+| 3.15 Set project rules | Propose documentation and change rules for `AGENTS.md`, with a `CLAUDE.md` that contains only `@AGENTS.md` | - | If adopted rules are missing | If rules are missing or need updating |
 
 Major findings send you back to the relevant design step. A changed design gets another understanding check where needed. After step 3.13, filling a gap with a new or changed interface, dependency or data ownership counts as a change under the change protocol.
 

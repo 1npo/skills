@@ -16,10 +16,12 @@ The two guides depend on the project. Add a user guide when people use it and ne
 | Document | Location | Audience | Instructions |
 |---|---|---|---|
 | README | `README.md` (repo root) | Anyone landing on the repo | [references/readme.md](references/readme.md) |
-| User guide | `docs/USER_GUIDE.md` (or `docs/user-guide/` once it outgrows one file) | People using the project | [references/user-guide.md](references/user-guide.md) |
-| Developer guide | `docs/DEVELOPER_GUIDE.md` (or `docs/developer-guide/`) | People maintaining the project | [references/developer-guide.md](references/developer-guide.md) |
+| User guide | `docs/USER_GUIDE.md` | People using the project | [references/user-guide.md](references/user-guide.md) |
+| Developer guide | `docs/DEVELOPER_GUIDE.md` | People maintaining the project | [references/developer-guide.md](references/developer-guide.md) |
 | License | `LICENSE` (repo root) | Anyone reusing the code | see [License](#license) |
 
+- **`docs/USER_GUIDE.md` and `docs/DEVELOPER_GUIDE.md` exist under exactly those names, in every project that has these guides.** Never replace, rename or move one into a folder.
+- **Keep each guide in that one file.** Length, a line count or a long reference table is no reason to split it. Moving content out is very rare: when some of it would clearly make more sense in its own file, say which and why and ask first. It then goes in `docs/user-guide/` or `docs/developer-guide/`, and the main guide links to it.
 - Add other documents (changelog, contributing) only when they have a real purpose. Don't create empty placeholders. A `CONTRIBUTING.md` is a few lines pointing to the developer guide. If the project archives old plans, say in the archive that they are history, not guidance.
 - Where a language ecosystem has its own conventional doc tooling or location, follow it in addition to these, not instead of them. The files the project needs still exist. See the relevant language skill.
 

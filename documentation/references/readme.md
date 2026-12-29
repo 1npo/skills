@@ -40,7 +40,7 @@ Group links by audience. Each group is a lead-in line linking the guide, then a 
 - `For users, in the [user guide](docs/USER_GUIDE.md):` getting started, common tasks, scheduling/deployment, troubleshooting, and any detail docs a user needs (configuration reference, supported sites).
 - `For contributors, in the [developer guide](docs/DEVELOPER_GUIDE.md):` getting started, architecture, how to make changes, testing, and release.
 
-Include a group only for a guide the project has. Replace "users" and "contributors" with the real audience when it's known, such as "For the data engineer". For a guide split into pages, link its `index.md` and the pages that matter most.
+Include a group only for a guide the project has. Replace "users" and "contributors" with the real audience when it's known, such as "For the data engineer".
 
 Link only sections that exist, and check that each anchor resolves. Keep each list to the handful a reader is most likely to want; the guides' tables of contents cover the rest.
 

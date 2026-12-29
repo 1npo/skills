@@ -60,8 +60,8 @@ The hypothesis is that following a structured process like this will help make s
 * Gates, checks, and reviews are performed when they should be
 * Documentation for human review is clearly defined, concise, relevant, and digestible
 * Human- and agent-managed documentation (eg, plan, session, or memory files) are kept separate
-* All documentation is maintained and kept current
-* All projects following this standard are built and documented in a consistent way
+* All documentation is maintained and kept current and aligned with the codebase
+* All projects following this standard are built and documented consistently
 
 ### Stages
 
