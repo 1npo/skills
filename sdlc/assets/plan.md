@@ -1,9 +1,11 @@
-# <Work title>: plan
-
+---
 Status: Draft | Approved
 Date: YYYY-MM-DD
-Design: [design.md](design.md)
+Design: design.md
 Work branch: <type>/<slug>
+---
+
+# <Work title>: plan
 
 <!-- The agent's working file. Status is Approved once you approve the plan at the Plan stage. -->
 
