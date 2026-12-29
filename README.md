@@ -24,6 +24,7 @@ The other skills are useful tools or give the agent my preferences and conventio
 | SDLC | [`sdlc-plan`](sdlc-plan/SKILL.md) | Turns an approved design into a delivery plan of slices and build sessions. |
 | SDLC | [`sdlc-release`](sdlc-release/SKILL.md) | Bumps, merges, pushes, watches CI and verifies what was published. |
 | SDLC | [`sdlc-review`](sdlc-review/SKILL.md) | Checks the work against its spec, standards and architecture, looks for bugs and fixes what I approve. |
+| Conventions | [`ui-elements`](ui-elements/SKILL.md) | What goes on screen: data as data, and no subtext. |
 | Conventions | [`unit-tests`](unit-tests/SKILL.md) | How to write and run unit tests in any language. |
 
 ## Install
