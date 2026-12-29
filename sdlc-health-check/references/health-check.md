@@ -38,13 +38,13 @@ If you say an inferred document isn't needed, record it in `docs/README.md` as t
 
 For anything that runs unattended, recommend a way for it to report its own failures. This is advice, not a requirement.
 
-## Convert the documentation
+## Migrating the documentation
 
-A health check's required outcome is that the project's documentation matches the standard. Every documentation gap is converted in the same run: file names and locations, the index, the glossary, the architecture docs, splitting guides that have outgrown one file, missing sections, and moving change requests and plans to where the standard puts them.
+When the checks are complete and the project's documentation doesn't align with the standard, ask the user: "Do you want me to migrate the documentation to the structure this standard defines?" Ask it as its own question, apart from approval to fix other findings, and say what would move, be renamed, be split or be created.
 
-- Conversion isn't offered as optional, as a later task or as a choice between keeping the old form and adopting the standard. Only a document you have said isn't needed is left out.
-- You still approve before anything changes, and you review the drafts.
-- The run isn't finished while a documentation finding is open. If one can't be closed, say which and why, and ask.
+- Ask it every run that finds such a gap. Don't migrate without a yes, and don't leave the gaps to the list of findings without asking.
+- A yes covers every documentation gap: file names and locations, the index, the glossary, the architecture docs, splitting guides that have outgrown one file, missing sections, and change requests and plans. Only a document the user has said isn't needed is left out.
+- Changes in meaning are still drafts for the user to review.
 - Don't invent what a record would have held, such as a design for work that is already done.
 
 ## Past checks
@@ -64,7 +64,11 @@ A skipped check keeps its earlier result, and its open findings are reported aga
 
 1. **Report** the findings. Saving the report and listing it in the index are the only changes made before you agree to more.
 2. **Ask** before changing anything.
-3. After you agree, on a branch, [convert the documentation](#convert-the-documentation). Edits that need approval under the project documentation standard are drafts until you give it.
+3. After you agree, on a branch:
+   - fix the findings you agreed to;
+   - [migrate the documentation](#migrating-the-documentation), if you said yes to that.
+
+   Edits that need approval under the project documentation standard are drafts until you give it.
 4. **Code and CI changes go to Define.** Offer to start it here, or give its priming prompt.
 5. Commit the report with the fixes. With nothing to fix, ask whether to commit it.
 
