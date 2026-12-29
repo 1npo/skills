@@ -38,6 +38,15 @@ If you say an inferred document isn't needed, record it in `docs/README.md` as t
 
 For anything that runs unattended, recommend a way for it to report its own failures. This is advice, not a requirement.
 
+## Convert the documentation
+
+A health check's required outcome is that the project's documentation matches the standard. Every documentation gap is converted in the same run: file names and locations, the index, the glossary, the architecture docs, splitting guides that have outgrown one file, missing sections, and moving change requests and plans to where the standard puts them.
+
+- Conversion isn't offered as optional, as a later task or as a choice between keeping the old form and adopting the standard. Only a document you have said isn't needed is left out.
+- You still approve before anything changes, and you review the drafts.
+- The run isn't finished while a documentation finding is open. If one can't be closed, say which and why, and ask.
+- Don't invent what a record would have held, such as a design for work that is already done.
+
 ## Past checks
 
 Each run is saved as `docs/health-checks/<date>.md`, starting from the `sdlc` skill's health check template.
@@ -55,9 +64,7 @@ A skipped check keeps its earlier result, and its open findings are reported aga
 
 1. **Report** the findings. Saving the report and listing it in the index are the only changes made before you agree to more.
 2. **Ask** before changing anything.
-3. After you agree, on a branch:
-   - fix agent-maintained files;
-   - draft changes to the others for your approval.
+3. After you agree, on a branch, [convert the documentation](#convert-the-documentation). Edits that need approval under the project documentation standard are drafts until you give it.
 4. **Code and CI changes go to Define.** Offer to start it here, or give its priming prompt.
 5. Commit the report with the fixes. With nothing to fix, ask whether to commit it.
 

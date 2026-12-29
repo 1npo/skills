@@ -34,31 +34,17 @@ The `documentation` skill covers the root `README.md`, the license and the user 
 
 A document you have said isn't needed is noted in one line under "Not needed" in the documentation index, and isn't proposed again.
 
-## Living documents and records
+## Approval
 
-- **Living** documents describe the project as it is now and are kept current.
-- **Records** preserve a decision or an individual effort.
+An agent may draft and edit any doc, but a change in meaning to these needs your approval: the root `README.md`, `LICENSE`, the user and developer guides, the glossary, the architecture docs and `design.md` (apart from its Outcome and High-impact changes sections, which the agent writes). Approving a change also approves the matching doc edits.
 
-## Control
-
-- **Human-controlled:** an agent may draft and edit, but changes in meaning need your approval. Approving a change also approves the matching doc edits.
-- **Agent-maintained:** an agent may update it without separate approval. It can't be used to change approved requirements or architecture.
-
-| Document | Kind | Control |
-|---|---|---|
-| `docs/README.md` | Living | Agent |
-| `GLOSSARY.md`, architecture docs | Living | Human |
-| Root `README.md`, `LICENSE`, user and developer guides | Living | Human |
-| Change requests | Record | Human (the agent never edits them) |
-| `design.md` | Record | Human, except its Outcome and High-impact changes sections, which the agent writes |
-| `plan.md` | Record | Agent (approving it is a Plan step) |
-| Health check reports | Record | Agent |
+The agent maintains the documentation index, `plan.md` and health check reports without asking, but can't use them to change approved requirements or architecture. It never edits your change requests.
 
 ## Documentation index
 
 `docs/README.md` is a **plain-text tree, never a table**, of the actual current documentation folders and files ([template](../assets/documentation-index.md)).
 
-- Each line has a comment describing the file or folder. Files are labeled `[LIVING|RECORD | HUMAN|AGENT]`.
+- Each line has a comment describing the file or folder. A comment says what the file holds and nothing else: no status or ownership tags, and no legend.
 - No wildcards, placeholder names or files that don't exist.
 - Update the tree when docs are added, removed or renamed, and the comments when descriptions or statuses change.
 - While a project's conversion to this standard is incomplete, list the uncovered areas in plain text below the tree.
@@ -102,7 +88,7 @@ When a change is too long to describe in a message, write it in `docs/requests/<
 
 ## Work records
 
-`docs/work/<date>-<slug>/` holds two files for one effort. They stay editable while the work is active, then become historical. The living docs describe the project afterward.
+`docs/work/<date>-<slug>/` holds two files for one effort. They stay editable while the work is active, then become historical. The other docs describe the project afterward.
 
 | File | Written for | Holds |
 |---|---|---|
