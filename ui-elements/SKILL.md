@@ -16,7 +16,9 @@ For example, "Matches 9 transactions. The rule will apply to new ones..." become
 A label and its element say what they are. Never put a subtext, hint, caption or explanation below a UI element, a title or a heading. There are two exceptions:
 
 - the user explicitly asks for that text;
-- a well-established UX convention calls for a hint there, such as a validation error beside the field it is about, or a password's requirements.
+- it is a common design pattern or well-established UX convention, such as the greyed placeholder inside a text input or search bar, a validation error beside the field it is about, or a password's requirements.
+
+So keep and write input placeholders: they are inside the element and often show what it is for.
 
 ## Check before showing it
 
