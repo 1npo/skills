@@ -63,7 +63,7 @@ Survey before asking anything the code or docs can answer. Cover current modules
 Each recommendation states its benefit, risk, rough effort and timing: **before the change, alongside it, later or not recommended**.
 
 - **The survey doesn't restructure code.**
-- What goes in the project docs and what stays in `design.md` follows the project documentation standard.
+- What goes in living docs and what stays in `design.md` follows the project documentation standard.
 - Observed behavior isn't automatically intended. Mark uncertainties for your review, so bugs don't become documented guarantees.
 - Inferred requirements need your confirmation.
 
@@ -109,8 +109,8 @@ A prototype answers a question about what you want, such as how a flow should fe
 | 3.11 Challenge independently | A fresh-context agent looks for flaws | - | If a specific risk calls for it | Yes |
 | 3.12 Check your understanding | Test whether you can reason about the design | - | Yes, one or two scenarios | Yes, covering the major flows and decisions |
 | 3.13 Approve the design | **You approve** module responsibilities and seams, interfaces, dependencies and data ownership | - | Yes | Yes |
-| 3.14 Update documentation | Finalize `design.md` and update the project docs and index | - | Yes, affected docs | Yes |
-| 3.15 Set project rules | Propose documentation and change rules for `CLAUDE.md` or `AGENTS.md` | - | If adopted rules are missing | If rules are missing or need updating |
+| 3.14 Update documentation | Finalize `design.md` and update the living docs and index | - | Yes, affected docs | Yes |
+| 3.15 Set project rules | Propose documentation and change rules for `AGENTS.md`, with a `CLAUDE.md` that contains only `@AGENTS.md` | - | If adopted rules are missing | If rules are missing or need updating |
 
 Major findings send you back to the relevant design step. A changed design gets another understanding check where needed. After step 3.13, filling a gap with a new or changed interface, dependency or data ownership counts as a change under the change protocol.
 
@@ -165,5 +165,5 @@ Throughout Light and Full, save approvals, decisions and open questions in `desi
 | Level | Outputs |
 |---|---|
 | Skip | A level choice, and nothing else |
-| Light | `design.md`, `plan.md`, affected project docs, an updated index and a priming prompt |
+| Light | `design.md`, `plan.md`, affected living docs, an updated index and a priming prompt |
 | Full | The same, plus architecture docs and proposed project rules |

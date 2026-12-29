@@ -25,7 +25,7 @@ It judges them against the SDLC skills, `documentation`, `git-workflow` and the 
 | Metadata and versions | Manifests, lockfiles and version files | the language skill, `git-workflow` |
 | CI/CD and release | Pipelines and release automation | the language skill, `git-workflow`, `sdlc-release` |
 | Git practice | Branches and commits | `git-workflow` |
-| Agent instructions | `CLAUDE.md` or `AGENTS.md` | `sdlc` |
+| Agent instructions | `AGENTS.md`, and a `CLAUDE.md` that contains only `@AGENTS.md` | `sdlc` |
 | Unattended operation | Anything that runs without someone watching | the advice below |
 
 Add a check when the repository has something these don't cover. If there is no skill for the language, say so and judge by the others.
@@ -65,10 +65,8 @@ A skipped check keeps its earlier result, and its open findings are reported aga
 1. **Report** the findings. Saving the report and listing it in the index are the only changes made before you agree to more.
 2. **Ask** before changing anything.
 3. After you agree, on a branch:
-   - fix the findings you agreed to;
+   - fix the findings you agreed to in agent-maintained files, and draft changes to the others for your approval;
    - [migrate the documentation](#migrating-the-documentation), if you said yes to that.
-
-   Edits that need approval under the project documentation standard are drafts until you give it.
 4. **Code and CI changes go to Define.** Offer to start it here, or give its priming prompt.
 5. Commit the report with the fixes. With nothing to fix, ask whether to commit it.
 

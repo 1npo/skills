@@ -4,7 +4,7 @@ The standard for the docs of a project that uses this SDLC. Terms are in [vocabu
 
 ## Layout
 
-All standard project docs live in `docs/`, apart from the root `README.md` and `LICENSE`.
+All standard project docs live in `docs/`, apart from the root `README.md`, `LICENSE`, `AGENTS.md` and `CLAUDE.md`.
 
 ```text
 docs/
@@ -30,17 +30,43 @@ docs/
 
 Create a file or folder only when there is something to put in it, and drop the parts of a template that don't apply. Dates are `YYYY-MM-DD`.
 
+## Agent instructions
+
+Instructions for agents go in `AGENTS.md` at the repository root. `CLAUDE.md` beside it contains only `@AGENTS.md`, so that Claude Code reads the same file. Never write instructions into `CLAUDE.md`; if it already holds some, move them to `AGENTS.md`.
+
 ## Which documents a project needs
 
 The `documentation` skill covers the root `README.md`, the license and the user and developer guides, including which of them a project needs. Every document in `docs/` that this standard describes depends on the project.
 
 A document you have said isn't needed is noted in one line under "Not needed" in the documentation index, and isn't proposed again.
 
-## Approval
+## Living documents and records
 
-An agent may draft and edit any doc, but a change in meaning to these needs your approval: the root `README.md`, `LICENSE`, the user and developer guides, the glossary, the architecture docs and `design.md` (apart from its Outcome and High-impact changes sections, which the agent writes). Approving a change also approves the matching doc edits.
+- **Living** documents describe the project as it is now and are kept current.
+- **Records** preserve a decision or an individual effort.
 
-The agent maintains the documentation index, `plan.md` and health check reports without asking, but can't use them to change approved requirements or architecture. It never edits your change requests.
+## Control
+
+- **Human-controlled:** an agent may draft and edit, but changes in meaning need your approval. Approving a change also approves the matching doc edits.
+- **Agent-maintained:** an agent may update it without separate approval. It can't be used to change approved requirements or architecture.
+
+| Document | Kind | Control |
+|---|---|---|
+| `docs/README.md` | Living | Agent |
+| `docs/GLOSSARY.md` | Living | Human |
+| `docs/USER_GUIDE.md` | Living | Human |
+| `docs/DEVELOPER_GUIDE.md` | Living | Human |
+| Extra pages in `docs/user-guide/` and `docs/developer-guide/` | Living | Human |
+| `docs/architecture/overview.md` | Living | Human |
+| `docs/architecture/modules/<module>.md` | Living | Human |
+| Root `README.md` | Living | Human |
+| `LICENSE` | Living | Human |
+| `AGENTS.md` | Living | Human |
+| `CLAUDE.md`, which holds only `@AGENTS.md` | Living | Agent |
+| Change requests, `docs/requests/` | Record | Human (the agent never edits them) |
+| `design.md` | Record | Human, except its Outcome and High-impact changes sections, which the agent writes |
+| `plan.md` | Record | Agent (approving it is a Plan step) |
+| Health check reports, `docs/health-checks/` | Record | Agent |
 
 ## Documentation index
 
@@ -90,7 +116,7 @@ When a change is too long to describe in a message, write it in `docs/requests/<
 
 ## Work records
 
-`docs/work/<date>-<slug>/` holds two files for one effort. They stay editable while the work is active, then become historical. The other docs describe the project afterward.
+`docs/work/<date>-<slug>/` holds two files for one effort. They stay editable while the work is active, then become historical. The living docs describe the project afterward.
 
 | File | Written for | Holds |
 |---|---|---|
