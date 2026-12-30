@@ -27,6 +27,7 @@ description: How to commit, branch, merge, push, bump versions and release for t
 
 ## Strategy
 
+- Each change adds its line to `CHANGELOG.md` on the same branch, as the `documentation` skill describes, which also says what to do when there isn't one.
 - Never commit work directly to `main`. Every change (feature, bug fix, docs, config, refactor) goes on its own branch.
 - Name branches `<type>/<short-kebab-description>`, with type one of `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 - Start from an up-to-date `main`. If already on `main` with uncommitted changes, create the branch first (`git switch -c ...`); the changes come along.
@@ -64,7 +65,7 @@ Bumping triggers a release, which CI performs on push to `main`.
 
 1. Make sure the work to release is merged to `main`, the tree is clean, and tests pass.
 2. Create a branch `chore/release-X.Y.Z` from `main`.
-3. Run the bump tool on that branch. It edits the version file(s) (and lockfile) and prints the new version.
+3. Run the bump tool on that branch. It edits the version file(s) (and lockfile) and prints the new version. Then move the changelog's `[Unreleased]` lines into a section for that version.
 4. Commit as `Bump version to X.Y.Z` (see [Commits](#commits)).
 5. Merge into `main` with `--no-ff` and push `main`, as in [Finishing](#finishing-commit-this--ship-it).
 6. Report the new version, and that CI will tag `vX.Y.Z` and publish. Check with `git ls-remote --tags origin vX.Y.Z` if asked, and always in `/sdlc-release`.

@@ -1,6 +1,6 @@
 ---
 name: documentation
-description: How to write and maintain a project's documentation - README, user guide, developer guide and license - in any language or project type. Covers which documents a project needs, what goes in each, wording, formatting, and how to verify them. Use when creating a project, when writing, rewriting, updating or reviewing any documentation, and whenever a change affects features, options, commands, configuration, output, setup, architecture, conventions, or the build/test/release workflow, even if the user doesn't mention docs.
+description: How to write and maintain a project's documentation - README, changelog, user guide, developer guide and license - in any language or project type. Covers which documents a project needs, what goes in each, wording, formatting, and how to verify them. Use when creating a project, when writing, rewriting, updating or reviewing any documentation, and whenever a change affects features, options, commands, configuration, output, setup, architecture, conventions, or the build/test/release workflow, even if the user doesn't mention docs. Also use whenever a change needs a CHANGELOG.md line or a project has no changelog.
 ---
 
 # Project Documentation
@@ -9,13 +9,14 @@ This file holds the rules for every document. Before writing or changing one of 
 
 ## Which documents a project needs
 
-Every project has a README and a license. Create them at project start, not "later".
+Every project has a README, a changelog and a license. Create them at project start, not "later".
 
 The two guides depend on the project. Add a user guide when people use it and need more than the README can hold, and a developer guide when maintaining it takes more than the README can hold. Once a guide is needed, write it then, not "later". If the user says a guide isn't needed, don't propose it again; a project that follows the SDLC records that as the `sdlc` project documentation standard says.
 
 | Document | Location | Audience | Instructions |
 |---|---|---|---|
 | README | `README.md` (repo root) | Anyone landing on the repo | [references/readme.md](references/readme.md) |
+| Changelog | `CHANGELOG.md` (repo root) | People using or maintaining the project | [references/changelog.md](references/changelog.md) |
 | User guide | `docs/USER_GUIDE.md`, with pages in `docs/user-guide/` | People using the project | [references/user-guide.md](references/user-guide.md) |
 | Developer guide | `docs/DEVELOPER_GUIDE.md`, with pages in `docs/developer-guide/` | People maintaining the project | [references/developer-guide.md](references/developer-guide.md) |
 | License | `LICENSE` (repo root) | Anyone reusing the code | see [License](#license) |
@@ -24,7 +25,7 @@ The two guides depend on the project. Add a user guide when people use it and ne
 - **They are the main guides, not indexes.** The key, most important sections are written out in them in full, so a reader gets what they need most without opening another file.
 - **Move a larger section to its own page** when it makes sense to read it by itself, such as a long reference or a set of recipes. It goes in `docs/user-guide/` or `docs/developer-guide/`, named for its subject, and the main guide says what is there and links to it. Each page links back. Shorter sections stay in the main guide.
 - A long guide written before this rule is reorganized when the user asks for that or agrees to it.
-- Add other documents (changelog, contributing) only when they have a real purpose. Don't create empty placeholders. A `CONTRIBUTING.md` is a few lines pointing to the developer guide. If the project archives old plans, say in the archive that they are history, not guidance.
+- Add other documents (such as contributing) only when they have a real purpose. Don't create empty placeholders. A `CONTRIBUTING.md` is a few lines pointing to the developer guide. If the project archives old plans, say in the archive that they are history, not guidance.
 - Where a language ecosystem has its own conventional doc tooling or location, follow it in addition to these, not instead of them. The files the project needs still exist. See the relevant language skill.
 
 ## License
@@ -103,7 +104,7 @@ Pick the form that fits the content:
 2. Check links and anchors. The script is in this skill's folder, so use its full path, and run it from the repository root:
 
    ```sh
-   uv run --no-project python <skill folder>/scripts/check_links.py README.md docs
+   uv run --no-project python <skill folder>/scripts/check_links.py README.md CHANGELOG.md docs
    ```
 
    Given a folder, it checks every `.md` file inside. Name the files instead if the folder holds old plans or archives.

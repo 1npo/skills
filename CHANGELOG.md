@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- Skills for each stage of the agentic SDLC: Define, Plan, Build, Review, Release and Maintain.
+- Skills to explore an idea and to health check a repository.
+- Convention skills for documentation, git, unit tests, C and Python, and a domain modeling skill.
+- `ui-elements` skill for what goes on screen.
+- Optional prototype step in Define, and skipping Plan for one-session changes.
+- Every project keeps a `CHANGELOG.md` in the Keep a Changelog format, one line per change.
+- README and MIT license.
+
+### Changed
+
+- **Breaking:** renamed `docs-project` to `documentation`, `py-unit-tests` to `unit-tests` and `*-projects` to `projects-*`.
+- **Breaking:** each work effort is one plan file in `docs/work/plans/`, replacing `design.md` and `plan.md`.
+- **Breaking:** health check reports are `docs/work/health-checks/health-check-<date>.md`.
+- User and developer guides keep their key sections, and larger ones get their own pages.
+- Review fixes what it finds and shows a brief report with no code, with images of any UI.
+- Health checks ask before migrating a project's documentation.
+- Agent instructions go in `AGENTS.md`, which `CLAUDE.md` imports.
+- Document templates keep their metadata in YAML frontmatter.
+- Unit testing rules apply to every language.
+- Shipping work now warns about unreviewed changes, as releasing does.
+- Default models are Sonnet 5.6 and Opus 5.6.
+
+### Removed
+
+- The `claude-planning-docs` skill.
+- PRDs, ADRs, incident records and team processes from the SDLC.

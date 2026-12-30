@@ -10,7 +10,7 @@ The other skills are useful tools or give the agent my preferences and conventio
 
 | Type | Skill | What it does |
 |---|---|---|
-| Conventions | [`documentation`](documentation/SKILL.md) | How to write a project's README, guides and license. |
+| Conventions | [`documentation`](documentation/SKILL.md) | How to write a project's README, changelog, guides and license. |
 | SDLC | [`domain-modeling`](domain-modeling/SKILL.md) | Keeps the project's glossary. |
 | Conventions | [`git-workflow`](git-workflow/SKILL.md) | How to commit, branch, merge, push and release. |
 | Conventions | [`projects-c`](projects-c/SKILL.md) | Conventions for C projects, including Pebble apps. |
