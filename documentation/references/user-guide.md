@@ -54,5 +54,5 @@ Then, across the recipes:
 - Task-oriented, with copy-pasteable examples. Include screenshots where visual.
 - Document defaults and error behavior, not just the happy path.
 - No implementation details unless they change what the user sees; those go in the developer guide.
-- Remove documentation for removed features; note renames/removals in the changelog if the project keeps one.
+- Remove documentation for removed features; note renames/removals in the changelog.
 - Keep the key sections in `docs/USER_GUIDE.md`, as [SKILL.md](../SKILL.md#which-documents-a-project-needs) says.

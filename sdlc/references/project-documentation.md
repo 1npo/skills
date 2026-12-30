@@ -4,7 +4,7 @@ The standard for the docs of a project that uses this SDLC. Terms are in [vocabu
 
 ## Layout
 
-All standard project docs live in `docs/`, apart from the root `README.md`, `LICENSE`, `AGENTS.md` and `CLAUDE.md`.
+All standard project docs live in `docs/`, apart from the root `README.md`, `CHANGELOG.md`, `LICENSE`, `AGENTS.md` and `CLAUDE.md`.
 
 ```text
 docs/
@@ -41,7 +41,7 @@ Instructions for agents go in `AGENTS.md` at the repository root. `CLAUDE.md` be
 
 ## Which documents a project needs
 
-The `documentation` skill covers the root `README.md`, the license and the user and developer guides, including which of them a project needs. Every document in `docs/` that this standard describes depends on the project.
+The `documentation` skill covers the root `README.md`, the changelog, the license and the user and developer guides, including which of them a project needs. Every document in `docs/` that this standard describes depends on the project.
 
 A document you have said isn't needed is noted in one line under "Not needed" in the documentation index, and isn't proposed again.
 
@@ -65,6 +65,7 @@ A document you have said isn't needed is noted in one line under "Not needed" in
 | `docs/architecture/overview.md` | Living | Human |
 | `docs/architecture/modules/<module>.md` | Living | Human |
 | Root `README.md` | Living | Human |
+| `CHANGELOG.md` | Living | Agent |
 | `LICENSE` | Living | Human |
 | `AGENTS.md` | Living | Human |
 | `CLAUDE.md`, which holds only `@AGENTS.md` | Living | Agent |

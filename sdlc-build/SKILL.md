@@ -15,7 +15,7 @@ The procedure is [build.md](references/build.md). This file says how you carry i
 
 ## Running the procedure
 
-- Load the skills the session's section names, the language and testing skills that apply, and `documentation` when the README or guides change. Commit following `git-workflow`.
+- Load the skills the session's section names, the language and testing skills that apply, and `documentation` for the changelog and any README or guide changes. Commit following `git-workflow`.
 - For a session that needs its own worktree, reuse the one it already has, or create it with `git worktree add -b <branch> <path> <work branch>`, outside the main working tree.
 - At "how far to go", end your turn and wait.
 - Switch to the session's branch before changing any file. If you can't, stop and say so.
