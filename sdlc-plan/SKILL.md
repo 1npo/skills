@@ -1,6 +1,6 @@
 ---
 name: sdlc-plan
-description: Turn an approved design.md into an approved delivery plan, plan.md, with slices, sessions that can run in parallel and a priming prompt for the first build session. Use when work defined with sdlc-define is ready to plan, such as a docs/work/ design.md with status Approved. Not for defining a change or for building one.
+description: Add an approved delivery plan to the plan file of a defined change, with slices, sessions that can run in parallel and a priming prompt for the first build session. Use when work defined with sdlc-define is ready to plan, such as a file in docs/work/plans/ with status Approved. Not for defining a change or for building one.
 ---
 
 # Plan
@@ -15,7 +15,7 @@ The procedure is [plan.md](references/plan.md). This file says how you carry it 
 
 ## Running the procedure
 
-- If no `design.md` was named, look in `docs/work/` for approved work without an approved plan, and confirm which one.
+- If no plan file was named, look in `docs/work/plans/` for one with status Approved and `Plan: Needed`, and confirm which one.
 - Send subagents to read the code. Keep their conclusions, not file dumps.
 - Ask the delivery round in the question format of `sdlc`'s grilling technique, then end your turn.
 - Before marking sessions independent, check which files and interfaces each would change.

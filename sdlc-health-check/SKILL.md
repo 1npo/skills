@@ -16,7 +16,7 @@ The procedure is [health-check.md](references/health-check.md). This file says h
 
 ## Deciding what to run
 
-- Read the reports in `docs/health-checks/`, and the notes in `docs/README.md`.
+- Read the reports in `docs/work/health-checks/`, or in `docs/health-checks/` if the project hasn't been migrated, and the notes in `docs/README.md`.
 - A check's standard can include a stage procedure. Read it from that skill's folder without running the skill. Installed skills sit together, so find the folder by the skill's name.
 - **Area unchanged:** `git diff --quiet <commit of last run> -- <area paths>` succeeds and `git status --porcelain -- <area paths>` prints nothing. It counts as changed if the commit is gone or the area now covers different paths.
 - **Standard unchanged:** the fingerprint matches the last run's. Compute it over every file of the skills the check is judged against, plus this skill's `health-check.md`:

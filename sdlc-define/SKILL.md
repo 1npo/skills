@@ -21,19 +21,19 @@ Work through the parts and steps in order. Say which part you are starting. At e
 
 | Where | What to do |
 |---|---|
-| Step 1.2 | Search `docs/work/`, or the location the user names |
+| Step 1.2 | Search `docs/work/plans/`, or the location the user names |
 | Step 2.1 | Send subagents to survey. Keep their conclusions, not file dumps |
 | Steps 2.4 and 2.6, and other interviews (not the check at 3.12) | Use `sdlc`'s grilling technique |
 | Step 2.5 onward | Call the Skill tool with `domain-modeling` when a term is new, vague or conflicting |
 | Step 2.9 | Give each version to its own subagent, in a worktree or scratch folder outside the main working tree. Say how to run each, then end your turn. Remove them once the requirements are approved |
 | Part 3 | Read `sdlc`'s design principles and change protocol first |
 | Step 3.3, Full | Follow [design-it-twice.md](references/design-it-twice.md) |
-| Step 3.11 | Give a fresh-context subagent the design and docs, not your reasoning, and ask it to find flaws |
+| Step 3.11 | Give a fresh-context subagent the plan file and docs, not your reasoning, and ask it to find flaws |
 | Part 4 | Read `sdlc`'s handoffs, model policy and handoff template |
 
 ## Saving progress
 
-Once `design.md` and `plan.md` exist (step 2.8), update them after each approval, decision and round of answers, so an interrupted session loses little. Keep `design.md` short: the detail goes in `plan.md`.
+Once the plan file exists (step 2.8), update it after each approval, decision and round of answers, so an interrupted session loses little.
 
 ## Stopping
 

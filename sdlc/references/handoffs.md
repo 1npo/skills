@@ -8,11 +8,11 @@ The phase after Define, whether Plan or Build, always happens in a new session. 
 
 ## Progress across sessions
 
-**Working progress goes in `plan.md`**, whether or not the Plan stage ran. The [project documentation standard](project-documentation.md#work-records) says how it differs from `design.md`.
+**Working progress goes in the effort's plan file**, whether or not the Plan stage ran.
 
-Each session reads both files first and **updates `plan.md` as the work goes**, so an interrupted session loses little. It is up to date before the session ends, including when the work is blocked or incomplete.
+Each session reads the file first and **updates it as the work goes**, so an interrupted session loses little. It is up to date before the session ends, including when the work is blocked or incomplete.
 
-| What | Where in `plan.md` |
+| What | Where in the plan file |
 |---|---|
 | What a planned session did, decided or cut | Results, under its session heading |
 | Where the work stands | Progress |
@@ -25,30 +25,30 @@ A parallel session writes only under its own session heading. Whoever combines t
 
 Every phase ends with a priming prompt ([template](../assets/handoff-prompt.md)):
 
-- **one sentence**, ready to copy and paste, that names the phase and what it acts on: a file, a work folder, a branch or a change;
+- **one sentence**, ready to copy and paste, that names the phase and what it acts on: a file, a branch or a change;
 - **starting with the next stage's command**, where there is one;
 - with the **model** for that next phase and why ([model-policy.md](model-policy.md)).
 
 | After | The prompt |
 |---|---|
-| Define | `/sdlc-plan <work>/design.md` |
-| Define, when no plan is needed | `/sdlc-build <work>/design.md` |
-| Plan, or a build session with more to follow | `/sdlc-build session <n> of <work>/plan.md` |
-| The last build session, or a build that skipped Plan | `/sdlc-review <work>` |
-| Review | `/sdlc-release <work branch>` |
+| Define | `/sdlc-plan <plan>` |
+| Define, when no delivery plan is needed | `/sdlc-build <plan>` |
+| Plan, or a build session with more to follow | `/sdlc-build session <n> of <plan>` |
+| The last build session, or a build that skipped Plan | `/sdlc-review <plan>` |
+| Review, once you accept the outcome | `/sdlc-release <work branch>` |
 | Maintain or a health check, when a software change is needed | `/sdlc-define <the change>` |
 
-`<work>` is the effort's folder under `docs/work/`.
+`<plan>` is the effort's file in `docs/work/plans/`.
 
 You select the model when you start the session. Naming it doesn't switch it.
 
 - A blocked or incomplete phase hands off **the same work**, not the next phase.
 - The last phase says no further prompt is needed.
-- A change that needs no work folder is finished in the session that starts it, so it has no handoff.
+- A change that needs no plan file is finished in the session that starts it, so it has no handoff.
 
 ## What goes in the file, not the prompt
 
-`plan.md` holds what to read, the goal, the current state, how to verify and the open issues. The sentence names a file or folder, and the new session reads both work files.
+The plan file holds what to read, the goal, the current state, how to verify and the open issues. The sentence names it, and the new session reads it.
 
 ## Plans split into phases
 

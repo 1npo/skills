@@ -9,7 +9,7 @@ The [root README](../README.md#stages) says what each stage is for, who can star
 | [SKILL.md](SKILL.md) | Which documents the agent reads for each task |
 | [vocabulary](references/vocabulary.md) | Terms, including what an interface is |
 | [design principles](references/design-principles.md) | Deep modules, seams, deepening and testability |
-| [project documentation](references/project-documentation.md) | A project's `docs/` standard and work folders |
+| [project documentation](references/project-documentation.md) | A project's `docs/` standard and work records |
 | [change protocol](references/change-protocol.md) | Approvals, synchronization and enforcement |
 | [handoffs](references/handoffs.md) | Phases, fresh sessions and priming prompts |
 | [model policy](references/model-policy.md) | Which model to use and when to escalate |
@@ -23,8 +23,7 @@ The [root README](../README.md#stages) says what each stage is for, who can star
 | [glossary](assets/glossary.md) | Project glossary |
 | [architecture overview](assets/architecture-overview.md) | Architecture overview |
 | [module](assets/module.md) | Module doc |
-| [design](assets/design.md) | An effort's `design.md` |
-| [plan](assets/plan.md) | An effort's `plan.md` |
+| [plan](assets/plan.md) | An effort's plan file |
 | [health check](assets/health-check.md) | Health check report |
 | [handoff prompt](assets/handoff-prompt.md) | Priming prompt format |
 

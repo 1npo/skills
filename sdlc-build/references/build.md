@@ -6,16 +6,16 @@ The shared rules it uses are in the `sdlc` skill: its change protocol, design pr
 
 ## Inputs
 
-- `design.md`, with status Approved, and either an approved plan in `plan.md` or `Plan: Not needed` in the design. Otherwise say so and stop.
-- With a plan: the session's section, what it says to read, and what earlier sessions recorded.
+- The effort's plan file, with status Approved and a `Plan` field that says Approved or Not needed. Otherwise say so and stop.
+- With a delivery plan: the session's section, what it says to read, and what earlier sessions recorded.
 
 ## Without the Plan stage
 
 The whole change is one session.
 
-- If there is no work branch, create one following `git-workflow`, and commit the work folder and doc changes on it first.
+- If there is no work branch, create one following `git-workflow`, and commit the plan file and doc changes on it first.
 - Verify every in-scope requirement and changed behavior as the design says.
-- Record progress in `plan.md`, creating it from the template if it is missing.
+- Record progress in the plan file.
 - If it doesn't fit in one session, or the order of work needs agreeing, stop. Commit what is safe, set `Plan: Needed` and hand off to Plan.
 
 ## How far to go
@@ -40,7 +40,7 @@ The agent asks, unless your request already says:
 
 ## Finishing the build
 
-When the last session is done and any parallel branches are combined, write the Outcome in `design.md`: a few lines on what was produced, how it was verified and where it departs from the design.
+When the last session is done and any parallel branches are combined, write the Outcome in the plan file: a few lines on what was produced, how it was verified and where it departs from the design.
 
 ## Several sessions
 
@@ -56,4 +56,4 @@ Building can expose a bad plan, requirement or design. Stop, say what you found 
 
 ## Hand off
 
-Report what was built, how it was verified and anything waiting on you. Then give the priming prompt the handoffs document calls for.
+Report briefly, with no code: what was built, how it was verified and anything waiting on you. Then give the priming prompt the handoffs document calls for.

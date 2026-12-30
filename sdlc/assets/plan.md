@@ -1,38 +1,95 @@
 ---
-Status: Draft | Approved
+Status: Exploring | Defining | Approved | Done
+Level: Light | Full (omit while Exploring)
+Plan: Needed | Approved | Not needed, one session (set at the handoff)
 Date: YYYY-MM-DD
-Design: design.md
 Work branch: <type>/<slug>
+Request: "<path to the change request file, or the request in a sentence>"
 ---
 
-# <Work title>: plan
+# <Work title>
 
-<!-- The agent's working file. Status is Approved once you approve the plan at the Plan stage. -->
+<!-- The agent's working file for one effort. The user doesn't read it. -->
+
+## Summary
+
+<What this work is and why, in a few sentences.>
+
+## Outcome
+
+<Written when the build is done: what was produced, how it was verified and where it departs from the design.>
+
+## Scope
+
+## Out of scope
+
+## Requirements
+
+<Each with an ID, such as `FR-001`, or `NFR-001` for non-functional ones, and how it is verified.>
+
+## Constraints
+
+## Quality attribute priorities
 
 ## Notes
 
 <Survey of the affected area, conversion actions and other working notes.>
 
-## Scope and sources
+## Prototype findings
 
-## Shared by every session
+<What was tried and what was learned.>
+
+## Design
+
+### Modules and interfaces
+
+<Include the signatures and types of what isn't built yet.>
+
+### Data and state
+
+### Failures and trust
+
+### Testing
+
+## Alternatives considered
+
+## Decisions
+
+<Each decision and why.>
+
+## Approvals
+
+| What | Approved on |
+|---|---|
+| Scope and requirements | |
+| Module responsibilities and seams, interfaces, dependencies and data ownership | |
+
+## Open questions
+
+<Say which ones block the handoff.>
+
+## Delivery plan
+
+<Written by the Plan stage.>
+
+### Shared by every session
 
 <Conventions and constraints, or none.>
 
-## Slices
+### Slices
 
-### Slice 1: <observable result>
+#### Slice 1: <observable result>
 
 Depends on: <slices or none>
 Acceptance criteria:
 Verification:
 
-## Coverage
+### Coverage
 
 | Requirement or behavior | Slice | Verification |
 |---|---|---|
 
-## Sessions
+### Sessions
 
 | Session | Delivers | Depends on | Can run in parallel with | Model and why |
 |---|---|---|---|---|
