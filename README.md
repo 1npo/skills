@@ -23,7 +23,7 @@ The other skills are useful tools or give the agent my preferences and conventio
 | SDLC | [`sdlc-maintain`](sdlc-maintain/SKILL.md) | Looks into problems in running software, then fixes them or sends them to Define. |
 | SDLC | [`sdlc-plan`](sdlc-plan/SKILL.md) | Turns an approved design into a delivery plan of slices and build sessions. |
 | SDLC | [`sdlc-release`](sdlc-release/SKILL.md) | Bumps, merges, pushes, watches CI and verifies what was published. |
-| SDLC | [`sdlc-review`](sdlc-review/SKILL.md) | Checks the work against its spec, standards and architecture, looks for bugs and fixes what I approve. |
+| SDLC | [`sdlc-review`](sdlc-review/SKILL.md) | Checks the work against its spec, standards and architecture, looks for bugs, fixes them and shows me the outcome. |
 | Conventions | [`ui-elements`](ui-elements/SKILL.md) | What goes on screen: data as data, and no subtext. |
 | Conventions | [`unit-tests`](unit-tests/SKILL.md) | How to write and run unit tests in any language. |
 
@@ -94,9 +94,9 @@ The six main stages, in order:
 | Step | Stage | Skill | Invoked by | Purpose | Ends with | Example |
 |---|---|---|---|---|---|---|
 | 1 | Define | [`sdlc-define`](sdlc-define/SKILL.md) | | Agree what to build and how to structure it, including architecture and interfaces | Approved requirements and design | `/sdlc-define add team invitations` |
-| 2 | Plan | [`sdlc-plan`](sdlc-plan/SKILL.md) | | Decide how to deliver it, as slices and build sessions, if the work can't be done in one session | An approved plan | `/sdlc-plan <work>/design.md` |
-| 3 | Build | [`sdlc-build`](sdlc-build/SKILL.md) | | Implement it and verify it with tests on a branch, keeping docs in step | Working changes that pass checks | `/sdlc-build session 1 of <work>/plan.md` |
-| 4 | Review | [`sdlc-review`](sdlc-review/SKILL.md) | | Check the work against its spec, standards and architecture, look for bugs and fix what I approve | Accepted work with matching docs | `/sdlc-review <work>` |
+| 2 | Plan | [`sdlc-plan`](sdlc-plan/SKILL.md) | | Decide how to deliver it, as slices and build sessions, if the work can't be done in one session | An approved plan | `/sdlc-plan <plan>` |
+| 3 | Build | [`sdlc-build`](sdlc-build/SKILL.md) | | Implement it and verify it with tests on a branch, keeping docs in step | Working changes that pass checks | `/sdlc-build session 1 of <plan>` |
+| 4 | Review | [`sdlc-review`](sdlc-review/SKILL.md) | | Check the work against its spec, standards and architecture, look for bugs, fix them and show me the outcome | Accepted work with matching docs | `/sdlc-review <plan>` |
 | 5 | Release | [`sdlc-release`](sdlc-release/SKILL.md) | Human only | Make it available safely | A verified release | `/sdlc-release 1.4.0` |
 | 6 | Maintain | [`sdlc-maintain`](sdlc-maintain/SKILL.md) | | Keep released software useful and healthy | Needs assessed and routed | `/sdlc-maintain users get invitation emails twice` |
 
@@ -109,7 +109,7 @@ Skills that support the stages:
 | Any time | [`sdlc-health-check`](sdlc-health-check/SKILL.md) | Human only | Audit a project against the standard | `/sdlc-health-check` |
 | All | [`sdlc`](sdlc/SKILL.md) | Mostly agent | Hold the shared rules and templates that the other skills load | `/sdlc what counts as an interface change?` |
 
-`<work>` is a folder such as `docs/work/2026-12-27-team-invites`.
+`<plan>` is a file such as `docs/work/plans/plan-2026-12-27-team-invites.md`.
 
 ### Project documentation layout
 
@@ -121,18 +121,21 @@ docs/
 ├── GLOSSARY.md            # Project language
 ├── USER_GUIDE.md          # For people using the project (owned by documentation)
 ├── DEVELOPER_GUIDE.md     # For people maintaining it (owned by documentation)
+├── user-guide/
+│   └── <topic>.md         # A larger section of the user guide
+├── developer-guide/
+│   └── <topic>.md         # A larger section of the developer guide
 ├── architecture/
 │   ├── overview.md        # Modules and how they relate
 │   └── modules/
 │       └── <module>.md    # One per architectural module
 ├── requests/
 │   └── <date>-<slug>.md   # My written change requests
-├── health-checks/
-│   └── <date>.md          # One report per health check
-└── work/
-    └── <date>-<slug>/
-        ├── design.md      # For me: what was asked, designed and produced
-        └── plan.md        # For agents: plan, notes and progress
+└── work/                  # For agents, not people
+    ├── plans/
+    │   └── plan-<date>-<slug>.md       # One per work effort
+    └── health-checks/
+        └── health-check-<date>.md      # One per health check
 ```
 
 The [project documentation standard](sdlc/references/project-documentation.md) has the full rules.

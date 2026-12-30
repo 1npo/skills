@@ -1,6 +1,6 @@
 ---
 name: sdlc-review
-description: Review finished work from a docs/work/ folder against its design and any plan (spec, standards, architecture and bugs), then fix what the user approves and reconcile the docs. Use after the build of work in docs/work/ is finished. Not for only hunting bugs in a diff, which is code-review.
+description: Review finished work against its plan file in docs/work/plans/ (spec, standards, architecture and bugs), fix what it finds, reconcile the docs and show the user the outcome. Use after the build of work recorded in docs/work/plans/ is finished. Not for only hunting bugs in a diff, which is code-review.
 ---
 
 # Review
@@ -16,14 +16,16 @@ The procedure is [review.md](references/review.md). This file says how you carry
 ## Assessing
 
 - If this session built the work, say that review needs a new session and give the prompt for it.
-- Run the project's checks first. Load the language and testing skills that apply, and `documentation`; give them to the standards reviewer and use them when fixing.
-- Start three subagents at once, each with a fresh context: **spec**, **standards** and **architecture**. Give each the work folder, the base and work branches, and only the documents and skills for its direction. Don't give them your opinion of the work.
-- Call the Skill tool with `code-review` on the work branch for bugs. Don't ask for `max` or `ultra` unless the user does.
-- Verify each finding against the code before reporting it, and merge duplicates.
+- Run the project's checks first. Load the language and testing skills that apply, `documentation`, and `ui-elements` when the work changes UI; give them to the standards reviewer and use them when fixing.
+- Start three subagents at once, each with a fresh context: **spec**, **standards** and **architecture**. Give each the plan file, the base and work branches, and only the documents and skills for its direction. Don't give them your opinion of the work.
+- Call the Skill tool with `code-review` on the work branch for bugs. Don't ask for `max` or `ultra` unless the user does. Its findings are for you to act on: whatever it says about reporting them, don't show them to the user or pass them to `ReportFindings`.
+- Verify each finding against the code before acting on it, and merge duplicates.
 
-## Reporting and fixing
+## Fixing and reporting
 
-- Report the findings most serious first, each with an ID, then end your turn.
-- After approval, send the changed parts back to a fresh subagent when they need another review.
+- When a changed part needs another review, send it to a fresh subagent.
 - Commit following `git-workflow`.
-- The priming prompt is the last thing in your reply.
+- For screenshots, run the software with the `run` skill where it is available.
+- Show no code at any point: not in the report, a question or a progress note.
+- After the report, end your turn and wait.
+- Once the user accepts and the work is Done, the priming prompt is the last thing in your reply.

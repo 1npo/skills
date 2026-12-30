@@ -1,6 +1,6 @@
 ---
 name: sdlc-build
-description: Build an approved change from docs/work/ - sessions of an approved plan.md, or a one-session change that skips the Plan stage - with tests, docs kept in step and commits on a branch. Use when asked to build a design.md, or a session or slice of a plan. Not for changes without an approved design, which start with sdlc-define, or for reviewing finished work.
+description: Build an approved change from a plan file in docs/work/plans/ - sessions of its approved delivery plan, or a one-session change that skips the Plan stage - with tests, docs kept in step and commits on a branch. Use when asked to build a plan file, or a session or slice of one. Not for changes without an approved design, which start with sdlc-define, or for reviewing finished work.
 ---
 
 # Build
@@ -23,6 +23,6 @@ The procedure is [build.md](references/build.md). This file says how you carry i
 
 ## Several sessions
 
-- Give each parallel session its own subagent: the plan and design paths, its session number, its worktree and branch, the skills to load (including `sdlc` and `git-workflow`), the documents step 2 lists and `build.md`. Use the model and effort the approved plan names.
+- Give each parallel session its own subagent: the plan file's path, its session number, its worktree and branch, the skills to load (including `sdlc` and `git-workflow`), the documents step 2 lists and `build.md`. Use the model and effort the approved plan names.
 - A subagent can't ask the user anything. Tell it to commit what is safe, stop and return the question. Ask it yourself once the independent sessions have finished.
 - Check each branch's results yourself before combining. Remove the worktrees of finished sessions, and keep those of waiting ones.

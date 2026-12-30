@@ -8,7 +8,9 @@ Any change to user-visible behavior (features, commands, flags, config keys, def
 
 ## Contents
 
-Include whatever applies, in roughly this order:
+Include whatever applies, in roughly this order.
+
+`docs/USER_GUIDE.md` is the main guide. Write its key sections there in full: overview, installation, getting started, the most common tasks and troubleshooting. Larger material that stands alone, such as the full set of recipes, configuration or the reference, gets a page in `docs/user-guide/`. Where a key section grows large, its essentials stay and the detail moves to a page.
 
 1. **Overview**: what the project does, its key concepts and terms, and the ways it takes input, briefly.
 2. **Installation**: all supported methods and platforms, prerequisites, upgrade, uninstall, and how to check the installed version. Put one-time setup, such as credentials, in its own section before it. Explain any install step that looks odd or whose order matters.
@@ -53,4 +55,4 @@ Then, across the recipes:
 - Document defaults and error behavior, not just the happy path.
 - No implementation details unless they change what the user sees; those go in the developer guide.
 - Remove documentation for removed features; note renames/removals in the changelog if the project keeps one.
-- Keep it in `docs/USER_GUIDE.md`, however long it gets. [SKILL.md](../SKILL.md#which-documents-a-project-needs) says when a page may go in `docs/user-guide/`.
+- Keep the key sections in `docs/USER_GUIDE.md`, as [SKILL.md](../SKILL.md#which-documents-a-project-needs) says.

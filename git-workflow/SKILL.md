@@ -46,9 +46,9 @@ description: How to commit, branch, merge, push, bump versions and release for t
 
 ### Unreviewed work
 
-Work from a `docs/work/` folder has passed review when that folder's `design.md` is Done. Before merging or releasing, check every work folder that the commits concerned touch, or whose `plan.md` names one of the branches.
+Work with a plan file in `docs/work/plans/` has passed review when that file's status is Done. Before merging or releasing, check every plan file that the commits concerned touch, or that names one of the branches.
 
-If any isn't Done, warn loudly, say which work and what is unchecked, and ask the user to confirm a second time, even though they already asked to ship or release. End your turn there, and carry on only after a clear yes to that warning. Changes without a work folder need no check.
+If any isn't Done, warn loudly, say which work and what is unchecked, and ask the user to confirm a second time, even though they already asked to ship or release. End your turn there, and carry on only after a clear yes to that warning. Changes without a plan file need no check.
 
 ## Bump and release
 

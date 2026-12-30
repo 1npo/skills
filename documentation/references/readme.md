@@ -35,14 +35,14 @@ Optional, only if useful: a short feature list, supported platforms.
 
 ## Documentation section
 
-Group links by audience. Each group is a lead-in line linking the guide, then a bulleted list of links to the important top-level sections of that guide (`guide.md#section`), not just the guide itself:
+Group links by audience. Each group is a lead-in line linking the guide, then a bulleted list of links to the important sections and pages of that guide (`guide.md#section`), not just the guide itself:
 
 - `For users, in the [user guide](docs/USER_GUIDE.md):` getting started, common tasks, scheduling/deployment, troubleshooting, and any detail docs a user needs (configuration reference, supported sites).
 - `For contributors, in the [developer guide](docs/DEVELOPER_GUIDE.md):` getting started, architecture, how to make changes, testing, and release.
 
 Include a group only for a guide the project has. Replace "users" and "contributors" with the real audience when it's known, such as "For the data engineer".
 
-Link only sections that exist, and check that each anchor resolves. Keep each list to the handful a reader is most likely to want; the guides' tables of contents cover the rest.
+Link only pages and sections that exist, and check that each link and anchor resolves. Keep each list to the handful a reader is most likely to want; the guides' tables of contents cover the rest.
 
 ## Skeleton
 
@@ -78,7 +78,7 @@ For contributors, in the [developer guide](docs/DEVELOPER_GUIDE.md):
 
 - [Getting started](docs/DEVELOPER_GUIDE.md#getting-started)
 - [Architecture](docs/DEVELOPER_GUIDE.md#architecture)
-- [How to make changes](docs/DEVELOPER_GUIDE.md#how-to-make-changes)
+- [How to make changes](docs/developer-guide/making-changes.md)
 - [Testing](docs/DEVELOPER_GUIDE.md#testing)
 - [Build, release and deploy](docs/DEVELOPER_GUIDE.md#build-release-and-deploy)
 

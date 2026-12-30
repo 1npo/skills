@@ -14,6 +14,8 @@ Any change to setup, tooling, structure, architecture, data flow, conventions, o
 
 Include whatever applies, in roughly this order. Scale it to the project: for a small one, merge sections that would hold only a line or two, and leave out those with nothing to say.
 
+`docs/DEVELOPER_GUIDE.md` is the main guide. Write its key sections there in full: overview, getting started, repository layout, architecture, testing, and build, release and deploy. Larger material that stands alone, such as change recipes, debugging or LLM prompts, gets a page in `docs/developer-guide/`. Where a key section grows large, its essentials stay and the detail moves to a page.
+
 1. **Overview**: purpose in two sentences, tech stack, and supported platforms/versions.
 2. **Getting started**: prerequisites, clone, access to private package sources, install dependencies, build, run, run tests; exact commands, verified from a clean checkout. State expected results and roughly how long the slow ones take.
 3. **Repository layout**: annotated tree of top-level directories and key files, with a short comment on each; what lives where and why. Mark generated files that nobody should edit by hand.
@@ -66,5 +68,5 @@ This section is a convenience. Nothing else in the guide may depend on it; every
 
 - Verify instructions by following them literally from a clean state when feasible.
 - Document the *why* where code can't (decisions, constraints, trade-offs); don't narrate what the code obviously does.
-- Keep it navigable: a table of contents, stable headings, and links to files by relative path.
-- Keep it in `docs/DEVELOPER_GUIDE.md`, however long it gets. [SKILL.md](../SKILL.md#which-documents-a-project-needs) says when a page may go in `docs/developer-guide/`.
+- Keep it navigable: stable headings, links to files by relative path, and a table of contents on any page with more than a few sections.
+- Keep the key sections in `docs/DEVELOPER_GUIDE.md`, as [SKILL.md](../SKILL.md#which-documents-a-project-needs) says.

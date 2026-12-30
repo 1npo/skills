@@ -10,13 +10,15 @@ The shared rules it uses are in the `sdlc` skill: its vocabulary, design princip
 
 | Level | When it fits |
 |---|---|
-| **Skip** | The change needs no work folder (as the project documentation standard defines it). Also throwaway vibe-coded apps and accidental invocation |
+| **Skip** | The change needs no plan file (as the project documentation standard defines it). Also throwaway vibe-coded apps and accidental invocation |
 | **Light** | A contained change in an existing project that fits its architecture |
 | **Full** | New serious projects, large features, new modules or major architectural changes |
 
 The agent recommends a level and explains why. **You choose.** A request to hurry, or to just build it, isn't an approval of anything that is still waiting on you.
 
 In the tables below, **Yes** means the step runs, **-** means it doesn't and **If** states its condition. A step that runs may only confirm that nothing needs to change.
+
+**Everything you approve is shown in the reply.** You don't read the plan file, so show what is being approved there, briefly and in plain words.
 
 ## Part 1: Choose the level
 
@@ -30,7 +32,7 @@ In the tables below, **Yes** means the step runs, **-** means it doesn't and **I
 
 The request may be a message or a change request file under `docs/requests/`. Read the whole file and choose the level from it.
 
-Unfinished work is a `design.md` whose status is Exploring or Defining.
+Unfinished work is a plan file whose status is Exploring or Defining.
 
 **Skip ends Define here, without creating or changing anything.** It doesn't suspend the project's rules. The change then goes ahead as ordinary work under those rules. The project documentation standard says what happens if it turns out bigger than it looked.
 
@@ -45,7 +47,7 @@ Unfinished work is a `design.md` whose status is Exploring or Defining.
 | 2.5 Establish language | Resolve project terms and update the glossary, continuing into Design | - | Yes | Yes |
 | 2.6 Grill for testability | Establish how each requirement will be verified | - | Yes, in-scope requirements | Yes: new, changed, inferred and in-scope requirements |
 | 2.7 Rank quality attributes | Choose the priorities used to judge designs | - | Confirm those relevant to the work | Yes |
-| 2.8 Define this effort | Start `design.md` with scope, exclusions, requirements and constraints, and `plan.md` with the survey notes | - | Yes | Yes |
+| 2.8 Define this effort | Start the plan file with scope, exclusions, requirements, constraints and the survey notes | - | Yes | Yes |
 | 2.9 Prototype | Try throwaway versions to find out what you want | - | If you need to use it to say | If you need to use it to say |
 | 2.10 Approve understanding | **You approve** scope and requirements | - | Yes | Yes |
 
@@ -63,13 +65,13 @@ Survey before asking anything the code or docs can answer. Cover current modules
 Each recommendation states its benefit, risk, rough effort and timing: **before the change, alongside it, later or not recommended**.
 
 - **The survey doesn't restructure code.**
-- What goes in living docs and what stays in `design.md` follows the project documentation standard.
+- What goes in living docs and what stays in the plan file follows the project documentation standard.
 - Observed behavior isn't automatically intended. Mark uncertainties for your review, so bugs don't become documented guarantees.
 - Inferred requirements need your confirmation.
 
 ### Product grilling and testability
 
-Product grilling works toward requirements in `design.md`, each with an ID and a way to verify it.
+Product grilling works toward requirements in the plan file, each with an ID and a way to verify it.
 
 Grill each requirement for testability:
 
@@ -90,7 +92,7 @@ A prototype answers a question about what you want, such as how a flow should fe
 - When the answer is open, build two or three versions that differ clearly.
 - **Prototype code is thrown away and never merged.** Build starts from the approved design, not from the prototype.
 - A prototype uses fake data and doesn't send, publish, deploy or change shared data.
-- You try it. Record what you learned in `design.md`, and revise the requirements and their verification before approval.
+- You try it. Record what you learned in the plan file, and revise the requirements and their verification before approval.
 
 ## Part 3: Design
 
@@ -109,7 +111,7 @@ A prototype answers a question about what you want, such as how a flow should fe
 | 3.11 Challenge independently | A fresh-context agent looks for flaws | - | If a specific risk calls for it | Yes |
 | 3.12 Check your understanding | Test whether you can reason about the design | - | Yes, one or two scenarios | Yes, covering the major flows and decisions |
 | 3.13 Approve the design | **You approve** module responsibilities and seams, interfaces, dependencies and data ownership | - | Yes | Yes |
-| 3.14 Update documentation | Finalize `design.md` and update the living docs and index | - | Yes, affected docs | Yes |
+| 3.14 Update documentation | Finalize the plan file and update the living docs and index | - | Yes, affected docs | Yes |
 | 3.15 Set project rules | Propose documentation and change rules for `AGENTS.md`, with a `CLAUDE.md` that contains only `@AGENTS.md` | - | If adopted rules are missing | If rules are missing or need updating |
 
 Major findings send you back to the relevant design step. A changed design gets another understanding check where needed. After step 3.13, filling a gap with a new or changed interface, dependency or data ownership counts as a change under the change protocol.
@@ -136,7 +138,7 @@ Ask one at a time. You answer in your own words; gaps are explained and then che
 
 ### Waiving checks
 
-**You can waive a check**: the understanding check, a spike, the stress test or the independent challenge. Say so directly. The agent says once what you lose, records the waiver in `design.md` and carries on. The agent never waives one itself, and hurrying isn't a waiver. Waiving a check doesn't give an approval.
+**You can waive a check**: the understanding check, a spike, the stress test or the independent challenge. Say so directly. The agent says once what you lose, records the waiver in the plan file and carries on. The agent never waives one itself, and hurrying isn't a waiver. Waiving a check doesn't give an approval.
 
 ## Part 4: Hand off
 
@@ -146,24 +148,24 @@ Ask one at a time. You answer in your own words; gaps are explained and then che
 | 4.2 Carry work forward | Record chosen conversion actions, foundation setup and nonblocking questions | - | Yes | Yes |
 | 4.3 Choose the next phase | Plan, or straight to Build when the change fits in one session | - | Yes | Yes |
 | 4.4 Recommend a model | Choose the next phase's model and effort under the model policy | - | Yes | Yes |
-| 4.5 Produce the priming prompt | Save it in `plan.md`, show it to you and end Define | - | Yes | Yes |
+| 4.5 Produce the priming prompt | Save it in the plan file, show it to you and end Define | - | Yes | Yes |
 
 **An unresolved question that affects requirements or architecture blocks the handoff.**
 
 For a new project, foundation setup means type checks, tests and CI before feature work.
 
-**Plan is skipped** when the whole change fits in one build session, so there is no order of slices or split of sessions to agree. The agent recommends and **you choose**. Record the choice on the `Plan` line of `design.md`.
+**Plan is skipped** when the whole change fits in one build session, so there is no order of slices or split of sessions to agree. The agent recommends and **you choose**. Record the choice in the `Plan` field of the plan file.
 
 The prompt follows the handoffs rules.
 
 ## Saving progress
 
-Throughout Light and Full, save approvals, decisions and open questions in `design.md`, and working notes and progress in `plan.md`, so another session can resume. Its status is Defining until the priming prompt is produced, then Approved. If the level needs to change, explain why and ask.
+Throughout Light and Full, save approvals, decisions, open questions, notes and progress in the plan file, so another session can resume. Its status is Defining until the priming prompt is produced, then Approved. If the level needs to change, explain why and ask.
 
 ## Outputs
 
 | Level | Outputs |
 |---|---|
 | Skip | A level choice, and nothing else |
-| Light | `design.md`, `plan.md`, affected living docs, an updated index and a priming prompt |
+| Light | The plan file, affected living docs, an updated index and a priming prompt |
 | Full | The same, plus architecture docs and proposed project rules |

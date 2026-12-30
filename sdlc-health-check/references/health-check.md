@@ -19,7 +19,7 @@ It judges them against the SDLC skills, `documentation`, `git-workflow` and the 
 | Docs layout and index | `docs/` and its index | `sdlc` |
 | Language | The glossary, against the code | `sdlc` |
 | Architecture | Architecture and module docs, against the code | `sdlc` |
-| Records | Work folders and change requests | `sdlc`, `sdlc-define`, `sdlc-plan` |
+| Records | Plan files and change requests | `sdlc`, `sdlc-define`, `sdlc-plan` |
 | Tests | Tests, and the behavior they should cover | `sdlc`, the language skill |
 | Code | Source and its conventions | `sdlc`, the language skill |
 | Metadata and versions | Manifests, lockfiles and version files | the language skill, `git-workflow` |
@@ -45,11 +45,12 @@ When the checks are complete and the project's documentation doesn't align with 
 - Ask it every run that finds such a gap. Don't migrate without a yes, and don't leave the gaps to the list of findings without asking.
 - A yes covers every documentation gap: file names and locations, the index, the glossary, the architecture docs, missing sections, and change requests and plans. Only a document the user has said isn't needed is left out.
 - Changes in meaning are still drafts for the user to review.
+- An effort kept as a folder in `docs/work/` becomes one plan file holding what its files held, and reports in `docs/health-checks/` are moved and renamed.
 - Don't invent what a record would have held, such as a design for work that is already done.
 
 ## Past checks
 
-Each run is saved as `docs/health-checks/<date>.md`, starting from the `sdlc` skill's health check template.
+Each run is saved as `docs/work/health-checks/health-check-<date>.md`, starting from the `sdlc` skill's health check template.
 
 Read past reports first. **Skip a check when both of these are unchanged since it last ran:**
 

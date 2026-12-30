@@ -25,7 +25,7 @@ Typical inputs are an alert email, an expected email that didn't arrive and log 
    - A question gets an answer. Some things need no action.
 4. **Verify** that an action had the intended effect.
 5. **Report** the cause, what was done and what is left.
-6. **Hand off.** When a software change is needed, offer to start Define here. If it needs a work folder and you would rather start it later, give the priming prompt. Otherwise no further prompt is needed.
+6. **Hand off.** When a software change is needed, offer to start Define here. If it needs a plan file and you would rather start it later, give the priming prompt. Otherwise no further prompt is needed.
 
 ## Approvals
 

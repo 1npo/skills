@@ -1,6 +1,6 @@
 ---
 name: sdlc
-description: Shared rules for the user's software lifecycle - vocabulary, design principles, project documentation standard, change protocol, handoffs, model policy, interview technique and templates. Load before designing or restructuring code, writing or changing a project's docs/ files, changing an interface, module dependency or data ownership, planning or building from a docs/work/ design.md or plan.md, or writing a priming prompt, and whenever another skill says to load sdlc.
+description: Shared rules for the user's software lifecycle - vocabulary, design principles, project documentation standard, change protocol, handoffs, model policy, interview technique and templates. Load before designing or restructuring code, writing or changing a project's docs/ files, changing an interface, module dependency or data ownership, planning or building from a plan file in docs/work/plans/, or writing a priming prompt, and whenever another skill says to load sdlc.
 ---
 
 # SDLC
@@ -30,9 +30,8 @@ Start from the template when you create the matching file.
 | `docs/GLOSSARY.md` | [glossary.md](assets/glossary.md) |
 | `docs/architecture/overview.md` | [architecture-overview.md](assets/architecture-overview.md) |
 | `docs/architecture/modules/<module>.md` | [module.md](assets/module.md) |
-| `docs/work/<date>-<slug>/design.md` | [design.md](assets/design.md) |
-| `docs/work/<date>-<slug>/plan.md` | [plan.md](assets/plan.md) |
-| `docs/health-checks/<date>.md` | [health-check.md](assets/health-check.md) |
+| `docs/work/plans/plan-<date>-<slug>.md` | [plan.md](assets/plan.md) |
+| `docs/work/health-checks/health-check-<date>.md` | [health-check.md](assets/health-check.md) |
 | Priming prompt | [handoff-prompt.md](assets/handoff-prompt.md) |
 
 If this file and one of these documents disagree, stop and report both passages to the user.
