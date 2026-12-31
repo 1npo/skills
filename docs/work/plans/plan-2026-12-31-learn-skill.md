@@ -201,18 +201,43 @@ Waived by the user (2026-12-31): the understanding check, which the user then ha
 
 None.
 
+## Progress
+
+Built in one session (2026-12-31): `learn/` (three files), README row, CHANGELOG line, and the two notes converted to eight learnings in `$HOME/dev/ai-meta/learning/`. Trials done. Next: Review.
+
+## Deviations
+
+- One line added to `review.md` after the trials: with nothing to apply, delete the clone. Not re-trialled.
+- Trials ran with `--permission-mode auto`. Default mode is untried; there, writes outside the project would be expected to prompt.
+
+## Outcome
+
+Trials with `claude -p` in scratch projects, scratch learning folder, a clone as installed copy and a bare repo as remote:
+
+| Checked | Result |
+|---|---|
+| FR-001 | Frontmatter set; a corrected agent didn't run the skill |
+| FR-002, FR-003, FR-004, NFR-003 | Recorded with and without words, no questions, export deleted. With no incident it said so and asked. The compacted-context history search is untried |
+| Background subagent under `claude -p` | Finished, no permission denials |
+| FR-005, FR-007, FR-008, FR-011 | Verdicts and old/new wording shown, nothing changed before approval; the one-off got no skill line; new skill printed `/sdlc-define`; project file not edited; a dropped change wasn't proposed again |
+| FR-006 | Rejected push stopped with nothing synced and lines unmarked; retry pushed, pulled, marked and removed the clone. A dirty installed copy, a failing pull and already-contained changes are untried |
+| Interrupted recording | Simulated by a leftover export: reported, write-up offered |
+| FR-009 | Both rebuilt incidents: fresh agents proposed the notes' `ui-elements` and `ui-qa` changes. The note's `sdlc-define`, `sdlc-plan` and `sdlc-build` lines weren't proposed; the rebuilt correction didn't ask for them |
+| FR-010 | Eight learnings, originals kept; the linked screenshots aren't on this machine |
+| NFR-001, NFR-002, NFR-004 | No made-up private name, path or quote in the pushed diff, messages or branch names; learnings stayed outside the repo; no scripts |
+
 ## Next phase
 
-Read first: this file, `AGENTS.md`, `docs/GLOSSARY.md`, `ui-qa/SKILL.md` and `sdlc-maintain/SKILL.md` for house style.
-Goal: the `learn` skill (three files), its README row and CHANGELOG line, the two notes converted to learnings, and the trials under Testing.
-Current state: branch `feat/learn`, committed, not pushed. It holds this plan, `docs/GLOSSARY.md`, the docs index and the `AGENTS.md` exception. `learn/` doesn't exist yet.
-Verification: the trials under Testing; the public-repo rule on every file and commit message (the notes name private projects).
-Open issues: a background subagent under `claude -p`, and its permission prompts, are untried.
+Read first: this file, `AGENTS.md`, `learn/`.
+Goal: review the `learn` skill against this plan.
+Current state: branch `feat/learn`, committed, not pushed. Not installed until merged, pushed and pulled.
+Verification: the trial results under Outcome.
+Open issues: the untried items under Outcome and Deviations. Seen in a trial, older than this work: `git-workflow` doesn't say merge commits need Claude's identity.
 
 Priming prompt:
 
-Model: Sonnet 5.6, Medium (the default; the design is settled and the work is instructions plus trials)
+Model: Sonnet 5.6, Medium (the default; three instruction files)
 
 ```text
-/sdlc-build docs/work/plans/plan-2026-12-31-learn-skill.md
+/sdlc-review docs/work/plans/plan-2026-12-31-learn-skill.md
 ```

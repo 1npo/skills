@@ -27,6 +27,7 @@ Append `-> done <commit or note>` or `-> dropped: <reason>` to the line under Pr
    - Drop: mark it at once, with their reason. Ask for one if they gave none.
    - A new skill or script: don't build it. Print `/sdlc-define <the change>` in general wording, to run in the skills repo. It stays open.
    - A change outside the skills repo (a project's `AGENTS.md`, another repo, a skill the user didn't write): list the suggestion and the place. It stays open until the user says done or dropped.
+   - With nothing to apply, delete the clone and report what is still open.
 7. **Apply** the approved changes in the clone, following its `AGENTS.md` and the `git-workflow` skill: branch, edit, CHANGELOG line, commit. Approval covers shipping, so don't ask again.
 8. **Check before sharing.** The repo may be public. Run the tests if a script changed. Read the whole diff, the commit messages and the branch name, and remove any private project name, path or personal detail, session quote or screenshot, starting from those in the learnings you used.
 9. **Merge and push** from the clone.
