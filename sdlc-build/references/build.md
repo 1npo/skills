@@ -54,7 +54,7 @@ When the last session is done and any parallel branches are combined, write the 
 
 ## If the plan is wrong
 
-Building can expose a bad plan, requirement or design. Stop, say what you found and take it back to the doc where it belongs.
+Building can expose a bad plan, requirement or design, including a step that conflicts with a loaded skill or costs far more than the change justifies. Stop, say what you found and take it back to the doc where it belongs.
 
 ## Hand off
 

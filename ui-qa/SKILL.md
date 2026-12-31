@@ -39,7 +39,8 @@ A new screen or UI element is built into the app only after the user has picked 
 
 - Run the app only on a throwaway data directory or profile, with fake data. Use the `run` skill to start it where it is available.
 - Shape the fake data like real stored data. Take formats from the schema or the code that writes them, not from what the screen expects, and include long and missing values.
-- Render every affected screen and state: none, one, many, long text, busy, failed, open menus and dialogs, hover and focus, at each size and theme the app supports.
+- Render the screens and states that show the change: of none, one, many, long text, busy, failed, open menus and dialogs, hover and focus, those it affects. A change that applies everywhere is shown on a few kinds of page, never all of them, and only at the sizes and themes where it looks different.
+- Render and check one screen before starting a batch, and check a batch by sample. Don't build capture tooling for a whole application unless asked. Before a run of more than a few minutes, say how many screens and how long, and ask.
 - Use the screens as a person would: click, type and press keys.
 - To get images to judge, run the [script](#replicas) into a folder outside the repository: each group's `checks/` holds a screenshot of every `url` screen. Keep manifests, flat versions and images out of the repository too.
 
@@ -65,7 +66,7 @@ When the user or your own judging rejects a screen, don't patch the symptom. Sta
 
 ## Replicas
 
-The user gets HTML replicas of every changed screen and state. Screenshots are for your own checking.
+The user gets HTML replicas of the screens and states rendered for the change. Screenshots are for your own checking.
 
 Write a manifest and run this skill's script, using its full path:
 
@@ -76,10 +77,12 @@ python <skill folder>/scripts/replica.py manifest.json "$HOME/dev/ai-meta/review
 ```json
 {
   "title": "Team invites",
+  "notes": "A bad address was accepted. It now shows an error. Decide which version to build.",
   "sizes": [[1280, 800], [390, 844]],
   "themes": ["light", "dark"],
   "screens": [
     {"name": "Invite dialog, bad address", "url": "http://127.0.0.1:8000/team",
+     "note": "The error beside the field.",
      "steps": [{"click": "#invite"}, {"fill": ["#email", "ada"]}, {"press": "Enter"}, {"wait": ".error"}]},
     {"name": "Version A", "url": "version-a.html", "label": "Proposal"}
   ]
@@ -116,6 +119,8 @@ The user is the last approver of every new screen and UI element. Give them:
 - what you are still unsure about;
 - older problems you saw and left;
 - any difference from a version they approved.
+
+The page explains itself to someone who hasn't read the chat: the problem, what changed, what to look at on each screen, what was seen and left, and what is being decided. Put this in the manifest's `notes` and each screen's `note`, as plain text. This text is asked for, so `ui-elements`' no-captions rule doesn't apply to it.
 
 Say nothing about what you fixed. Ask them to accept it, and whether a fresh subagent should judge it next. That judge gets only the images of the screens and of the similar ones, what each screen is for, the text of [Judge](#judge) above its first subheading and the `ui-elements` skill. It changes nothing. What it reports are suggestions to weigh, never a pass or a fail.
 
