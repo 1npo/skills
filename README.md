@@ -25,11 +25,12 @@ The other skills are useful tools or give the agent my preferences and conventio
 | SDLC | [`sdlc-release`](sdlc-release/SKILL.md) | Bumps, merges, pushes, watches CI and verifies what was published. |
 | SDLC | [`sdlc-review`](sdlc-review/SKILL.md) | Checks the work against its spec, standards and architecture, looks for bugs, fixes them and shows me the outcome. |
 | Conventions | [`ui-elements`](ui-elements/SKILL.md) | What goes on screen: data as data, and no subtext. |
+| Conventions | [`ui-qa`](ui-qa/SKILL.md) | Has the agent judge and fix its UI work, then shows me HTML replicas of it. |
 | Conventions | [`unit-tests`](unit-tests/SKILL.md) | How to write and run unit tests in any language. |
 
 ## Install
 
-You need Claude Code and git.
+You need Claude Code and git. `ui-qa` also needs Python with [Playwright](https://playwright.dev/python/) and Chromium to make replicas.
 
 ```sh
 git clone https://github.com/1npo/skills.git ~/.agents/skills

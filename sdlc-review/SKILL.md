@@ -17,6 +17,7 @@ The procedure is [review.md](references/review.md). This file says how you carry
 
 - If this session built the work, say that review needs a new session and give the prompt for it.
 - Run the project's checks first. Load the language and testing skills that apply, `documentation`, and `ui-elements` when the work changes UI; give them to the standards reviewer and use them when fixing.
+- When the work changes UI, load `ui-qa` too and follow it yourself when fixing and reporting. Reviewers don't get it: it changes what it judges.
 - Start three subagents at once, each with a fresh context: **spec**, **standards** and **architecture**. Give each the plan file, the base and work branches, and only the documents and skills for its direction. Don't give them your opinion of the work.
 - Call the Skill tool with `code-review` on the work branch for bugs. Don't ask for `max` or `ultra` unless the user does. Its findings are for you to act on: whatever it says about reporting them, don't show them to the user or pass them to `ReportFindings`.
 - Verify each finding against the code before acting on it, and merge duplicates.
@@ -25,7 +26,6 @@ The procedure is [review.md](references/review.md). This file says how you carry
 
 - When a changed part needs another review, send it to a fresh subagent.
 - Commit following `git-workflow`.
-- For screenshots, run the software with the `run` skill where it is available.
 - Show no code at any point: not in the report, a question or a progress note.
 - After the report, end your turn and wait.
 - Once the user accepts and the work is Done, the priming prompt is the last thing in your reply.

@@ -38,6 +38,8 @@ The agent asks, unless your request already says:
 
 **Build doesn't bump, merge into `main` or push.** Those belong to Release.
 
+**UI work follows the `ui-qa` skill.** A new screen or UI element you haven't approved waits for your approval. Screenshots Build takes are for its own checking; what you are given is what `ui-qa` says: HTML replicas wherever it can make them.
+
 ## Finishing the build
 
 When the last session is done and any parallel branches are combined, write the Outcome in the plan file: a few lines on what was produced, how it was verified and where it departs from the design.

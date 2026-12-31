@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Skills to explore an idea and to health check a repository.
 - Convention skills for documentation, git, unit tests, C and Python, and a domain modeling skill.
 - `ui-elements` skill for what goes on screen.
+- `ui-qa` skill: the agent judges its UI work, proposes new screens before building them and shows HTML replicas.
 - Optional prototype step in Define, and skipping Plan for one-session changes.
 - Every project keeps a `CHANGELOG.md` in the Keep a Changelog format, one line per change.
 - README and MIT license.
@@ -22,7 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Breaking:** each work effort is one plan file in `docs/work/plans/`, replacing `design.md` and `plan.md`.
 - **Breaking:** health check reports are `docs/work/health-checks/health-check-<date>.md`.
 - User and developer guides keep their key sections, and larger ones get their own pages.
-- Review fixes what it finds and shows a brief report with no code, with images of any UI.
+- Review fixes what it finds and shows a brief report with no code, with `ui-qa` replicas of any UI.
+- Define and Build use `ui-qa` for UI work, and a new screen waits for approval before it is built.
 - Health checks ask before migrating a project's documentation.
 - Agent instructions go in `AGENTS.md`, which `CLAUDE.md` imports.
 - Document templates keep their metadata in YAML frontmatter.
