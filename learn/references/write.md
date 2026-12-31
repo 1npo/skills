@@ -8,10 +8,10 @@ For each export:
 2. Read the skills concerned in `~/.agents/skills/`, with the references they point to, including any that should have applied but weren't loaded. Read the project's `AGENTS.md`, if it has one.
 3. Work out why it happened. The export's account is the agent judging itself, so test it against the evidence. Say when a cause is inferred.
 4. Say what should change: change or remove skill text, add a skill, a project's `AGENTS.md`, something elsewhere, or nothing yet. Name the file and what in it. If a skill already says it, propose why it was missed, not another line. Prefer rewording or removing to adding.
-5. Write the learning to `~/dev/ai-meta/learning/<the export's file name>`, in the format below.
-6. Copy images that are files on disk and matter into `~/dev/ai-meta/learning/<the learning's name without .md>/`. Describe the others.
-7. Reread the learning as someone who never saw the session and has only this file. They must be able to tell what happened, what was wanted and what to change. The export is about to be deleted, so carry over every quote and detail they need. Leave out secrets and personal details.
-8. Delete the export, once the learning is saved.
+5. Copy images that are files on disk and matter into `~/dev/ai-meta/learning/<the export's file name without .md>/`. Describe the others, from what the export says they show.
+6. Draft the learning in the format below, then reread it as someone who never saw the session and has only this file. They must be able to tell what happened, what was wanted and what to change. The export is about to be deleted, so carry over every quote and detail they need. Leave out secrets and personal details.
+7. Save it, complete and in one write, to `~/dev/ai-meta/learning/<the export's file name>`. Review takes a saved learning as finished and deletes its export.
+8. Delete the export.
 
 Return, for each: what went wrong, why, the proposed fix, the learning's path and any open points.
 

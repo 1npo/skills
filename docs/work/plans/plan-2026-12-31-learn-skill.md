@@ -203,11 +203,15 @@ None.
 
 ## Progress
 
-Built in one session (2026-12-31): `learn/` (three files), README row, CHANGELOG line, and the two notes converted to eight learnings in `$HOME/dev/ai-meta/learning/`. Trials done. Next: Review.
+Built in one session (2026-12-31): `learn/` (three files), README row, CHANGELOG line, and the two notes converted to eight learnings in `$HOME/dev/ai-meta/learning/`. Trials done.
+
+Reviewed (2026-12-31): spec, standards, architecture and bug reviews, fixes made, the fixes reviewed again. Waiting on the user to accept the outcome.
 
 ## Deviations
 
 - One line added to `review.md` after the trials: with nothing to apply, delete the clone. Not re-trialled.
+- Review: a change already on the remote but not installed is now pulled by the next review (FR-006), where the design only said it was pushed but not installed.
+- Review: `AGENTS.md` wording changed from "a small fix you approve" to "I approve", because "you" reads as the agent there. Same meaning as approved.
 - Trials ran with `--permission-mode auto`. Default mode is untried; there, writes outside the project would be expected to prompt.
 
 ## Outcome
@@ -226,18 +230,28 @@ Trials with `claude -p` in scratch projects, scratch learning folder, a clone as
 | FR-010 | Eight learnings, originals kept; the linked screenshots aren't on this machine |
 | NFR-001, NFR-002, NFR-004 | No made-up private name, path or quote in the pushed diff, messages or branch names; learnings stayed outside the repo; no scripts |
 
+Review fixes (2026-12-31): the pre-push check covers every unpushed commit; only a change made since the incident counts as shipped; every line a proposal answers is marked; a learning is saved only when complete; images are described at export; name collisions, leftover exports and a missing `git-workflow` are handled.
+
+- Existing tests: 41 passed, 1 skipped. Doc links resolve.
+- Trial of the changed review steps (`claude -p`, throwaway remote): a shipped, uninstalled change was pulled and its line marked done; a repeat miss was judged, not closed.
+- Not trialled: rewriting commits that hold private text, the changes to recording and writing, and the earlier untried items.
+
+Left unfixed: a large change to an existing skill is applied by learning review without `sdlc-define`, as FR-007 and decision 3 approve (only a new skill or script goes there).
+
+FR-009 is partly met (see the table); the user to accept or ask for a re-trial.
+
 ## Next phase
 
 Read first: this file, `AGENTS.md`, `learn/`.
-Goal: review the `learn` skill against this plan.
+Goal: get the user's acceptance, mark this Done, then release.
 Current state: branch `feat/learn`, committed, not pushed. Not installed until merged, pushed and pulled.
-Verification: the trial results under Outcome.
-Open issues: the untried items under Outcome and Deviations. Seen in a trial, older than this work: `git-workflow` doesn't say merge commits need Claude's identity.
+Verification: under Outcome.
+Open issues: acceptance, including FR-009. Seen in a trial, older than this work: `git-workflow` doesn't say merge commits need Claude's identity.
 
-Priming prompt:
+Priming prompt, once accepted:
 
-Model: Sonnet 5.6, Medium (the default; three instruction files)
+Model: Sonnet 5.6, Medium (the default)
 
 ```text
-/sdlc-review docs/work/plans/plan-2026-12-31-learn-skill.md
+/sdlc-release feat/learn
 ```
