@@ -197,8 +197,44 @@ Eight findings; 1-5, 7 and 8 are folded into the design above. 6 (proof too weak
 
 - Tests: `uv run --no-project --with pytest --with playwright python -m pytest tests` (command also in `tests/conftest.py`).
 - `replica.py` takes one JSON manifest. It keeps computed (not used) sizing values so margin collapsing survives; restores scroll with CSS snap points; pins the captured theme and compares under the opposite one; leaves native controls' border and background unstated.
+- Fixes found by trials: line-height ratios; grid tracks snapped to 1/64 px; pseudo-element sizes read while hidden; positioned boxes with no insets keep their resolved place; pictures (iframes, video, uncopyable canvas, focused date fields) are laid over a placeholder.
 - Match tolerance: at most 0.1% of pixels differ and no 16x16 block over a quarter. A synthetic page with the hard cases matched within 0.005% in every state.
 - Not covered by replicas: closed shadow roots (falls back to a labeled screenshot). Not tried: a real app, a cross-origin webfont, WebKitGTK.
+
+## Trial runs (2026-12-31)
+
+Separate `claude -p` sessions (Sonnet 5.6, Medium), project skills only (`--setting-sources project`), no skill named. Fake plant app, CLI report and Pebble app in scratch.
+
+| Requirement | Result |
+|---|---|
+| FR-001 | Pass: loaded unnamed for a restyle and in a build; not for a non-UI fix |
+| FR-002, FR-008 | Pass outside the SDLC: three versions on the review page, app unchanged. With SDLC skills, the same request stopped at Define's level question first |
+| FR-004 | For the user to judge: review page `plant-care/2026-12-31-plant-table` (before and after) |
+| FR-005, FR-012, FR-013 | Pass: an image per state, focus and fill driven; reports listed doubts and older problems. The build report also named one layout fix |
+| FR-006 | Pass |
+| FR-007 | Failed once (re-sorted a table unasked); wording added; repeat asked |
+| FR-009 | Pass after script fixes: every screen from the trials matches. Not tried on a real app |
+| FR-010 | Pass: Pebble emulator screenshots (basalt), terminal captures |
+| FR-011 | Pass, but a repeat run wrote into an existing folder; wording added, not re-trialed |
+| FR-014, FR-015 | Pass |
+
+Not trialed: Define step 3.13, Review's UI section.
+
+## Deviations
+
+- `replica.py` also builds the index and converts terminal text; some elements (above) appear as pictures inside a replica.
+- Added `tests/` at the repository root, `__pycache__/` to `.gitignore` and a Playwright requirement to the root README's Install section.
+- Define's steps after 3.12 are renumbered.
+- Skill wording added after trials: sorting, filtering and defaults are features; never change a design to make a replica match; a taken folder name gets `-2`.
+
+## Proof for FR-003/FR-004
+
+Proposed screens, not yet approved:
+
+1. Notes app: "Ask the user to confirm when a note is archived. Archived notes can be restored." (The better answer is likely not a dialog.)
+2. Backup tool: "Add a page showing each backup job: last run, duration, size, whether it failed and why, and a way to run it again."
+
+Three sessions per screen with `ui-qa`, three without (both with `ui-elements`), shown unlabeled and shuffled on one page; the user picks.
 
 ## Alternatives considered
 
@@ -241,7 +277,7 @@ None block the handoff.
 
 ## Progress
 
-- 2026-12-31: Build (one session, branch `feat/ui-qa`): `ui-qa`, `replica.py`, its tests, and the Define, Build and Review edits are committed. 37 tests pass. Trial runs in progress.
+- 2026-12-31: Build (one session, branch `feat/ui-qa`): skill, script, tests, Define/Build/Review edits and trial runs done. 38 tests pass. Left: the FR-003/FR-004 proof (screens proposed to the user, awaiting approval) and the user's judgment of the FR-004 redesign. Then write the Outcome.
 - 2026-12-31: design approved; `AGENTS.md` and `CLAUDE.md` written; handed to Build.
 - 2026-12-31: design written, challenged and revised; understanding check added FR-014 and FR-015.
 - 2026-12-31: three designs and two spikes; the user chose one new skill.
@@ -249,16 +285,15 @@ None block the handoff.
 
 ## Next phase
 
-Read first: this file (Requirements, Design, Spike findings); `sdlc-build`, `sdlc-define` and `sdlc-review` (SKILL.md and references); `ui-elements/SKILL.md`; `AGENTS.md`.
-Goal: `ui-qa` (SKILL.md and `scripts/replica.py`), the edits to Build, Define and Review, README row, CHANGELOG lines (edit the unreleased "Build takes no screenshots." and Review lines rather than adding conflicting ones), trial runs and the proof.
-Current state: on branch `fix/review-replicas`, which has no commits of its own. Uncommitted: `CHANGELOG.md`, `sdlc-build/references/build.md`, `sdlc-review/references/review.md`, `docs/`, `AGENTS.md`, `CLAUDE.md`. Create `feat/ui-qa` from here, which carries them, commit them first, and delete the empty branch.
-Verification: the Requirements table and Testing.
-Open issues: none.
+Read first: this file (Requirements, Trial runs, Proof for FR-003/FR-004, Notes on taste under Spike findings); `ui-qa/SKILL.md`.
+Goal: run the proof on the screens the user approves, rewrite or drop the standard if it loses, then write the Outcome.
+Current state: branch `feat/ui-qa`, committed.
+Open issues: the two screens await approval.
 
-Priming prompt:
+Priming prompt (Build, unfinished):
 
-Model: Sonnet 5.6, High (tightly connected edits across four skills plus a capture script, and a QA standard that already failed once)
+Model: Sonnet 5.6, Medium (only the proof and the Outcome are left)
 
 ```text
-/sdlc-build docs/work/plans/plan-2026-12-30-ui-review.md as one session
+/sdlc-build docs/work/plans/plan-2026-12-30-ui-review.md, run the proof on the approved screens
 ```
