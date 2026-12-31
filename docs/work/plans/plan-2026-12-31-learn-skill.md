@@ -93,6 +93,10 @@ Separate designs (2026-12-31). Review was much the same in all three.
 
 Recommended, awaiting the user's choice: one skill (`/learn`, `/learn review`) that starts a fresh background subagent; one small script to copy and digest the history; full unredacted copy kept beside the learning; no cold reader or leak scanner. FR-003 "no secrets" would then cover the learning only (needs approval). Review names `/sdlc-define` for large changes rather than running it.
 
+The user chose the recommended design (2026-12-31), with one change: the script scrubs secrets and PII from the conversation, using nothing heavy (no presidio, no large or ML downloads). The FR-003 wording and image handling are still to be settled.
+
+Session history facts (this machine): JSON lines; typed messages have `origin.kind` `human`; thinking blocks are empty; subagent histories and large tool results are in the folder named after the session; many rows are bookkeeping.
+
 To test before interfaces are final: permission prompts from a background subagent; loss of a learning if the session closes early. Current session only: `/clear` starts a new session ID.
 
 ## Decisions
