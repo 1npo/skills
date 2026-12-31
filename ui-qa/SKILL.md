@@ -93,7 +93,7 @@ It freezes each rendered screen into HTML with no scripts, compares it with a sc
 | `ok` | Judge the screen: for a `url` entry, the screenshot of the real screen it names |
 | `MISMATCH` | Look at the difference image. Never change the screen's design to make the replica match: the page shows a labeled screenshot instead, so tell the user why |
 | `FAILED` | Fix the step or address and run it again. The screen is off the page until then |
-| `not copied` | An image or font is missing from the replica, even if the line above says `ok`. Fix it, or tell the user |
+| `not copied` | An image, font or other part is missing from the replica, even if the line above says `ok`. Fix it, or tell the user |
 
 | UI | Manifest entry |
 |---|---|

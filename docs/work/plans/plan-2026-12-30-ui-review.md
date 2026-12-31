@@ -20,7 +20,7 @@ The user loses time to UI defects the agent should have caught, and to the same 
 
 Produced: the `ui-qa` skill with `scripts/replica.py`, and its use in Define (step 3.13), Build and Review; README row and CHANGELOG lines; tests under `tests/`. On `feat/ui-qa`, not merged.
 
-Verified: 38 tests; the trial runs below. Not verified: that the skill makes screens better (the standard failed its proof and was removed, so FR-003's proof is unmet), the redesign of FR-004 (not judged), a real app, Define step 3.13 and Review's UI section.
+Verified: 52 tests; the trial runs below (run before Review's changes, not repeated). Not verified: that the skill makes screens better (the standard failed its proof and was removed, so FR-003's proof is unmet), the redesign of FR-004 (not judged), a real app, Define step 3.13 and Review's UI section.
 
 Departures from the design: see Deviations.
 
@@ -204,8 +204,8 @@ Eight findings; 1-5, 7 and 8 are folded into the design above. 6 (proof too weak
 - Tests: `uv run --no-project --with pytest --with playwright python -m pytest tests` (command also in `tests/conftest.py`).
 - `replica.py` takes one JSON manifest. It keeps computed (not used) sizing values so margin collapsing survives; restores scroll with CSS snap points; pins the captured theme and compares under the opposite one; leaves native controls' border and background unstated.
 - Fixes found by trials: line-height ratios; grid tracks snapped to 1/64 px; pseudo-element sizes read while hidden; positioned boxes with no insets keep their resolved place; pictures (iframes, video, uncopyable canvas, focused date fields) are laid over a placeholder.
-- Match tolerance: at most 0.1% of pixels differ and no 16x16 block over a quarter. A synthetic page with the hard cases matched within 0.005% in every state.
-- Not covered by replicas: closed shadow roots (falls back to a labeled screenshot). Not tried: a real app, a cross-origin webfont, WebKitGTK.
+- Match tolerance: a pixel differs when a channel is off by more than 4; at most 0.1% of pixels differ and no 16x16 block over a tenth (tightened in Review).
+- Not covered by replicas, each falling back to a labeled screenshot: closed shadow roots; vendor pseudo-elements such as a range slider's thumb, `::first-letter` and `::file-selector-button`; sibling popovers or dialogs opened against page order. On a scrolled page, a part that can only be pictured and is out of view is left out and reported as not copied. Not tried: a real app, a cross-origin webfont, WebKitGTK.
 
 ## Trial runs (2026-12-31)
 
@@ -216,7 +216,7 @@ Separate `claude -p` sessions (Sonnet 5.6, Medium), project skills only (`--sett
 | FR-001 | Pass: loaded unnamed for a restyle and in a build; not for a non-UI fix |
 | FR-002, FR-008 | Pass outside the SDLC: three versions on the review page, app unchanged. With SDLC skills, the same request stopped at Define's level question first |
 | FR-004 | For the user to judge: review page `plant-care/2026-12-31-plant-table` (before and after) |
-| FR-005, FR-012, FR-013 | Pass: an image per state, focus and fill driven; reports listed doubts and older problems. The build report also named one layout fix |
+| FR-005, FR-012, FR-013 | FR-005 and FR-013 pass: an image per state, focus and fill driven. FR-012 failed once: reports listed doubts and older problems, but the build report also named a layout fix; not repeated |
 | FR-006 | Pass |
 | FR-007 | Failed once (re-sorted a table unasked); wording added; repeat asked |
 | FR-009 | Pass after script fixes: every screen from the trials matches. Not tried on a real app |
@@ -233,6 +233,17 @@ Not trialed: Define step 3.13, Review's UI section.
 - Define's steps after 3.12 are renumbered.
 - The design checklist under Judge is removed (see Proof). What is left of FR-003: judge the rendered whole screen beside similar ones, project style first. The trial runs ran with the checklist and were not repeated.
 - Skill wording added after trials: sorting, filtering and defaults are features; never change a design to make a replica match; a taken folder name gets `-2`.
+- Review: `replica.py` and `tests/` formatted with the `projects-py` ruff settings (no config in the repository; long lines of embedded JavaScript, HTML and messages left).
+- Review: terminal text is shown dark unless its screen sets a theme, and the manifest's top-level sizes and themes apply to `url` screens only.
+- Review: the skill's text was aligned with the design (rendering rules apply before building; one review folder and a `group` per session; what a fresh judge is given; reviewers don't get `ui-qa`).
+
+## Review (2026-12-31)
+
+Spec, standards, architecture and bug reviews; their findings are fixed except:
+
+- The replica gaps listed under Build notes: they give a labeled screenshot, not a wrong replica.
+- No tests for dropping unused web fonts or reading fonts from a cross-origin stylesheet: both need a second origin.
+- The testing case and the notes on taste describe a screen of an unnamed private app. No name, image or quoted session, so the `AGENTS.md` rule holds; left for the user, and it is already in the branch's history.
 
 ## Proof for FR-003/FR-004
 
@@ -308,6 +319,7 @@ None block the handoff.
 
 ## Progress
 
+- 2026-12-31: Review found and fixed problems; waiting on acceptance.
 - 2026-12-31: comparison judged; design checklist removed; handed to Review, to run on 2027-01-01 at the earliest.
 - 2026-12-31: comparison run.
 - 2026-12-31: Build finished (one session, branch `feat/ui-qa`).
@@ -318,14 +330,14 @@ None block the handoff.
 
 ## Next phase
 
-Read first: this file (Outcome, Deviations, Proof for FR-003/FR-004); `ui-qa/SKILL.md`.
-Goal: review the build on `feat/ui-qa` against this file.
-Current state: branch `feat/ui-qa`, committed.
-Open issues: none. The removed checklist is not to be restored.
+Read first: this file (Outcome, Deviations, Review).
+Goal: finish Review: the user accepts, then this file is marked Done.
+Current state: branch `feat/ui-qa`, committed. Review page: `$HOME/dev/reviews/skills/2026-12-31-ui-qa-review-page/`.
+Open issues: the user's acceptance. The removed checklist is not to be restored.
 
 Priming prompt:
 
-Model: Sonnet 5.6, High (intricate browser-side code in replica.py and connected edits across four skills)
+Model: Sonnet 5.6, Medium (only acceptance and follow-ups remain)
 
 ```text
 /sdlc-review docs/work/plans/plan-2026-12-30-ui-review.md

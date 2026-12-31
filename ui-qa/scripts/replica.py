@@ -327,7 +327,9 @@ SETTLE_JS = """async () => {
     try { animation.finish(); } catch { animation.cancel(); }
   }
   await document.fonts.ready;
-  // A lazy image that never starts to load never decodes either.
+  // The replica runs no scripts, which loads every lazy image, so the page has to as well.
+  for (const image of document.images) image.loading = 'eager';
+  // An image that never arrives mustn't stop the run.
   const images = Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
   await Promise.race([images, new Promise((done) => setTimeout(done, 3000))]);
 }"""
@@ -363,6 +365,7 @@ FREEZE_JS = r"""() => {
 
   function picture(element) {
     const box = element.getBoundingClientRect();
+    if (!box.width || !box.height) return;
     const left = Math.floor(box.left), top = Math.floor(box.top);
     pictured.push([left, top, Math.ceil(box.right) - left, Math.ceil(box.bottom) - top]);
   }
@@ -509,7 +512,7 @@ FREEZE_JS = r"""() => {
 
     if (name === 'img') copy.setAttribute('src', placeholder(node.currentSrc || node.src));
     // The size of an image chosen from a set doesn't follow from the one file that is copied.
-    if (name === 'img' && (node.srcset || node.parentElement?.localName === 'picture')) {
+    if (name === 'img' && node.naturalWidth && (node.srcset || node.parentElement?.localName === 'picture')) {
       copy.setAttribute('style', 'width:' + style.width + ';height:' + style.height);
     }
     // A symbol kept in another file can't be referred to from the replica.
@@ -660,6 +663,12 @@ def assemble(frozen, page_url, fetch, rasters):
     document = re.sub(
         r'replica-url:(\d+)', lambda m: fetch(frozen['urls'][int(m[1])]), document
     )
+    # A part that couldn't be pictured is left out: an empty image shows as a broken one.
+    document = re.sub(
+        r'<img src="replica-raster:(\d+)"[^>]*>',
+        lambda m: '' if rasters[int(m[1])] == 'data:,' else m[0],
+        document,
+    )
     document = re.sub(r'replica-raster:(\d+)', lambda m: rasters[int(m[1])], document)
     document = document.replace(
         '<meta charset="utf-8">',
@@ -766,7 +775,7 @@ def picture_box(page, box, full_page):
     try:
         return data_uri(page.screenshot(clip=clip, full_page=full_page), 'image/png')
     except BrowserError:
-        return 'data:,'  # The box is empty or off the screen.
+        return 'data:,'  # The box is off the screen.
 
 
 def freeze(context, page, requested):
@@ -795,6 +804,8 @@ def freeze(context, page, requested):
     rasters = [
         picture_box(page, box, not frozen['scrolled']) for box in frozen['pictured']
     ]
+    if 'data:,' in rasters:
+        missing.append('a part of the screen that is scrolled out of view')
     return assemble(frozen, page.url, fetch, rasters), missing
 
 

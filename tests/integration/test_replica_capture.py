@@ -77,6 +77,20 @@ HARD = {
         '<img srcset="wide.svg 800w" sizes="300px" src="wide.svg" alt="">',
         None,
     ),
+    'Hidden sprite from another file': (
+        '<p>Hello</p><svg width="0" height="0" style="position:absolute">'
+        '<defs><use href="icons.svg#t"/></defs></svg><p>World</p>',
+        None,
+    ),
+    'Text area scrolled out of view': (
+        f'<textarea rows=4>{LINES}</textarea><div style="height:2000px"></div>',
+        "document.querySelector('textarea').scrollTop = 60; scrollTo(0, 900)",
+    ),
+    'Lazy images far below': (
+        '<div style="height:5000px"></div><img loading="lazy" src="pic.svg" alt="">'
+        '<img loading="lazy" src="pic.svg" srcset="pic.svg 1x" alt="">',
+        None,
+    ),
     'Lazy image never loaded': (
         '<div style="display:none"><img loading="lazy" src="pic.svg" alt=""></div><p>Shown</p>',
         None,
@@ -188,6 +202,10 @@ class TestCapture:
 
         assert [name for name, e in entries.items() if not e['ok']] == []
         assert status == 0 and len(entries) == len(HARD)
+        below = entries['Lazy images far below']['file']
+        assert (
+            'style="width:0px' not in (tmp_path / 'out' / 'screens' / below).read_text()
+        )
 
     def test_scripts_handlers_and_passwords_are_left_out(self, write_manifest, tmp_path):
         (tmp_path / 'private.html').write_text(PRIVATE)
