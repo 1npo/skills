@@ -95,6 +95,8 @@ Recommended, awaiting the user's choice: one skill (`/learn`, `/learn review`) t
 
 The user chose the recommended design (2026-12-31), with one change: the script scrubs secrets and PII from the conversation, using nothing heavy (no presidio, no large or ML downloads). The FR-003 wording and image handling are still to be settled.
 
+**Replaced the same day, by the user:** no scripts, no subagent writer, no history copy. When `/learn` is typed, the current model judges from the conversation, including the user's frustration, what context is relevant and exports it. This is design 1. Secrets and PII are left out by the model as it writes.
+
 Session history facts (this machine): JSON lines; typed messages have `origin.kind` `human`; thinking blocks are empty; subagent histories and large tool results are in the folder named after the session; many rows are bookkeeping.
 
 To test before interfaces are final: permission prompts from a background subagent; loss of a learning if the session closes early. Current session only: `/clear` starts a new session ID.
