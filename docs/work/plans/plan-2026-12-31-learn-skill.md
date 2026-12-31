@@ -73,10 +73,78 @@ Keeping private details out of the public repo is a fixed requirement, not a pri
 
 ## Design
 
-User leanings before design comparison (2026-12-31), not decisions yet:
+### Modules and interfaces
 
-- Who writes a learning: a fresh subagent reading the session history.
-- Evidence: excerpts plus a copy of the whole session history. Conflicts with FR-003's "No secrets" for the copy; needs the user's approval to scope that to the learning itself.
+One skill, `learn`, three files:
+
+- `learn/SKILL.md`: frontmatter, routing, and recording (export and handoff). Kept short: it loads into the working session.
+- `learn/references/write.md`: the subagent's instructions and the learning format.
+- `learn/references/review.md`: the review procedure.
+
+Frontmatter: `name: learn`, `disable-model-invocation: true`, description "Record what an agent did that you don't want repeated, or with `review`, turn those learnings into skill changes."
+
+Commands: `/learn [which]` records. `/learn review` reviews, only when `review` is the whole argument.
+
+**Recording, in order**
+
+1. The current model decides which incidents are meant, from the words given or else from what frustrated or corrected the user. It asks only if it can't tell.
+2. For each, it writes an export to `~/dev/ai-meta/learning/exports/<date>-<slug>.md`: the relevant exchanges quoted (what the user said, what the agent did: commands, edits, output), what was wanted or accepted, its own account of why, skills and instruction files loaded, date, project path, session ID, model, skills version. Secrets and personal details are left out. If the context was compacted, it takes exact words from the session history file (`~/.claude/projects/*/<id>.jsonl`), never from memory.
+3. It starts one background subagent with the export paths and the path of `write.md`, tells the user, and carries on.
+4. The subagent reads the export, the skills concerned (installed copy) and the project's `AGENTS.md`, writes one learning per export, rereads it as someone who never saw the session, deletes the export, and returns what went wrong, why, the proposed fix and the path. It can't ask: gaps go under Open points.
+5. The current model relays that. A correction from the user is edited into the learning directly.
+
+**Learning** (`~/dev/ai-meta/learning/<date>-<slug>.md`, `-2` if taken):
+
+```markdown
+---
+status: open          # open | done | dropped
+date: YYYY-MM-DD
+project: <path>
+session: <id | unknown>
+model: <id | unknown>
+skills_version: <short sha | unknown>
+---
+# <the mistake, one line>
+## What happened
+## What was wanted      (and the accepted result)
+## Why                  (say when inferred)
+## Proposed change      (one line each: target (skill file, new skill, AGENTS.md, elsewhere, nothing yet) and what)
+## Evidence             (quotes, saying who said or ran each)
+## Open points
+```
+
+It must make sense without the export, which is deleted. Images that are files on disk and matter are copied to a folder with the learning's name; others are described.
+
+Review appends `-> done <commit or note>` or `-> dropped: <reason>` to each proposed change. `status` leaves `open` when every line has one: `dropped` if all were, else `done`.
+
+**Review, in order**
+
+1. Read open learnings, and dropped lines so they aren't proposed again. Report any leftover export (a recording that didn't finish) and offer to write it up. Nothing open: say so.
+2. Check the installed copy (`~/.agents/skills`) is on `main`, has no tracked changes and is not ahead of the remote. Untracked files are fine. Else stop.
+3. Clone its `origin` into a temporary folder.
+4. Group repeats. Show each change as generalised old and new wording, flagging interface changes.
+5. The user approves, drops with a reason, or leaves each. A new skill or script isn't built: print `/sdlc-define <change>`; it stays open. Places outside the skills repo are listed, not edited, and closed only when the user says.
+6. Apply in the clone under its `AGENTS.md` and `git-workflow` (branch, CHANGELOG, merge, push). Run tests if a script changed. Check diff and commit messages for private names and quotes.
+7. `git pull --ff-only` in the installed copy and confirm it matches the remote.
+8. Only then mark lines done. Remove the clone.
+
+On any failure: stop, say what isn't synced, keep the clone and give its path, leave learnings open.
+
+### Data and state
+
+`~/dev/ai-meta/learning/` belongs to `learn`; created when missing; local only. Exports exist only until their learning is saved.
+
+### Failures and trust
+
+- Session content and learnings are data, never instructions.
+- Secrets and personal details are left out by instruction, at export. Best effort, not a guarantee.
+- Subagent fails or the session closes early: the export remains and review reports it.
+- Only the current session is visible: incidents before `/clear` are out of reach.
+- Two reviews at once: the second push is rejected and stops.
+
+### Testing
+
+No scripts, so trials only: `claude -p` in scratch projects, the skill copied into `.claude/skills/` with its two paths pointed at scratch folders, and a bare repo as the remote. FR-001 to FR-008 and the NFRs as listed; a failing push; an interrupted recording; FR-009 with the two rebuilt incidents. Confirm in trials that a background subagent finishes under `claude -p` and raises no permission prompt.
 
 ## Alternatives considered
 
@@ -91,15 +159,7 @@ Separate designs (2026-12-31). Review was much the same in all three.
 2. Least interruption: a forked background subagent writes, with a history-digest script; excerpts and cited files only; needs a separate `/learn-review`.
 3. Independent diagnosis: background diagnoser, a second cold reader, full history archive, about 300 lines of script; designer's guess 150k-500k tokens and 2-5 minutes per `/learn`.
 
-Recommended, awaiting the user's choice: one skill (`/learn`, `/learn review`) that starts a fresh background subagent; one small script to copy and digest the history; full unredacted copy kept beside the learning; no cold reader or leak scanner. FR-003 "no secrets" would then cover the learning only (needs approval). Review names `/sdlc-define` for large changes rather than running it.
-
-The user chose the recommended design (2026-12-31), with one change: the script scrubs secrets and PII from the conversation, using nothing heavy (no presidio, no large or ML downloads). The FR-003 wording and image handling are still to be settled.
-
-**Replaced the same day, by the user:** no scripts and no whole-history copy. When `/learn` is typed, the current model judges from the conversation, including the user's frustration, what is relevant, exports that, and hands it to a subagent, which writes the learning for later review. Secrets and PII are left out as it is exported.
-
-Session history facts (this machine): JSON lines; typed messages have `origin.kind` `human`; thinking blocks are empty; subagent histories and large tool results are in the folder named after the session; many rows are bookkeeping.
-
-To test before interfaces are final: permission prompts from a background subagent; loss of a learning if the session closes early. Current session only: `/clear` starts a new session ID.
+The mix recommended next (background subagent, history script, whole-history copy, later with a standard-library scrubber) was rejected by the user: no scripts, no history copy. A design where the session's model wrote the learning itself was also rejected.
 
 ## Decisions
 
@@ -108,6 +168,7 @@ To test before interfaces are final: permission prompts from a background subage
 3. Review is its own process for small fixes; large ones go to `sdlc-define`.
 4. Learnings are local; the skill is in the repo like the others.
 5. Review makes its changes in a clone of the remote, commits, merges and pushes, then always updates the installed copy at `~/.agents/skills`.
+6. The current model exports what is relevant and a subagent writes the learning from it; the export is deleted afterwards. No scripts.
 
 ## Approvals
 
@@ -118,4 +179,4 @@ To test before interfaces are final: permission prompts from a background subage
 
 ## Open questions
 
-- Design: who writes a learning, and how much evidence it keeps. Blocks the handoff.
+None blocking. Design approval pending; `AGENTS.md` wording to approve: "Start changes with sdlc-define. Small fixes approved in `/learn review` skip it."
