@@ -235,12 +235,12 @@ Not trialed: Define step 3.13, Review's UI section.
 
 ## Proof for FR-003/FR-004
 
-Run on 2026-12-31 (the earlier waiver was withdrawn). **Awaiting the user's picks.** Page: `$HOME/dev/reviews/skills/2026-12-31-ui-qa-comparison/which-do-you-prefer.html`.
+Run on 2026-12-31 (the earlier waiver was withdrawn). **Awaiting the user's picks.** Page: `$HOME/dev/reviews/skills/2026-12-31-ui-qa-comparison/index.html`. It shows screen 2 only, with a neutral table of how the letters differ.
 
 - Screen 1, notes: "Ask the user to confirm when a note is archived. Archived notes can be restored."
 - Screen 2, backup: "Add a page showing each backup job: last run, duration, size, whether it failed and why, and a way to run it again."
 - 12 sessions, same prompt plus "decide the design yourself, build it, check your own work, stay in this folder". All had `ui-elements`; six also had `ui-qa`, which all six loaded unprompted.
-- All six notes results are near-identical dialogs, so screen 1 can't discriminate: the request's wording settled the kind of screen.
+- Screen 1 result: no difference. The user found all six identical (the request's wording settled the kind of screen), so it was taken off the page.
 - Passes if the user prefers the skill's results; otherwise rewrite or drop the standard. Don't tell the user the key before they have picked.
 
 Answer key:
