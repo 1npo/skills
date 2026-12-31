@@ -22,7 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Breaking:** each work effort is one plan file in `docs/work/plans/`, replacing `design.md` and `plan.md`.
 - **Breaking:** health check reports are `docs/work/health-checks/health-check-<date>.md`.
 - User and developer guides keep their key sections, and larger ones get their own pages.
-- Review fixes what it finds and shows a brief report with no code, with images of any UI.
+- Review fixes what it finds and shows a brief report with no code, with HTML replicas of any UI, or screenshots where HTML can't reproduce it.
+- Build takes no screenshots.
 - Health checks ask before migrating a project's documentation.
 - Agent instructions go in `AGENTS.md`, which `CLAUDE.md` imports.
 - Document templates keep their metadata in YAML frontmatter.

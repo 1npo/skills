@@ -59,10 +59,10 @@ Put each as a question in plain words: what would behave differently, and what y
 
 ### UI
 
-When the work adds or changes UI, the report comes with images of every changed screen and state: screenshots of the running software or, where it can't be captured, 1:1 pixel-exact replicas built from the project's real markup and styles.
+When the work adds or changes UI, the report comes with every changed screen and state, as detailed HTML replicas wherever possible: 1:1, pixel-exact pages built from the project's real markup and styles. Screenshot the running software only where HTML can't reproduce the UI.
 
 - Use fake data.
-- Save the images outside the repository, give the full path of each and say whether it is a screenshot or a replica.
+- Save them outside the repository, give the full path of each and say whether it is a replica or a screenshot.
 - If you can make neither, say so. The work isn't ready to accept.
 
 ## Acceptance

@@ -38,6 +38,8 @@ The agent asks, unless your request already says:
 
 **Build doesn't bump, merge into `main` or push.** Those belong to Release.
 
+**Build takes no screenshots.** Showing you the UI belongs to Review.
+
 ## Finishing the build
 
 When the last session is done and any parallel branches are combined, write the Outcome in the plan file: a few lines on what was produced, how it was verified and where it departs from the design.
