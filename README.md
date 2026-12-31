@@ -13,6 +13,7 @@ The other skills are useful tools or give the agent my preferences and conventio
 | Conventions | [`documentation`](documentation/SKILL.md) | How to write a project's README, changelog, guides and license. |
 | SDLC | [`domain-modeling`](domain-modeling/SKILL.md) | Keeps the project's glossary. |
 | Conventions | [`git-workflow`](git-workflow/SKILL.md) | How to commit, branch, merge, push and release. |
+| Tools | [`learn`](learn/SKILL.md) | Records what an agent did wrong, then turns those records into skill changes. Human only. |
 | Conventions | [`projects-c`](projects-c/SKILL.md) | Conventions for C projects, including Pebble apps. |
 | Conventions | [`projects-py`](projects-py/SKILL.md) | Conventions for Python projects, including their test layout. |
 | SDLC | [`sdlc`](sdlc/SKILL.md) | Holds the shared rules and templates that the other SDLC skills load. |

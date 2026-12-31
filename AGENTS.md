@@ -5,4 +5,5 @@
 - Changing what a skill's callers must know, including its description, needs my approval.
 - Installed skills are a separate clone in ~/.agents/skills: changes are live only after merge, push and pull.
 - This repo is on GitHub: no private project names, screenshots or session quotes.
-- Start changes with sdlc-define. The docs index is docs/README.md.
+- Start changes with sdlc-define. The exception is a small fix I approve during `/learn review`, which is made right away. A new skill or script still starts with sdlc-define.
+- The docs index is docs/README.md.
