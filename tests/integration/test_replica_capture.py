@@ -21,13 +21,19 @@ PAGE = """<!doctype html><meta charset="utf-8"><title>Fixture</title>
   li::marker { color: red }
   button:hover { background: teal; color: white }
   .scroll { height: 60px; overflow: auto; border: 1px solid }
+  .tag::before { content: "Room "; font: 12px/1.7 sans-serif }
+  iframe { border: 6px solid teal; padding: 4px }
+  .flowed::after, .flowed span { content: "after"; position: absolute; right: 9px }
+  .flowed span { right: 90px }
   dialog::backdrop { background: rgba(40, 0, 60, .5) }
 </style>
 <h1>Fixture</h1>
 <div class="card"><p>Margins collapse through this card.</p></div><p>Next</p>
 <ul><li>one</li></ul>
+<h3 class="flowed">Flowed <span>span</span></h3>
 <input id="name" placeholder="Name"><input type="checkbox" checked><select><option>a</option></select>
-<button id="save">Save</button><progress value=".4"></progress>
+<button id="save">Save</button><progress value=".4"></progress><input type="date" id="day">
+<iframe srcdoc="<p>Framed</p>" width="120" height="50"></iframe><div class="tag">one</div><div class="tag">two</div><div class="tag">three</div>
 <img src="pic.svg" alt="">
 <div class="scroll" id="list">""" + "".join(f"<div>row {n}</div>" for n in range(20)) + """</div>
 <dialog id="ask"><p>Delete?</p><button>Cancel</button></dialog>
@@ -70,6 +76,7 @@ class TestCapture:
                     {"hover": "#save"},
                 ]},
                 {"name": "Dialog", "url": url, "steps": [{"eval": "document.querySelector('#ask').showModal()"}]},
+                {"name": "Date", "url": url, "steps": [{"fill": ["#day", "2026-12-31"]}]},
                 {"name": "Scrolled", "url": url, "steps": [{"eval": "scrollTo(0, 200)"}]},
                 {"name": "From a file", "url": "page.html"},
             ],
@@ -81,7 +88,7 @@ class TestCapture:
 
         entries = json.loads((tmp_path / "out" / "screens" / "entries.json").read_text())["entries"]
         assert [(e["key"], e["different"]) for e in entries if not e["ok"]] == []
-        assert status == 0 and len(entries) == 10
+        assert status == 0 and len(entries) == 12
 
     def test_replica_has_no_scripts_or_outside_references(self, site, write_manifest, tmp_path):
         manifest = write_manifest([{"name": "Rest", "url": f"{site}/page.html"}])

@@ -272,9 +272,19 @@ FREEZE_JS = r"""() => {
 
   const out = document.implementation.createHTMLDocument('');
   const classes = new Map(), rules = [], urls = [], scrolled = [], layered = [], shadows = [];
-  let rasters = 0;
+  // What can't be copied is pictured: the pixels on screen in its box, laid over the replica.
+  const pictured = [];
+  const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=';
+  // A focused date or time field highlights one of its own parts, which only a picture shows.
+  const PARTED = ['date', 'datetime-local', 'month', 'time', 'week'];
 
   const placeholder = (url) => 'replica-url:' + (urls.push(url) - 1);
+
+  function picture(element) {
+    const box = element.getBoundingClientRect();
+    const left = Math.floor(box.left), top = Math.floor(box.top);
+    pictured.push([left, top, Math.ceil(box.right) - left, Math.ceil(box.bottom) - top]);
+  }
 
   // The control as the browser draws it unstyled: page styles don't reach into a shadow tree.
   function isUnstyled(element, resolved) {
@@ -291,9 +301,32 @@ FREEZE_JS = r"""() => {
     return same;
   }
 
+  // A pseudo-element has no computedStyleMap. While it isn't drawn, though, its sizes read as
+  // computed values and not as rounded pixels.
+  const hider = new CSSStyleSheet();
+  hider.replaceSync('[data-replica-hidden="::before"]::before, [data-replica-hidden="::after"]::after ' +
+    '{ display: none !important }');
+
+  function sizesWhileHidden(element, pseudo) {
+    const root = element.getRootNode(), sheets = root.adoptedStyleSheets;
+    root.adoptedStyleSheets = [...sheets, hider];
+    element.setAttribute('data-replica-hidden', pseudo);
+    const style = getComputedStyle(element, pseudo);
+    const sizes = new Map([...style].filter((property) => SIZING.test(property))
+      .map((property) => [property, style.getPropertyValue(property)]));
+    element.removeAttribute('data-replica-hidden');
+    root.adoptedStyleSheets = sheets;
+    return sizes;
+  }
+
+  // Layout works in 64ths of a pixel, and resolved values are cut to a few decimals.
+  const exact = (value) => value.replace(/([\d.]+)px/g, (all, number) => Math.round(number * 64) / 64 + 'px');
+  const OPPOSITE = { top: 'bottom', left: 'right' };
+
   function declarations(element, pseudo) {
     const resolved = getComputedStyle(element, pseudo);
-    const computed = pseudo ? null : element.computedStyleMap();
+    const computed = pseudo === '::before' || pseudo === '::after' ? sizesWhileHidden(element, pseudo)
+      : pseudo ? null : element.computedStyleMap();
     const native = !pseudo && CONTROL.includes(element.localName) && isUnstyled(element, resolved);
     let text = '';
     for (const property of resolved) {
@@ -301,12 +334,18 @@ FREEZE_JS = r"""() => {
       if (pseudo === '::marker' && !MARKER.test(property)) continue;
       let value = resolved.getPropertyValue(property);
       if (computed && SIZING.test(property)) value = String(computed.get(property) ?? value);
-      // A pseudo-element has no computed values to read: recover an inherited line height ratio.
-      if (pseudo && property === 'line-height') {
-        const ratio = element.computedStyleMap().get(property);
-        if (ratio?.unit === 'number' && Math.abs(ratio.value * parseFloat(resolved.fontSize) - parseFloat(value)) < 0.05) {
-          value = String(ratio.value);
-        }
+      // Grid tracks only read as the pixels they came to.
+      if (property === 'grid-template-columns' || property === 'grid-template-rows') value = exact(value);
+      // A positioned box with neither side set sits where it would have flowed. Its display is
+      // reported as blockified, which would flow elsewhere, so give the place it came to.
+      if (computed && OPPOSITE[property] && ['absolute', 'fixed'].includes(resolved.position) &&
+          value === 'auto' && String(computed.get(OPPOSITE[property])) === 'auto') {
+        value = exact(resolved.getPropertyValue(property));
+      }
+      // A line height in fractions of a pixel came from a ratio. A pseudo-element only reports
+      // the pixels, so give the ratio back.
+      if (pseudo && property === 'line-height' && value.endsWith('px') && !Number.isInteger(parseFloat(value))) {
+        value = String(Math.round((parseFloat(value) / parseFloat(resolved.fontSize)) * 1000) / 1000);
       }
       if (property === 'color-scheme') value = pinned(value);
       text += property + ':' + value + ';';
@@ -374,10 +413,10 @@ FREEZE_JS = r"""() => {
     }
 
     if (raster || (name === 'canvas' && !pixels)) {
-      node.setAttribute('data-replica-raster', rasters);
-      copy.setAttribute('src', 'replica-raster:' + rasters++);
+      picture(node);
       const box = node.getBoundingClientRect();
-      copy.setAttribute('style', 'width:' + box.width + 'px;height:' + box.height + 'px');
+      copy.setAttribute('src', BLANK);
+      copy.setAttribute('style', 'box-sizing:border-box;visibility:hidden;width:' + box.width + 'px;height:' + box.height + 'px');
       return copy;
     }
     if (pixels) { copy.setAttribute('src', pixels); return copy; }
@@ -390,6 +429,7 @@ FREEZE_JS = r"""() => {
       else if (node.type !== 'file') copy.setAttribute('value', node.type === 'password' ? 'x'.repeat(node.value.length) : node.value);
     }
     if (name === 'option') copy.toggleAttribute('selected', node.selected);
+    if (name === 'input' && PARTED.includes(node.type) && node.getRootNode().activeElement === node) picture(node);
     if (name === 'textarea') {
       copy.textContent = (node.value.startsWith('\n') ? '\n' : '') + node.value;
     } else {
@@ -425,6 +465,13 @@ FREEZE_JS = r"""() => {
       'min-width:0;min-height:0;max-width:none;max-height:none;transform:none;translate:none;scale:none;' +
       'z-index:' + (2147483001 + index * 2));
     body.append(backdrop, copy);
+  });
+
+  pictured.forEach(([left, top], index) => {
+    const image = body.appendChild(out.createElement('img'));
+    image.setAttribute('src', 'replica-raster:' + index);
+    image.setAttribute('style', 'position:absolute;margin:0;z-index:2147483647;left:' +
+      (Math.max(left, 0) + scrollX) + 'px;top:' + (Math.max(top, 0) + scrollY) + 'px');
   });
 
   // Without scripts, a snap point is what puts a scrolled container back where it was.
@@ -473,7 +520,7 @@ FREEZE_JS = r"""() => {
     doctype: document.doctype ? '<!doctype html>' : '',
     html: root.outerHTML,
     css: rules.join('\n'),
-    faces, blocked, urls, rasters,
+    faces, blocked, urls, pictured,
     scrolled: Boolean(scrollX || scrollY),
   };
 }"""
@@ -588,6 +635,16 @@ def fetcher(context, page, missing):
     return fetch
 
 
+def picture(page, box, full_page):
+    """Picture the part of the screen in `box`, taking the screenshot as `capture` does."""
+    left, top, width, height = box
+    clip = {"x": max(left, 0), "y": max(top, 0), "width": width + min(left, 0), "height": height + min(top, 0)}
+    try:
+        return data_uri(page.screenshot(clip=clip, full_page=full_page), "image/png")
+    except BrowserError:
+        return "data:,"  # The box is empty or off the screen.
+
+
 def freeze(context, page, requested):
     """Return the replica of what `page` shows now, what could not be copied and if it is scrolled."""
     missing = []
@@ -606,10 +663,7 @@ def freeze(context, page, requested):
         return not remote or any(url in requested for url in remote)
 
     frozen["faces"] = [face for face in frozen["faces"] if used(face)]
-    rasters = [
-        data_uri(page.locator(f'[data-replica-raster="{index}"]').screenshot(), "image/png")
-        for index in range(frozen["rasters"])
-    ]
+    rasters = [picture(page, box, not frozen["scrolled"]) for box in frozen["pictured"]]
     return assemble(frozen, page.url, fetch, rasters), missing, frozen["scrolled"]
 
 

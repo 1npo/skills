@@ -102,7 +102,7 @@ It freezes each rendered screen into HTML with no scripts, compares it with a sc
 | Line it prints | Do |
 |---|---|
 | `ok` | Judge the screenshot of the real screen it names |
-| `MISMATCH` | Look at the difference image. If you can't remove the cause, the page shows a labeled screenshot instead: tell the user why |
+| `MISMATCH` | Look at the difference image. Never change the screen's design to make the replica match: the page shows a labeled screenshot instead, so tell the user why |
 | `FAILED` | Fix the step or address and run it again |
 
 | UI | Manifest entry |
@@ -113,7 +113,7 @@ It freezes each rendered screen into HTML with no scripts, compares it with a sc
 | Pebble | `image`: emulator screenshots (`pebble screenshot --emulator <platform> --vnc --no-open`) |
 | Terminal output | `ansi`: the captured text (`tmux capture-pane -p -e`) |
 
-- **One folder per change**, never an older change's. Record its path in the plan file, if there is one. Parallel sessions each set their own `group`, and running again replaces only the screens named.
+- **One folder per change.** If the name is taken by another change, add `-2`. Record the path in the plan file, if there is one. Parallel sessions each set their own `group`, and running again replaces only the screens named.
 - **Fake data only.** The page is opened in the user's browser. Never publish it.
 - If a screen can't be rendered at all, say which. The work isn't ready to accept.
 
