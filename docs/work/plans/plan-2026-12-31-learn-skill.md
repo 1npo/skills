@@ -36,7 +36,7 @@ The user has had agents write up misbehaviour by hand so the skills could be fix
 | FR-003 | One learning per incident in `$HOME/dev/ai-meta/learning/`: what happened, what was wanted (and the accepted result), why, copied evidence (not only pointers), date, project, session, model, skills version, status. No secrets | Inspect |
 | FR-004 | The agent reads the skills concerned and says what should change: change or remove a skill, add one, a project's `AGENTS.md`, something else, or nothing yet | Trial |
 | FR-005 | `/learn review` runs from any directory, reads all open learnings on the machine, groups repeats and shows each proposed change as old and new wording. Nothing changes until approved, change by change. A rejected one is closed with the reason and not proposed again | Trial |
-| FR-006 | Approved changes are committed, merged, pushed and pulled into the installed copy, so installed copy and remote match at the end. Approving a change covers shipping it. On failure it stops, says what isn't synced and leaves the learnings open | Trial against a throwaway remote, including a failing push |
+| FR-006 | Approved changes are made in the installed copy, committed, merged and pushed, so installed copy and remote match at the end. Approving a change covers shipping it. On failure it stops, says what isn't synced and leaves the learnings open | Trial against a throwaway remote, including a failing push |
 | FR-007 | A large change (new skill or new script) goes to `sdlc-define`; its learning stays open | Trial |
 | FR-008 | A fix that belongs elsewhere (project `AGENTS.md`, another repo, a skill the user didn't write) is listed with the suggestion and place, and nothing there is edited. Open until the user says done or dropped | Trial |
 | FR-009 | A learning stands alone: a fresh agent given only the learning proposes a change matching what the user's hand-written note asked for | Rebuild the two incidents from the notes as made-up projects outside the repo, run `/learn`, give each learning to a fresh agent |
@@ -49,7 +49,7 @@ The user has had agents write up misbehaviour by hand so the skills could be fix
 ## Constraints
 
 - Repo `AGENTS.md`: `<name>/SKILL.md`; README row; CHANGELOG line; the repo is public.
-- `AGENTS.md` says changes start with `sdlc-define`. Review is an approved exception for small fixes (decision 3); the wording needs the user's approval.
+- `AGENTS.md` says changes start with `sdlc-define`, and that installed changes are live only after merge, push and pull. Review is an exception to both (decisions 3 and 5); the wording needs the user's approval.
 - Skills are synced across several machines; the installed copy is a clone at `~/.agents/skills`.
 
 ## Quality attribute priorities
@@ -91,7 +91,7 @@ User leanings before design comparison (2026-12-31), not decisions yet:
 2. Name `learn`, not `sdlc-learn`: it covers non-SDLC skills and is no stage.
 3. Review is its own process for small fixes; large ones go to `sdlc-define`.
 4. Learnings are local; the skill is in the repo like the others.
-5. Review makes changes in the working copy at `$HOME/dev/projects/skills` (same path on every machine, assumed), then merges, pushes and pulls the installed copy. It stops if the working copy is missing.
+5. Review makes its changes in the installed copy, `~/.agents/skills`, then commits, merges and pushes, so it matches the remote. Not every machine has a working copy.
 
 ## Approvals
 
