@@ -37,7 +37,7 @@ The user has had agents write up misbehaviour by hand so the skills could be fix
 | FR-003 | One learning per incident in `$HOME/dev/ai-meta/learning/`: what happened, what was wanted (and the accepted result), why, copied evidence (not only pointers), date, project, session, model, skills version, status. No secrets | Inspect |
 | FR-004 | The agent reads the skills concerned and says what should change: change or remove a skill, add one, a project's `AGENTS.md`, something else, or nothing yet | Trial |
 | FR-005 | `/learn review` runs from any directory, reads all open learnings on the machine, groups repeats and shows each proposed change as old and new wording. Nothing changes until approved, change by change. A rejected one is closed with the reason and not proposed again | Trial |
-| FR-006 | Approved changes are made in a clone of the remote, committed, merged and pushed, and then always pulled into the installed copy, so installed copy and remote match at the end. Approving a change covers shipping it. On failure it stops, says what isn't synced and leaves the learnings open | Trial against a throwaway remote, including a failing push |
+| FR-006 | Approved changes are made in a clone of the remote, committed, merged and, once the user confirms the push, pushed, and then always pulled into the installed copy, so installed copy and remote match at the end. Approving a change doesn't cover the push. On failure it stops, says what isn't synced and leaves the learnings open | Trial against a throwaway remote, including a failing push |
 | FR-007 | A large change (new skill or new script) goes to `sdlc-define`; its learning stays open | Trial |
 | FR-008 | A fix that belongs elsewhere (project `AGENTS.md`, another repo, a skill the user didn't write) is listed with the suggestion and place, and nothing there is edited. Open until the user says done or dropped | Trial |
 | FR-009 | A learning stands alone: a fresh agent given only the learning proposes a change matching what the user's hand-written note asked for | Rebuild the two incidents from the notes as made-up projects outside the repo, run `/learn`, give each learning to a fresh agent |
@@ -130,7 +130,7 @@ Review appends `-> done <commit or note>` or `-> dropped: <reason>` to each prop
    - Can it be done by rewording or removing text? Prefer that to adding.
    Verdict, shown with its reason: change a skill; belongs in a project's `AGENTS.md`; or too narrow, so recommend leaving it open until it recurs (or dropping it). A recurrence of a dropped one is shown with the old reason. For a skill change, show generalised old and new wording, flagging interface changes.
 5. The user approves, drops with a reason, or leaves each; each drop is written to its learning at once. A new skill or script isn't built: print `/sdlc-define <change>` in generalised wording, to run in the skills repo; it stays open. Places outside the skills repo are listed, not edited, and closed only when the user says.
-6. Apply in the clone under its `AGENTS.md` and `git-workflow` (branch, CHANGELOG, commit). Before merging and pushing, run tests if a script changed and check the diff, commit messages and branch name for private names and quotes. Then merge and push.
+6. Apply in the clone under its `AGENTS.md` and `git-workflow` (branch, CHANGELOG, commit, merge locally). Before pushing, run tests if a script changed and check the diff, commit messages and branch name for private names and quotes. Then show what will be pushed and push only once the user confirms.
 7. `git pull --ff-only` in the installed copy and confirm it matches the remote.
 8. Only then mark lines done. Remove the clone.
 
@@ -183,7 +183,7 @@ The mix recommended next (background subagent, history script, whole-history cop
 2. Name `learn`, not `sdlc-learn`: it covers non-SDLC skills and is no stage.
 3. Review is its own process for small fixes; large ones go to `sdlc-define`.
 4. Learnings are local; the skill is in the repo like the others.
-5. Review makes its changes in a clone of the remote, commits, merges and pushes, then always updates the installed copy at `~/.agents/skills`.
+5. Review makes its changes in a clone of the remote, commits, merges and, after the user confirms, pushes, then always updates the installed copy at `~/.agents/skills`.
 6. The current model exports what is relevant and a subagent writes the learning from it; the export is deleted afterwards. No scripts.
 
 ## Approvals
@@ -194,6 +194,7 @@ The mix recommended next (background subagent, history script, whole-history cop
 | Module responsibilities and seams, interfaces, dependencies and data ownership, with the user's description | 2026-12-31 |
 | `AGENTS.md` wording | 2026-12-31 |
 | Skip Plan, straight to Build | 2026-12-31 |
+| Learning review asks for confirmation before pushing, replacing "approving a change covers shipping it" (FR-006) | 2026-12-31, during Review |
 
 Waived by the user (2026-12-31): the understanding check, which the user then had removed from Define.
 
@@ -234,6 +235,7 @@ Review fixes (2026-12-31): the pre-push check covers every unpushed commit; only
 
 - Existing tests: 41 passed, 1 skipped. Doc links resolve.
 - Trial of the changed review steps (`claude -p`, throwaway remote): a shipped, uninstalled change was pulled and its line marked done; a repeat miss was judged, not closed.
+- Trial of the push confirmation: review merged in the clone, showed the remote, commits and wording, and stopped with the remote unchanged; after a yes it pushed, pulled, marked the learnings and removed the clone. A no is untried.
 - Not trialled: rewriting commits that hold private text, the changes to recording and writing, and the earlier untried items.
 
 Left unfixed: a large change to an existing skill is applied by learning review without `sdlc-define`, as FR-007 and decision 3 approve (only a new skill or script goes there).
