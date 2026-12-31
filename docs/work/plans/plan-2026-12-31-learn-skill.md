@@ -1,5 +1,5 @@
 ---
-Status: Approved
+Status: Done
 Level: Full
 Plan: Not needed, one session
 Date: 2026-12-31
@@ -206,7 +206,7 @@ None.
 
 Built in one session (2026-12-31): `learn/` (three files), README row, CHANGELOG line, and the two notes converted to eight learnings in `$HOME/dev/ai-meta/learning/`. Trials done.
 
-Reviewed (2026-12-31): spec, standards, architecture and bug reviews, fixes made, the fixes reviewed again. Waiting on the user to accept the outcome.
+Reviewed (2026-12-31): spec, standards, architecture and bug reviews, fixes made, the fixes reviewed again. The user accepted the outcome, including FR-009 as partly met.
 
 ## Deviations
 
@@ -240,17 +240,17 @@ Review fixes (2026-12-31): the pre-push check covers every unpushed commit; only
 
 Left unfixed: a large change to an existing skill is applied by learning review without `sdlc-define`, as FR-007 and decision 3 approve (only a new skill or script goes there).
 
-FR-009 is partly met (see the table); the user to accept or ask for a re-trial.
+FR-009 is partly met (see the table); accepted by the user.
 
 ## Next phase
 
 Read first: this file, `AGENTS.md`, `learn/`.
-Goal: get the user's acceptance, mark this Done, then release.
+Goal: release.
 Current state: branch `feat/learn`, committed, not pushed. Not installed until merged, pushed and pulled.
 Verification: under Outcome.
-Open issues: acceptance, including FR-009. Seen in a trial, older than this work: `git-workflow` doesn't say merge commits need Claude's identity.
+Open issues: none blocking. Seen in a trial, older than this work: `git-workflow` doesn't say merge commits need Claude's identity.
 
-Priming prompt, once accepted:
+Priming prompt:
 
 Model: Sonnet 5.6, Medium (the default)
 
