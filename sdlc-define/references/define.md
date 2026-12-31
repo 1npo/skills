@@ -84,6 +84,8 @@ Grill each requirement for testability:
 
 **A requirement isn't approved until it has a credible verification method.** Prefer automated tests where they suit. Some requirements need inspection or user evaluation, and business outcomes may only be measurable after release.
 
+Where the user judges how something looks, the verification is `ui-qa`'s review page of representative screens, not screenshots of every screen.
+
 ### Prototypes
 
 A prototype answers a question about what you want, such as how a flow should feel or which of two screens works. A spike (step 3.4) tests whether something technical is possible.

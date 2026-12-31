@@ -30,7 +30,7 @@ class TestLoadManifest:
     def test_url_screen_without_sizes_gets_default_size_and_theme(self, write_manifest):
         path = write_manifest([{'name': 'Home', 'url': 'http://127.0.0.1:1/'}])
 
-        _, group, shots = replica.load_manifest(path)
+        _, group, shots, _ = replica.load_manifest(path)
 
         assert group == 'screens'
         assert [(shot['size'], shot['theme']) for shot in shots] == [
@@ -44,7 +44,7 @@ class TestLoadManifest:
             themes=['light', 'dark'],
         )
 
-        _, _, shots = replica.load_manifest(path)
+        _, _, shots, _ = replica.load_manifest(path)
 
         assert len({shot['slug'] for shot in shots}) == 4
 
@@ -52,7 +52,7 @@ class TestLoadManifest:
         (tmp_path / 'a.html').write_text('a')
         path = write_manifest([{'name': 'A', 'url': 'a.html'}])
 
-        _, _, shots = replica.load_manifest(path)
+        _, _, shots, _ = replica.load_manifest(path)
 
         assert shots[0]['source'] == (tmp_path / 'a.html').as_uri()
 
@@ -61,7 +61,7 @@ class TestLoadManifest:
             [{'name': name, 'url': 'http://127.0.0.1:1/'} for name in ('設定', '削除')]
         )
 
-        _, _, shots = replica.load_manifest(path)
+        _, _, shots, _ = replica.load_manifest(path)
 
         assert shots[0]['slug'] != shots[1]['slug']
 
@@ -77,7 +77,7 @@ class TestLoadManifest:
             themes=['light', 'dark'],
         )
 
-        _, _, shots = replica.load_manifest(path)
+        _, _, shots, _ = replica.load_manifest(path)
 
         assert [(shot['name'], shot['theme']) for shot in shots] == [
             ('A', 'dark'),
@@ -94,7 +94,7 @@ class TestLoadManifest:
             ]
         )
 
-        _, _, shots = replica.load_manifest(path)
+        _, _, shots, _ = replica.load_manifest(path)
 
         assert shots[0]['slug'] != shots[1]['slug']
 
@@ -119,6 +119,7 @@ class TestLoadManifest:
             [{'name': 'Sizes', 'url': 'http://x/', 'sizes': [800, 600]}],
             [{'name': 'Size', 'url': 'http://x/', 'size': [800]}],
             [{'name': 'Fill', 'url': 'http://x/', 'steps': [{'fill': '#a'}]}],
+            [{'name': 'Note', 'url': 'http://x/', 'note': ['a']}],
         ],
     )
     def test_invalid_manifest_raises_manifest_error(self, write_manifest, screens):
@@ -332,3 +333,26 @@ class TestMain:
 
         assert status == 0
         assert 'Run' in (tmp_path / 'review' / 'index.html').read_text()
+
+
+class TestNotes:
+    def test_page_and_screen_notes_are_shown_as_text(self, write_manifest, tmp_path):
+        (tmp_path / 'out.txt').write_text('hi')
+        path = write_manifest(
+            [{'name': 'Run', 'ansi': 'out.txt', 'note': 'Look at <b>'}],
+            notes='What changed',
+        )
+
+        replica.main([str(path), str(tmp_path / 'review')])
+
+        page = (tmp_path / 'review' / 'index.html').read_text()
+        assert '<p class="note">What changed</p>' in page
+        assert '<p class="note">Look at &lt;b&gt;</p>' in page
+
+    def test_run_without_notes_keeps_the_earlier_ones(self, tmp_path):
+        replica.save_entries(tmp_path, 'T', [entry('a')], notes='What changed')
+
+        replica.save_entries(tmp_path, 'T', [entry('b')])
+
+        record = json.loads((tmp_path / 'entries.json').read_text())
+        assert record['notes'] == 'What changed'

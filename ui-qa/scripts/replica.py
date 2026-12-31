@@ -6,11 +6,13 @@ MANIFEST is JSON:
 
     {
       "title": "Team invites",
+      "notes": "What the problem was, what changed and what to decide.",
       "group": "session-1",
       "sizes": [[1280, 800], [390, 844]],
       "themes": ["light", "dark"],
       "screens": [
         {"name": "Invite dialog", "url": "http://127.0.0.1:8000/team",
+         "note": "What to look at here.",
          "steps": [{"click": "#invite"}, {"wait": "dialog"}]},
         {"name": "Version A", "url": "version-a.html", "label": "Proposal"},
         {"name": "Pebble main", "image": "pebble.png", "size": [144, 168]},
@@ -20,8 +22,10 @@ MANIFEST is JSON:
 
 Only "screens" is required, and each screen needs "name" and one of "url", "image" (a
 screenshot) or "ansi" (text from `tmux capture-pane -p -e`). A screen may set its own "sizes"
-or "size", "themes" and "label". The top-level "sizes" and "themes" apply to url screens only:
-terminal text is shown dark unless its screen sets "themes". Themes are "light" and "dark".
+or "size", "themes", "label" and "note". "notes" and "note" are plain text shown on the page, at
+the top and above the screen. A run without "notes" keeps the group's earlier ones. The
+top-level "sizes" and "themes" apply to url screens only: terminal text is shown dark unless
+its screen sets "themes". Themes are "light" and "dark".
 Paths are relative to the manifest. Steps run in order:
 click, hover, focus (a selector), fill ([selector, value]), press (a key), wait (a selector or
 milliseconds) and eval (JavaScript).
@@ -104,6 +108,9 @@ def check_screen(screen, data):
     if not isinstance(screen, dict):
         raise ManifestError(f'each screen is an object, not {screen!r}')
     name = screen.get('name')
+    for source, field in ((data, 'notes'), (screen, 'note')):
+        if not isinstance(source.get(field, ''), str):
+            raise ManifestError(f'"{field}" is text')
     kinds = [kind for kind in ('url', 'image', 'ansi') if kind in screen]
     if not isinstance(name, str) or not name or len(kinds) != 1:
         raise ManifestError(
@@ -136,7 +143,7 @@ def check_screen(screen, data):
 
 
 def load_manifest(path):
-    """Return the title, the group and one shot per screen, size and theme."""
+    """Return the title, the group, one shot per screen, size and theme, and the notes."""
     path = Path(path).resolve()
     try:
         data = json.loads(path.read_text(encoding='utf-8'))
@@ -189,12 +196,14 @@ def load_manifest(path):
                         'size': size,
                         'theme': theme,
                         'label': screen.get('label'),
+                        'note': screen.get('note'),
                         'steps': screen.get('steps', []),
                     }
                 )
     if len({shot['slug'] for shot in shots}) != len(shots):
         raise ManifestError('two screen names differ only in punctuation or case')
-    return data.get('title') or path.stem, slug(data.get('group') or 'screens'), shots
+    title = data.get('title') or path.stem
+    return title, slug(data.get('group') or 'screens'), shots, data.get('notes')
 
 
 # Terminal output
@@ -948,23 +957,28 @@ def place(shot, folder):
 # Index
 
 
-def save_entries(folder, title, entries, failed=()):
+def save_entries(folder, title, entries, failed=(), notes=None):
     """Add `entries` to the group in `folder`, replacing those with the same key.
 
     The keys in `failed` are removed, so that an older picture isn't shown as current.
     """
     record = folder / 'entries.json'
-    known = (
-        json.loads(record.read_text(encoding='utf-8'))['entries']
-        if record.is_file()
-        else []
-    )
+    data = json.loads(record.read_text(encoding='utf-8')) if record.is_file() else {}
+    known = data.get('entries', [])
+    if notes is None:
+        notes = data.get('notes')
     merged = {entry['key']: entry for entry in known if entry['key'] not in failed}
     merged.update({entry['key']: entry for entry in entries})
     record.write_text(
-        json.dumps({'title': title, 'entries': list(merged.values())}, indent=1),
+        json.dumps(
+            {'title': title, 'notes': notes, 'entries': list(merged.values())}, indent=1
+        ),
         encoding='utf-8',
     )
+
+
+def paragraph(text):
+    return f'<p class="note">{html.escape(text)}</p>' if text else ''
 
 
 def write_index(out):
@@ -975,6 +989,7 @@ def write_index(out):
     title = html.escape(groups[0][1]['title'])
     several = len(groups) > 1
     links, sections = [], []
+    notes = ''.join(paragraph(data.get('notes')) for _, data in groups)
     for group, data in groups:
         for entry in data['entries']:
             anchor = f'{group}-{entry["slug"]}'
@@ -997,15 +1012,16 @@ def write_index(out):
                 frame = f'<iframe sandbox src="{path}" width="{width}" height="{height}" loading="lazy" title="{name}"></iframe>'
             links.append(f'<li><a href="#{anchor}">{name}</a> {badges}</li>')
             sections.append(
-                f'<section id="{anchor}"><h2>{name}</h2><p>{badges}<a href="{path}">Open</a></p>{frame}</section>'
+                f'<section id="{anchor}"><h2>{name}</h2><p>{badges}<a href="{path}">Open</a></p>{paragraph(entry.get("note"))}{frame}</section>'
             )
     (out / 'index.html').write_text(
         f'<!doctype html><meta charset="utf-8"><title>{title}</title>'
         '<style>body{margin:24px;font:14px system-ui,sans-serif;background:#d9d9de;color:#111}'
         'h1{font-size:20px}h2{font-size:16px;margin:40px 0 4px}ul{padding:0;list-style:none;line-height:2}'
         'span{display:inline-block;margin-right:8px;padding:0 8px;border-radius:10px;background:#fff;font-size:12px}'
+        '.note{max-width:70ch;white-space:pre-wrap;line-height:1.5}'
         'iframe,img{display:block;border:0;background:#fff;box-shadow:0 1px 6px #0004}</style>'
-        f'<h1>{title}</h1><ul>{"".join(links)}</ul>{"".join(sections)}',
+        f'<h1>{title}</h1>{notes}<ul>{"".join(links)}</ul>{"".join(sections)}',
         encoding='utf-8',
     )
 
@@ -1015,7 +1031,7 @@ def main(arguments):
         print(__doc__, file=sys.stderr)
         return 2
     try:
-        title, group, shots = load_manifest(arguments[0])
+        title, group, shots, notes = load_manifest(arguments[0])
     except ManifestError as error:
         print(f'replica: {error}', file=sys.stderr)
         return 2
@@ -1048,7 +1064,8 @@ def main(arguments):
     entries, failed, mismatched = [], [], False
     try:
         for shot in shots:
-            base = {name: shot[name] for name in ('key', 'slug', 'name', 'size', 'theme')}
+            fields = ('key', 'slug', 'name', 'size', 'theme', 'note')
+            base = {name: shot[name] for name in fields}
             try:
                 result = (
                     capture(browser, shot, folder)
@@ -1077,7 +1094,7 @@ def main(arguments):
             playwright.stop()
 
     if entries or (folder / 'entries.json').is_file():
-        save_entries(folder, title, entries, failed)
+        save_entries(folder, title, entries, failed, notes)
         write_index(out)
         print(f'index: {out / "index.html"}')
     return 1 if failed or mismatched else 0
