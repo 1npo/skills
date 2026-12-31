@@ -192,6 +192,8 @@ The mix recommended next (background subagent, history script, whole-history cop
 | Scope and requirements, and the glossary terms | 2026-12-31 |
 | Module responsibilities and seams, interfaces, dependencies and data ownership | |
 
+Waived by the user (2026-12-31): the understanding check, which the user then had removed from Define. Design approval is the next step.
+
 ## Open questions
 
 None blocking. Design approval pending; `AGENTS.md` wording to approve: "Start changes with sdlc-define. Small fixes approved in `/learn review` skip it."
