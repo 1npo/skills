@@ -15,7 +15,7 @@ The procedure is [build.md](references/build.md). This file says how you carry i
 
 ## Running the procedure
 
-- Load the skills the session's section names, the language and testing skills that apply, and `documentation` for the changelog and any README or guide changes. Commit following `git-workflow`.
+- Load the skills the session's section names, the language and testing skills that apply, `ui-qa` for any UI work, and `documentation` for the changelog and any README or guide changes. Commit following `git-workflow`.
 - For a session that needs its own worktree, reuse the one it already has, or create it with `git worktree add -b <branch> <path> <work branch>`, outside the main working tree.
 - At "how far to go", end your turn and wait.
 - Switch to the session's branch before changing any file. If you can't, stop and say so.
@@ -23,6 +23,6 @@ The procedure is [build.md](references/build.md). This file says how you carry i
 
 ## Several sessions
 
-- Give each parallel session its own subagent: the plan file's path, its session number, its worktree and branch, the skills to load (including `sdlc` and `git-workflow`), the documents step 2 lists and `build.md`. Use the model and effort the approved plan names.
+- Give each parallel session its own subagent: the plan file's path, its session number, its worktree and branch, the skills to load (including `sdlc`, `git-workflow` and, for UI work, `ui-qa`), the documents step 2 lists and `build.md`. Use the model and effort the approved plan names.
 - A subagent can't ask the user anything. Tell it to commit what is safe, stop and return the question. Ask it yourself once the independent sessions have finished.
 - Check each branch's results yourself before combining. Remove the worktrees of finished sessions, and keep those of waiting ones.

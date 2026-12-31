@@ -29,6 +29,7 @@ Work through the parts and steps in order. Say which part you are starting. At e
 | Part 3 | Read `sdlc`'s design principles and change protocol first |
 | Step 3.3, Full | Follow [design-it-twice.md](references/design-it-twice.md) |
 | Step 3.11 | Give a fresh-context subagent the plan file and docs, not your reasoning, and ask it to find flaws |
+| Step 3.13 | Call the Skill tool with `ui-qa` and follow its "Look first" and "Before building" |
 | Part 4 | Read `sdlc`'s handoffs, model policy and handoff template |
 
 ## Saving progress

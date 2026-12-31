@@ -38,7 +38,7 @@ The agent asks, unless your request already says:
 
 **Build doesn't bump, merge into `main` or push.** Those belong to Release.
 
-**Build takes no screenshots.** Showing you the UI belongs to Review.
+**UI work follows the `ui-qa` skill.** A new screen or UI element you haven't approved waits for your approval. Screenshots are for Build's own checking; what you are given is replicas.
 
 ## Finishing the build
 
