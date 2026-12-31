@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Optional prototype step in Define, and skipping Plan for one-session changes.
 - Every project keeps a `CHANGELOG.md` in the Keep a Changelog format, one line per change.
 - README and MIT license.
+- `learn` skill: `/learn` records what an agent did that you don't want repeated, and `/learn review` turns those records into skill changes.
 
 ### Changed
 
