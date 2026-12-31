@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Breaking:** Define no longer checks your understanding of a design before asking you to approve it.
 - **Breaking:** `ui-qa` saves replicas under `$HOME/dev/ai-meta/reviews/` instead of `$HOME/dev/reviews/`.
 - **Breaking:** Maintain no longer claims to cover retiring software or learning from its use.
 - **Breaking:** renamed `docs-project` to `documentation`, `py-unit-tests` to `unit-tests` and `*-projects` to `projects-*`.
