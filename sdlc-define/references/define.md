@@ -109,13 +109,12 @@ A prototype answers a question about what you want, such as how a flow should fe
 | 3.9 Define testing | Choose test seams and required behavior scenarios | - | Yes | Yes |
 | 3.10 Stress test the design | Walk through the main flow, the worst failure and a likely future change | - | If a specific risk calls for it | Yes |
 | 3.11 Challenge independently | A fresh-context agent looks for flaws | - | If a specific risk calls for it | Yes |
-| 3.12 Check your understanding | Test whether you can reason about the design | - | Yes, one or two scenarios | Yes, covering the major flows and decisions |
-| 3.13 Approve new screens | Show each new screen or UI element with the `ui-qa` skill; **you pick a version**, and its path goes in the plan file | - | If it adds one | If it adds one |
-| 3.14 Approve the design | **You approve** module responsibilities and seams, interfaces, dependencies and data ownership | - | Yes | Yes |
-| 3.15 Update documentation | Finalize the plan file and update the living docs and index | - | Yes, affected docs | Yes |
-| 3.16 Set project rules | Propose documentation and change rules for `AGENTS.md`, with a `CLAUDE.md` that contains only `@AGENTS.md` | - | If adopted rules are missing | If rules are missing or need updating |
+| 3.12 Approve new screens | Show each new screen or UI element with the `ui-qa` skill; **you pick a version**, and its path goes in the plan file | - | If it adds one | If it adds one |
+| 3.13 Approve the design | **You approve** module responsibilities and seams, interfaces, dependencies and data ownership | - | Yes | Yes |
+| 3.14 Update documentation | Finalize the plan file and update the living docs and index | - | Yes, affected docs | Yes |
+| 3.15 Set project rules | Propose documentation and change rules for `AGENTS.md`, with a `CLAUDE.md` that contains only `@AGENTS.md` | - | If adopted rules are missing | If rules are missing or need updating |
 
-Major findings send you back to the relevant design step. A changed design gets another understanding check where needed. After step 3.14, filling a gap with a new or changed interface, dependency or data ownership counts as a change under the change protocol.
+Major findings send you back to the relevant design step. After step 3.13, filling a gap with a new or changed interface, dependency or data ownership counts as a change under the change protocol.
 
 **Light escalates to Full** when the work needs a new module or changes module responsibilities or data ownership. A change to an existing interface can stay Light, but still needs approval.
 
@@ -125,21 +124,9 @@ The rule, and how you can adjust it, is in `sdlc`'s grilling technique.
 
 Compare alternatives against the same ranked quality attributes and constraints.
 
-### Understanding check
-
-It comes after design work and any challenge to it, and **before final approval**. Questions test whether you can reason about the design, not recite names:
-
-- **Trace:** "A user accepts an invite. Which modules are involved, in what order?"
-- **Predict:** "The email provider times out. What is saved, and what does the caller receive?"
-- **Locate:** "Invites now need SMS support. What changes?"
-- **Own:** "Which module may change an invite's status?"
-- **Justify:** "Why this design instead of the strongest alternative?"
-
-Ask one at a time. You answer in your own words; gaps are explained and then checked with another scenario. Persistent confusion may mean the design or its docs need work.
-
 ### Waiving checks
 
-**You can waive a check**: the understanding check, a spike, the stress test or the independent challenge. Say so directly. The agent says once what you lose, records the waiver in the plan file and carries on. The agent never waives one itself, and hurrying isn't a waiver. Waiving a check doesn't give an approval.
+**You can waive a check**: a spike, the stress test or the independent challenge. Say so directly. The agent says once what you lose, records the waiver in the plan file and carries on. The agent never waives one itself, and hurrying isn't a waiver. Waiving a check doesn't give an approval.
 
 ## Part 4: Hand off
 
