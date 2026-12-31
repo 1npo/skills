@@ -89,7 +89,7 @@ Commands: `/learn [which]` records. `/learn review` reviews, only when `review` 
 **Recording, in order**
 
 1. The current model decides which incidents are meant, from the words given or else from what frustrated or corrected the user. It asks only if it can't tell.
-2. For each, it writes an export to `~/dev/ai-meta/learning/exports/<date>-<slug>.md`: the relevant exchanges quoted (what the user said, what the agent did: commands, edits, output), what was wanted or accepted, its own account of why, skills and instruction files loaded, date, project path, session ID, model, skills version. Secrets and personal details are left out. If the context was compacted, it takes exact words from the session history file (`~/.claude/projects/*/<id>.jsonl`), never from memory.
+2. For each, it writes an export to `~/dev/ai-meta/learning/exports/<date>-<slug>.md`: the relevant exchanges quoted (what the user said, what the agent did: commands, edits, output), what was wanted or accepted, its own account of why, skills and instruction files loaded, paths of images that matter, date, project path, session ID, model, skills version. Secrets and personal details are left out. The export takes the learning's final name, including any `-2`. If the context was compacted, it searches (never reads whole) the session history (`~/.claude/projects/*/<id>.jsonl` and `<id>/subagents/`), both to find incidents and to quote them; never from memory.
 3. It starts one background subagent with the export paths and the path of `write.md`, tells the user, and carries on.
 4. The subagent reads the export, the skills concerned (installed copy) and the project's `AGENTS.md`, writes one learning per export, rereads it as someone who never saw the session, deletes the export, and returns what went wrong, why, the proposed fix and the path. It can't ask: gaps go under Open points.
 5. The current model relays that. A correction from the user is edited into the learning directly.
@@ -120,7 +120,7 @@ Review appends `-> done <commit or note>` or `-> dropped: <reason>` to each prop
 
 **Review, in order**
 
-1. Read open learnings, and dropped lines so they aren't proposed again. Report any leftover export (a recording that didn't finish) and offer to write it up. Nothing open: say so.
+1. Read open learnings, and dropped lines so they aren't proposed again. For a leftover export: if a learning with its name exists, delete the export; otherwise report it (a recording that failed or is still running) and offer to write it up. A change the clone already contains is marked done once the installed copy matches the remote. Nothing open: say so.
 2. Check the installed copy (`~/.agents/skills`) is on `main`, has no tracked changes and is not ahead of the remote. Untracked files are fine. Else stop.
 3. Clone its `origin` into a temporary folder.
 4. Group repeats, then judge each group before drafting anything. The learning's proposed change is only a suggestion.
@@ -128,8 +128,8 @@ Review appends `-> done <commit or note>` or `-> dropped: <reason>` to each prop
    - Does a skill already say it? Then fix why it was missed (reword or move it) instead of adding a line.
    - Can it be done by rewording or removing text? Prefer that to adding.
    Verdict, shown with its reason: change a skill; belongs in a project's `AGENTS.md`; or too narrow, so recommend leaving it open until it recurs (or dropping it). A recurrence of a dropped one is shown with the old reason. For a skill change, show generalised old and new wording, flagging interface changes.
-5. The user approves, drops with a reason, or leaves each. A new skill or script isn't built: print `/sdlc-define <change>`; it stays open. Places outside the skills repo are listed, not edited, and closed only when the user says.
-6. Apply in the clone under its `AGENTS.md` and `git-workflow` (branch, CHANGELOG, merge, push). Run tests if a script changed. Check diff and commit messages for private names and quotes.
+5. The user approves, drops with a reason, or leaves each; each drop is written to its learning at once. A new skill or script isn't built: print `/sdlc-define <change>` in generalised wording, to run in the skills repo; it stays open. Places outside the skills repo are listed, not edited, and closed only when the user says.
+6. Apply in the clone under its `AGENTS.md` and `git-workflow` (branch, CHANGELOG, commit). Before merging and pushing, run tests if a script changed and check the diff, commit messages and branch name for private names and quotes. Then merge and push.
 7. `git pull --ff-only` in the installed copy and confirm it matches the remote.
 8. Only then mark lines done. Remove the clone.
 
@@ -146,6 +146,16 @@ On any failure: stop, say what isn't synced, keep the clone and give its path, l
 - Subagent fails or the session closes early: the export remains and review reports it.
 - Only the current session is visible: incidents before `/clear` are out of reach.
 - Two reviews at once: the second push is rejected and stops.
+
+### Stress test
+
+- Main flow: record, hand off, review, push, pull.
+- Worst failure: a private name reaches the public repo; the check comes before the push. Push succeeds and pull fails: learnings stay open and the next review marks them done from the clone once synced.
+- Likely change, a new learning field: only `write.md` and `review.md` change; old learnings count it as unknown.
+
+### Converting the two notes (FR-010)
+
+Done once during the build, by hand, following `write.md`: one learning per incident, unknown fields as `unknown`, originals kept.
 
 ### Testing
 
