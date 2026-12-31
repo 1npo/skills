@@ -8,10 +8,8 @@ The shared rules it uses are in the `sdlc` skill: its project documentation stan
 
 - **Support** users and answer questions.
 - **Observe** the running or released software.
-- **Learn** from how it is used.
 - **Assess** the changes that are needed.
 - **Route** them.
-- **Retire** software, or decide to.
 
 Typical inputs are an alert email, an expected email that didn't arrive and log output.
 

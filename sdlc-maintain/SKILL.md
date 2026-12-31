@@ -1,6 +1,6 @@
 ---
 name: sdlc-maintain
-description: Look into a problem or need in released or running software, decide what it takes and act on it. Use for an alert email, an expected email that didn't arrive, log output, a failing service or job, a support question, or retiring software. Code changes go on to sdlc-define.
+description: Look into a problem or need in released or running software, decide what it takes and act on it. Use for an alert email, an expected email that didn't arrive, log output, a failing service or job, or a support question. Code changes go on to sdlc-define.
 ---
 
 # Maintain
