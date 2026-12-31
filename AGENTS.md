@@ -1,0 +1,8 @@
+# Agent instructions
+
+- A skill is <name>/SKILL.md with name and description frontmatter; extras go in references/, scripts/ or templates/.
+- A new or renamed skill gets a row in README.md, and every change a CHANGELOG.md line.
+- Changing what a skill's callers must know, including its description, needs my approval.
+- Installed skills are a separate clone in ~/.agents/skills: changes are live only after merge, push and pull.
+- This repo is on GitHub: no private project names, screenshots or session quotes.
+- Start changes with sdlc-define. The docs index is docs/README.md.
