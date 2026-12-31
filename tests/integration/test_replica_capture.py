@@ -25,12 +25,15 @@ PAGE = """<!doctype html><meta charset="utf-8"><title>Fixture</title>
   iframe { border: 6px solid teal; padding: 4px }
   .flowed::after, .flowed span { content: "after"; position: absolute; right: 9px }
   .flowed span { right: 90px }
+  .pair { display: flex; gap: 8px; width: 200px }
+  .pair::before { content: "Reason for failure"; white-space: nowrap }
   dialog::backdrop { background: rgba(40, 0, 60, .5) }
 </style>
 <h1>Fixture</h1>
 <div class="card"><p>Margins collapse through this card.</p></div><p>Next</p>
 <ul><li>one</li></ul>
 <h3 class="flowed">Flowed <span>span</span></h3>
+<div class="pair">No space left on the destination disk of the backup server</div>
 <input id="name" placeholder="Name"><input type="checkbox" checked><select><option>a</option></select>
 <button id="save">Save</button><progress value=".4"></progress><input type="date" id="day">
 <iframe srcdoc="<p>Framed</p>" width="120" height="50"></iframe><div class="tag">one</div><div class="tag">two</div><div class="tag">three</div>

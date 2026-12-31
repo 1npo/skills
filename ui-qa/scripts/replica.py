@@ -333,7 +333,10 @@ FREEZE_JS = r"""() => {
       if (OMIT.test(property) || (native && APPEARANCE.test(property))) continue;
       if (pseudo === '::marker' && !MARKER.test(property)) continue;
       let value = resolved.getPropertyValue(property);
-      if (computed && SIZING.test(property)) value = String(computed.get(property) ?? value);
+      // An automatic minimum is only reported as such while the box is drawn, so that one stands.
+      if (computed && SIZING.test(property) && !(property.startsWith('min-') && value === 'auto')) {
+        value = String(computed.get(property) ?? value);
+      }
       // Grid tracks only read as the pixels they came to.
       if (property === 'grid-template-columns' || property === 'grid-template-rows') value = exact(value);
       // A positioned box with neither side set sits where it would have flowed. Its display is
