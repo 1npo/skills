@@ -257,9 +257,9 @@ FREEZE_JS = r"""() => {
     'head', 'source', 'track']);
   const DROP = new Set(['class', 'style', 'srcset', 'sizes', 'autofocus', 'contenteditable', 'nonce',
     'integrity', 'action', 'formaction', 'ping', 'popover']);
-  // These keep their computed value ('auto', '50%'), not the pixels it came to, so that layout
-  // and margin collapsing work in the replica as they did on the page.
-  const SIZING = /^(width|height|min-|max-|inline-size|block-size|margin|top$|right$|bottom$|left$|inset)/;
+  // These keep their computed value ('auto', '50%', a line height of 1.45), not the pixels it
+  // came to, so that layout, rounding and margin collapsing work as they did on the page.
+  const SIZING = /^(width|height|min-|max-|inline-size|block-size|line-height|margin|padding|top$|right$|bottom$|left$|inset)/;
   const OMIT = /^(--|animation|transition|scroll-snap|scroll-behavior)/;
   const MARKER = /^(color|content|direction|font|letter-spacing|text-shadow|unicode-bidi|white-space)/;
   // Restating a native control's own border or background switches off its native look.
@@ -301,6 +301,13 @@ FREEZE_JS = r"""() => {
       if (pseudo === '::marker' && !MARKER.test(property)) continue;
       let value = resolved.getPropertyValue(property);
       if (computed && SIZING.test(property)) value = String(computed.get(property) ?? value);
+      // A pseudo-element has no computed values to read: recover an inherited line height ratio.
+      if (pseudo && property === 'line-height') {
+        const ratio = element.computedStyleMap().get(property);
+        if (ratio?.unit === 'number' && Math.abs(ratio.value * parseFloat(resolved.fontSize) - parseFloat(value)) < 0.05) {
+          value = String(ratio.value);
+        }
+      }
       if (property === 'color-scheme') value = pinned(value);
       text += property + ':' + value + ';';
     }

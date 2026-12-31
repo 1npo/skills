@@ -15,7 +15,7 @@ pytest.importorskip("playwright")
 PAGE = """<!doctype html><meta charset="utf-8"><title>Fixture</title>
 <style>
   :root { color-scheme: light dark }
-  body { margin: 8px; font: 14px sans-serif }
+  body { margin: 8px; font: 12px/1.45 sans-serif }
   .card p { margin: 20px 0 }
   h1::before { content: "> "; color: teal }
   li::marker { color: red }
@@ -31,7 +31,7 @@ PAGE = """<!doctype html><meta charset="utf-8"><title>Fixture</title>
 <img src="pic.svg" alt="">
 <div class="scroll" id="list">""" + "".join(f"<div>row {n}</div>" for n in range(20)) + """</div>
 <dialog id="ask"><p>Delete?</p><button>Cancel</button></dialog>
-<div style="height: 900px"></div><p>End</p>
+<h2>Heading</h2><p>Line</p><h2>Heading</h2><p>Line</p><div style="height: 900px"></div><p>End</p>
 """
 PICTURE = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="teal"/></svg>'
 # A closed shadow root can't be read, so no replica of it can be right.
@@ -91,6 +91,14 @@ class TestCapture:
         document = (tmp_path / "out" / "screens" / entries["Rest"]["file"]).read_text()
         assert "<script" not in document
         assert not re.search(r"""(src|href)="(?!data:|#)|url\("?(http|file)""", document)
+
+    def test_line_height_ratio_is_kept_rather_than_its_pixels(self, site, write_manifest, tmp_path):
+        manifest = write_manifest([{"name": "Rest", "url": f"{site}/page.html"}])
+
+        _, entries = run(manifest, tmp_path / "out")
+
+        document = (tmp_path / "out" / "screens" / entries["Rest"]["file"]).read_text()
+        assert "line-height:1.45;" in document and "line-height:17.4px" not in document
 
     def test_screen_that_cannot_be_copied_is_given_as_a_labeled_screenshot(self, write_manifest, tmp_path):
         (tmp_path / "closed.html").write_text(UNCOPYABLE)

@@ -193,6 +193,13 @@ Eight findings; 1-5, 7 and 8 are folded into the design above. 6 (proof too weak
 - Worst failure: the standard makes screens worse, as the spike draft did. Guard: the blind comparison before shipping, and the user approves new screens.
 - Likely change: enforcement by hook later. Possible without changing the interface: a hook could check that a review folder exists.
 
+## Build notes (2026-12-31)
+
+- Tests: `uv run --no-project --with pytest --with playwright python -m pytest tests` (command also in `tests/conftest.py`).
+- `replica.py` takes one JSON manifest. It keeps computed (not used) sizing values so margin collapsing survives; restores scroll with CSS snap points; pins the captured theme and compares under the opposite one; leaves native controls' border and background unstated.
+- Match tolerance: at most 0.1% of pixels differ and no 16x16 block over a quarter. A synthetic page with the hard cases matched within 0.005% in every state.
+- Not covered by replicas: closed shadow roots (falls back to a labeled screenshot). Not tried: a real app, a cross-origin webfont, WebKitGTK.
+
 ## Alternatives considered
 
 Three designs from separate subagents (step 3.3). Some were passed the user's leanings by the harness, so agreement with a leaning isn't independent support.
@@ -234,6 +241,7 @@ None block the handoff.
 
 ## Progress
 
+- 2026-12-31: Build (one session, branch `feat/ui-qa`): `ui-qa`, `replica.py`, its tests, and the Define, Build and Review edits are committed. 37 tests pass. Trial runs in progress.
 - 2026-12-31: design approved; `AGENTS.md` and `CLAUDE.md` written; handed to Build.
 - 2026-12-31: design written, challenged and revised; understanding check added FR-014 and FR-015.
 - 2026-12-31: three designs and two spikes; the user chose one new skill.

@@ -63,7 +63,7 @@ Polish is part of the job, and plainer isn't the aim. Keep the information and v
 ### Fix
 
 - Change layout, spacing, type, color and choice of controls without asking.
-- **Ask first** to add or remove a feature or a piece of information, or to change an interface such as a component's properties.
+- **Ask first** to add or remove a feature or a piece of information, or to change an interface such as a component's properties. Sorting, filtering and default values are features.
 - Fix a defect on every screen that has it.
 - When you restyle one element, on request or by your own choice, and others are of its type or share its style, change only that one and ask whether the others should follow.
 - Report problems older than your change. Don't fix them.
@@ -110,7 +110,7 @@ It freezes each rendered screen into HTML with no scripts, compares it with a sc
 | Web, or desktop that runs in a browser on stand-in data | `url` |
 | Desktop that can't run in a browser, such as a native webview | `image`: screenshots |
 | UI that can't run safely | `url` of a page built from its markup and styles, labeled "Replica, not checked against the app" |
-| Pebble | `image`: emulator screenshots (`pebble screenshot --emulator <platform>`) |
+| Pebble | `image`: emulator screenshots (`pebble screenshot --emulator <platform> --vnc --no-open`) |
 | Terminal output | `ansi`: the captured text (`tmux capture-pane -p -e`) |
 
 - **One folder per change**, never an older change's. Record its path in the plan file, if there is one. Parallel sessions each set their own `group`, and running again replaces only the screens named.
