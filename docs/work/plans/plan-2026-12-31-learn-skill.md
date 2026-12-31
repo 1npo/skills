@@ -91,7 +91,7 @@ Keeping private details out of the public repo is a fixed requirement, not a pri
 
 | What | Approved on |
 |---|---|
-| Scope and requirements | |
+| Scope and requirements, and the glossary terms | 2026-12-31 |
 | Module responsibilities and seams, interfaces, dependencies and data ownership | |
 
 ## Open questions
