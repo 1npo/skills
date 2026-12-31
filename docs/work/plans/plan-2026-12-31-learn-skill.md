@@ -1,6 +1,7 @@
 ---
-Status: Defining
+Status: Approved
 Level: Full
+Plan: Not needed, one session
 Date: 2026-12-31
 Work branch: feat/learn
 Request: A new skill, `learn`, that records incidents where an agent misbehaved and later turns those records into changes to the skills
@@ -50,7 +51,7 @@ The user has had agents write up misbehaviour by hand so the skills could be fix
 ## Constraints
 
 - Repo `AGENTS.md`: `<name>/SKILL.md`; README row; CHANGELOG line; the repo is public.
-- `AGENTS.md` says changes start with `sdlc-define`. Review is an approved exception for small fixes (decision 3); the wording needs the user's approval.
+- `AGENTS.md` says changes start with `sdlc-define`. Review is an approved exception for small fixes (decision 3), now written into `AGENTS.md`.
 - Skills are synced across several machines; the installed copy is a clone at `~/.agents/skills`.
 
 ## Quality attribute priorities
@@ -63,7 +64,7 @@ Keeping private details out of the public repo is a fixed requirement, not a pri
 
 ## Notes
 
-- Human-only skills use `disable-model-invocation: true` and a one-sentence description.
+- Human-only skills use `disable-model-invocation: true` and a short description.
 - README: a row in Listing. It is not an `sdlc-*` stage skill.
 - No existing skill records agent mistakes. `skill-creator` (third party) edits and evals skills; review may use it.
 - A session knows its ID from `CLAUDE_CODE_SESSION_ID`; transcripts are `~/.claude/projects/*/<id>.jsonl`, kept 30 days by default. The context may be compacted by the time `/learn` is typed, so the transcript is the fuller source.
@@ -82,7 +83,7 @@ One skill, `learn`, three files:
 - `learn/references/write.md`: the subagent's instructions and the learning format.
 - `learn/references/review.md`: the review procedure.
 
-Frontmatter: `name: learn`, `disable-model-invocation: true`, description "Record what an agent did that you don't want repeated, or with `review`, turn those learnings into skill changes."
+Frontmatter: `name: learn`, `disable-model-invocation: true`, description, exactly as the user wrote it: "Record what an agent did that you don't want repeated with `/learn`. Turn those learnings into skill changes with `/learn review`."
 
 Commands: `/learn [which]` records. `/learn review` reviews, only when `review` is the whole argument.
 
@@ -120,7 +121,7 @@ Review appends `-> done <commit or note>` or `-> dropped: <reason>` to each prop
 
 **Review, in order**
 
-1. Read open learnings, and dropped lines so they aren't proposed again. For a leftover export: if a learning with its name exists, delete the export; otherwise report it (a recording that failed or is still running) and offer to write it up. A change the clone already contains is marked done once the installed copy matches the remote. Nothing open: say so.
+1. Read open learnings, and dropped lines so they aren't proposed again. For a leftover export: if a learning with its name exists, delete the export; otherwise report it (a recording that failed or is still running) and offer to write it up. Once the clone exists (step 3), a change it already contains is marked done if the installed copy matches the remote. Nothing open: say so.
 2. Check the installed copy (`~/.agents/skills`) is on `main`, has no tracked changes and is not ahead of the remote. Untracked files are fine. Else stop.
 3. Clone its `origin` into a temporary folder.
 4. Group repeats, then judge each group before drafting anything. The learning's proposed change is only a suggestion.
@@ -159,7 +160,7 @@ Done once during the build, by hand, following `write.md`: one learning per inci
 
 ### Testing
 
-No scripts, so trials only: `claude -p` in scratch projects, the skill copied into `.claude/skills/` with its two paths pointed at scratch folders, and a bare repo as the remote. FR-001 to FR-008 and the NFRs as listed; a failing push; an interrupted recording; FR-009 with the two rebuilt incidents. Confirm in trials that a background subagent finishes under `claude -p` and raises no permission prompt.
+No scripts, so trials only: `claude -p` in scratch projects, the skill copied into `.claude/skills/` with its two paths pointed at scratch folders, and a bare repo as the remote. FR-001 to FR-008, FR-011 and the NFRs as listed; a failing push; an interrupted recording; FR-009 with the two rebuilt incidents. Confirm in trials that a background subagent finishes under `claude -p` and raises no permission prompt.
 
 ## Alternatives considered
 
@@ -190,10 +191,28 @@ The mix recommended next (background subagent, history script, whole-history cop
 | What | Approved on |
 |---|---|
 | Scope and requirements, and the glossary terms | 2026-12-31 |
-| Module responsibilities and seams, interfaces, dependencies and data ownership | |
+| Module responsibilities and seams, interfaces, dependencies and data ownership, with the user's description | 2026-12-31 |
+| `AGENTS.md` wording | 2026-12-31 |
+| Skip Plan, straight to Build | 2026-12-31 |
 
-Waived by the user (2026-12-31): the understanding check, which the user then had removed from Define. Design approval is the next step.
+Waived by the user (2026-12-31): the understanding check, which the user then had removed from Define.
 
 ## Open questions
 
-None blocking. Design approval pending; `AGENTS.md` wording to approve: "Start changes with sdlc-define. Small fixes approved in `/learn review` skip it."
+None.
+
+## Next phase
+
+Read first: this file, `AGENTS.md`, `docs/GLOSSARY.md`, `ui-qa/SKILL.md` and `sdlc-maintain/SKILL.md` for house style.
+Goal: the `learn` skill (three files), its README row and CHANGELOG line, the two notes converted to learnings, and the trials under Testing.
+Current state: branch `feat/learn`, committed, not pushed. It holds this plan, `docs/GLOSSARY.md`, the docs index and the `AGENTS.md` exception. `learn/` doesn't exist yet.
+Verification: the trials under Testing; the public-repo rule on every file and commit message (the notes name private projects).
+Open issues: a background subagent under `claude -p`, and its permission prompts, are untried.
+
+Priming prompt:
+
+Model: Sonnet 5.6, Medium (the default; the design is settled and the work is instructions plus trials)
+
+```text
+/sdlc-build docs/work/plans/plan-2026-12-31-learn-skill.md
+```
