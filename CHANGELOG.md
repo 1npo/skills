@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Breaking:** `ui-qa` saves replicas under `$HOME/dev/ai-meta/reviews/` instead of `$HOME/dev/reviews/`.
 - **Breaking:** Maintain no longer claims to cover retiring software or learning from its use.
 - **Breaking:** renamed `docs-project` to `documentation`, `py-unit-tests` to `unit-tests` and `*-projects` to `projects-*`.
 - **Breaking:** each work effort is one plan file in `docs/work/plans/`, replacing `design.md` and `plan.md`.

@@ -70,7 +70,7 @@ The user gets HTML replicas of every changed screen and state. Screenshots are f
 Write a manifest and run this skill's script, using its full path:
 
 ```sh
-python <skill folder>/scripts/replica.py manifest.json "$HOME/dev/reviews/<project>/<date>-<change>"
+python <skill folder>/scripts/replica.py manifest.json "$HOME/dev/ai-meta/reviews/<project>/<date>-<change>"
 ```
 
 ```json
