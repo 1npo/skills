@@ -1,5 +1,5 @@
 ---
-Status: Approved
+Status: Done
 Level: Full
 Plan: Not needed, one session
 Date: 2026-12-30
@@ -302,6 +302,7 @@ Draft QA standard used in the spikes (from the smallest-change design): judge th
 
 | What | Approved on |
 |---|---|
+| Outcome accepted at Review, with its departures and the limits reported | 2026-12-31 |
 | New proof for FR-003/FR-004 (blind comparison) | 2026-12-31 |
 | Design approach: one skill `ui-qa`, usually called by Build (tentative choice, step 3.5); additions allowed in proposals | 2026-12-31 |
 | Scope and requirements | 2026-12-30 |
@@ -319,7 +320,8 @@ None block the handoff.
 
 ## Progress
 
-- 2026-12-31: Review found and fixed problems; waiting on acceptance.
+- 2026-12-31: outcome accepted; Done. Ready to release.
+- 2026-12-31: Review found and fixed problems.
 - 2026-12-31: comparison judged; design checklist removed; handed to Review, to run on 2027-01-01 at the earliest.
 - 2026-12-31: comparison run.
 - 2026-12-31: Build finished (one session, branch `feat/ui-qa`).
@@ -331,14 +333,14 @@ None block the handoff.
 ## Next phase
 
 Read first: this file (Outcome, Deviations, Review).
-Goal: finish Review: the user accepts, then this file is marked Done.
-Current state: branch `feat/ui-qa`, committed. Review page: `$HOME/dev/reviews/skills/2026-12-31-ui-qa-review-page/`.
-Open issues: the user's acceptance. The removed checklist is not to be restored.
+Goal: release `feat/ui-qa`.
+Current state: accepted and committed; not merged or pushed. The installed skills are a separate clone, so the change is live only after merge, push and pull there.
+Open issues: none.
 
 Priming prompt:
 
-Model: Sonnet 5.6, Medium (only acceptance and follow-ups remain)
+Model: Sonnet 5.6, Medium (a routine release)
 
 ```text
-/sdlc-review docs/work/plans/plan-2026-12-30-ui-review.md
+/sdlc-release feat/ui-qa
 ```
