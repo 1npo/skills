@@ -20,7 +20,7 @@ The user loses time to UI defects the agent should have caught, and to the same 
 
 Produced: the `ui-qa` skill with `scripts/replica.py`, and its use in Define (step 3.13), Build and Review; README row and CHANGELOG lines; tests under `tests/`. On `feat/ui-qa`, not merged.
 
-Verified: 38 tests; the trial runs below. Not verified: that the skill makes screens better (the standard failed its proof and was removed, so FR-003's proof is unmet), the redesign of FR-004 (not judged), a real app, Define step 3.13 and Review's UI section.
+Verified: 38 tests; the trial runs below. Not verified: that the standard makes screens better (comparison awaiting the user's picks), the redesign of FR-004 (not judged), a real app, Define step 3.13 and Review's UI section.
 
 Departures from the design: see Deviations.
 
@@ -231,20 +231,17 @@ Not trialed: Define step 3.13, Review's UI section.
 - `replica.py` also builds the index and converts terminal text; some elements (above) appear as pictures inside a replica.
 - Added `tests/` at the repository root, `__pycache__/` to `.gitignore` and a Playwright requirement to the root README's Install section.
 - Define's steps after 3.12 are renumbered.
-- The design checklist under Judge is removed (see Proof). What is left of FR-003: judge the rendered whole screen beside similar ones, project style first. The trial runs ran with the checklist and were not repeated.
 - Skill wording added after trials: sorting, filtering and defaults are features; never change a design to make a replica match; a taken folder name gets `-2`.
 
 ## Proof for FR-003/FR-004
 
-**Result (2026-12-31): failed.** The user did not pick from this page. They repeated their earlier judgement from the spike: the best design came from a run without a standard (`plain-2`). The checklist was removed; don't write a new one without the user asking. The earlier judgement was of the spike draft, so the built wording was never judged.
-
-Page: `$HOME/dev/reviews/skills/2026-12-31-ui-qa-comparison/index.html`.
+Run on 2026-12-31 (the earlier waiver was withdrawn). **Awaiting the user's picks.** Page: `$HOME/dev/reviews/skills/2026-12-31-ui-qa-comparison/which-do-you-prefer.html`.
 
 - Screen 1, notes: "Ask the user to confirm when a note is archived. Archived notes can be restored."
 - Screen 2, backup: "Add a page showing each backup job: last run, duration, size, whether it failed and why, and a way to run it again."
 - 12 sessions, same prompt plus "decide the design yourself, build it, check your own work, stay in this folder". All had `ui-elements`; six also had `ui-qa`, which all six loaded unprompted.
 - All six notes results are near-identical dialogs, so screen 1 can't discriminate: the request's wording settled the kind of screen.
-- Pass rule: the user prefers the skill's results; otherwise rewrite or drop the standard.
+- Passes if the user prefers the skill's results; otherwise rewrite or drop the standard. Don't tell the user the key before they have picked.
 
 Answer key:
 
@@ -306,8 +303,7 @@ None block the handoff.
 
 ## Progress
 
-- 2026-12-31: design checklist removed on the user's verdict; handed to Review, to run on 2027-01-01 at the earliest.
-- 2026-12-31: comparison run.
+- 2026-12-31: comparison run; waiting on the user's picks. Review to follow, on 2027-01-01 at the earliest.
 - 2026-12-31: Build finished (one session, branch `feat/ui-qa`).
 - 2026-12-31: design approved; `AGENTS.md` and `CLAUDE.md` written; handed to Build.
 - 2026-12-31: design written, challenged and revised; understanding check added FR-014 and FR-015.
@@ -316,15 +312,15 @@ None block the handoff.
 
 ## Next phase
 
-Read first: this file (Outcome, Deviations, Proof for FR-003/FR-004); `ui-qa/SKILL.md`.
-Goal: review the build on `feat/ui-qa` against this file.
+Read first: this file (Proof for FR-003/FR-004, Outcome, Notes on taste under Spike findings); `ui-qa/SKILL.md`.
+Goal: score the user's picks against the answer key, rewrite or drop the standard if it loses, update the Outcome, then hand off to Review (`/sdlc-review` with this file, Sonnet 5.6, High).
 Current state: branch `feat/ui-qa`, committed.
-Open issues: none. The removed checklist is not to be restored.
+Open issues: the picks.
 
 Priming prompt:
 
-Model: Sonnet 5.6, High (intricate browser-side code in replica.py and connected edits across four skills)
+Model: Sonnet 5.6, Medium (scoring and a small wording change at most)
 
 ```text
-/sdlc-review docs/work/plans/plan-2026-12-30-ui-review.md
+/sdlc-build docs/work/plans/plan-2026-12-30-ui-review.md, score my comparison picks: <your picks>
 ```

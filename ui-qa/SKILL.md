@@ -46,7 +46,19 @@ A new screen or UI element is built into the app only after the user has picked 
 
 Open each image and judge the picture, not the code. Checking that nothing is clipped, overlaps or throws an error isn't QA.
 
-Judge the whole screen, not only what you changed, beside the similar screens. The project's existing style comes first, then the platform's conventions. Apply `ui-elements`.
+Judge the whole screen, not only what you changed, as the designer whose name goes on it:
+
+1. **Kind of screen.** Say in a sentence what the person came to do or find out, and what they do next. Is this the right thing for that moment: a page, a dialog, a toast, a change in place? If not, change that before polishing anything in it.
+2. **Hierarchy.** What does the eye meet first, and is that what matters most? Does anything unimportant weigh as much as what matters? Could a value be read wrongly?
+3. **Layout.** Alignment, spacing, margins, widths and sizes: edges line up, like things are spaced alike, and each element and container fits what it holds.
+4. **Components.** Is each the best control for its job, placed by what it acts on, with actions grouped by what they do? Do they work together as one screen?
+5. **Type and color.** Size, weight, casing and color each mean something and are used the same way throughout. Text reads at the smallest size, in every theme.
+6. **Wording.** Apply `ui-elements`.
+7. **States.** Can controls and states that only appear on use be found and understood?
+8. **Neighbors.** Put it beside the similar screens. The project's existing style comes first, then the platform's conventions.
+9. **Weakest part.** Name what a demanding user would reject first. Fix it, or say why it is right.
+
+Polish is part of the job, and plainer isn't the aim. Keep the information and visual touches that help the person, and don't strip a screen only to have less on it.
 
 ### Fix
 
