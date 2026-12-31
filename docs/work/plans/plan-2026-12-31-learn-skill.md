@@ -85,6 +85,16 @@ User leanings before design comparison (2026-12-31), not decisions yet:
 - Every review change through `sdlc-define`: too many gates for a one-line rule.
 - A private repo for learnings: rejected as too complex.
 
+Separate designs (2026-12-31). Review was much the same in all three.
+
+1. Fewest parts: one SKILL.md, no script; the session's agent writes from excerpts; statuses open and closed. No secrets conflict, but the agent judges itself.
+2. Least interruption: a forked background subagent writes, with a history-digest script; excerpts and cited files only; needs a separate `/learn-review`.
+3. Independent diagnosis: background diagnoser, a second cold reader, full history archive, about 300 lines of script; designer's guess 150k-500k tokens and 2-5 minutes per `/learn`.
+
+Recommended, awaiting the user's choice: one skill (`/learn`, `/learn review`) that starts a fresh background subagent; one small script to copy and digest the history; full unredacted copy kept beside the learning; no cold reader or leak scanner. FR-003 "no secrets" would then cover the learning only (needs approval). Review names `/sdlc-define` for large changes rather than running it.
+
+To test before interfaces are final: permission prompts from a background subagent; loss of a learning if the session closes early. Current session only: `/clear` starts a new session ID.
+
 ## Decisions
 
 1. Two actions, `/learn` and `/learn review`.
