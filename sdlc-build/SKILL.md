@@ -23,6 +23,6 @@ The procedure is [build.md](references/build.md). This file says how you carry i
 
 ## Several sessions
 
-- Give each parallel session its own subagent: the plan file's path, its session number, its worktree and branch, the skills to load (including `sdlc`, `git-workflow` and, for UI work, `ui-qa`), the documents step 2 lists and `build.md`. Use the model and effort the approved plan names.
+- Give each parallel session its own subagent: the plan file's path, its session number, its worktree and branch, the skills to load (including `sdlc`, `git-workflow` and, for UI work, `ui-qa`), the documents step 2 lists and `build.md`. For UI work, also give it the effort's one review folder and a `group` of its own. Use the model and effort the approved plan names.
 - A subagent can't ask the user anything. Tell it to commit what is safe, stop and return the question. Ask it yourself once the independent sessions have finished.
 - Check each branch's results yourself before combining. Remove the worktrees of finished sessions, and keep those of waiting ones.

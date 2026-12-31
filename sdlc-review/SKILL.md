@@ -16,7 +16,8 @@ The procedure is [review.md](references/review.md). This file says how you carry
 ## Assessing
 
 - If this session built the work, say that review needs a new session and give the prompt for it.
-- Run the project's checks first. Load the language and testing skills that apply, `documentation`, and `ui-qa` and `ui-elements` when the work changes UI; give them to the standards reviewer and use them when fixing.
+- Run the project's checks first. Load the language and testing skills that apply, `documentation`, and `ui-elements` when the work changes UI; give them to the standards reviewer and use them when fixing.
+- When the work changes UI, load `ui-qa` too and follow it yourself when fixing and reporting. Reviewers don't get it: it changes what it judges.
 - Start three subagents at once, each with a fresh context: **spec**, **standards** and **architecture**. Give each the plan file, the base and work branches, and only the documents and skills for its direction. Don't give them your opinion of the work.
 - Call the Skill tool with `code-review` on the work branch for bugs. Don't ask for `max` or `ultra` unless the user does. Its findings are for you to act on: whatever it says about reporting them, don't show them to the user or pass them to `ReportFindings`.
 - Verify each finding against the code before acting on it, and merge duplicates.

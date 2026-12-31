@@ -20,12 +20,18 @@ MANIFEST is JSON:
 
 Only "screens" is required, and each screen needs "name" and one of "url", "image" (a
 screenshot) or "ansi" (text from `tmux capture-pane -p -e`). A screen may set its own "sizes"
-or "size", "themes" and "label". Paths are relative to the manifest. Steps run in order:
+or "size", "themes" and "label". The top-level "sizes" and "themes" apply to url screens only:
+terminal text is shown dark unless its screen sets "themes". Themes are "light" and "dark".
+Paths are relative to the manifest. Steps run in order:
 click, hover, focus (a selector), fill ([selector, value]), press (a key), wait (a selector or
 milliseconds) and eval (JavaScript).
 
-OUT_DIR/index.html shows every screen of every group. Running again replaces the screens named
-and keeps the rest. The checks/ folder of a group holds screenshots of the real screens.
+OUT_DIR/index.html shows every screen of every group. Running again with the same group
+replaces the screens named and keeps the rest; a screen that fails is taken off the page. The
+checks/ folder of a group holds screenshots of the real screens.
+
+If Playwright's own Chromium can't start, the browser at REPLICA_BROWSER is used, or an
+installed Chromium or Chrome.
 
 Exit status: 0 when every replica matches, 1 when a screen failed or did not match, 2 when
 nothing could run.
@@ -34,6 +40,7 @@ nothing could run.
 from __future__ import annotations
 
 import base64
+import contextlib
 import hashlib
 import html
 import json
@@ -56,17 +63,21 @@ except ImportError:
 # A pixel differs when a channel is off by more than CHANNEL. A replica matches when no more
 # than MAX_DIFFERENT of all pixels differ, and no TILE x TILE block is more than MAX_TILE
 # different, which catches a small missing element on a large screen.
-CHANNEL = 24
+CHANNEL = 4
 TILE = 16
 MAX_DIFFERENT = 0.001
-MAX_TILE = 0.25
+MAX_TILE = 0.1
 
 DEFAULT_SIZES = [[1280, 800]]
-DEFAULT_THEMES = ["light"]
-STEPS = ("click", "hover", "focus", "fill", "press", "wait", "eval")
+DEFAULT_THEMES = ['light']
+TERMINAL_THEMES = ['dark']
+THEMES = ('light', 'dark')
+STEPS = ('click', 'hover', 'focus', 'fill', 'press', 'wait', 'eval')
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
-URL_IN_CSS = re.compile(r"""url\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^)\s]*))\s*\)""")
-FONT_FACE = re.compile(r"@font-face\s*{[^}]*}")
+URL_IN_CSS = re.compile(
+    r"""url\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^)\s]*))\s*\)"""
+)
+FONT_FACE = re.compile(r'@font-face\s*{[^}]*}')
 
 
 class ManifestError(ValueError):
@@ -77,74 +88,113 @@ class ManifestError(ValueError):
 
 
 def slug(text):
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "screen"
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-') or 'screen'
+
+
+def is_size(value):
+    return (
+        isinstance(value, list)
+        and len(value) == 2
+        and all(isinstance(side, int) and side > 0 for side in value)
+    )
+
+
+def check_screen(screen, data):
+    """Raise ManifestError unless `screen` and the defaults it takes can be used."""
+    if not isinstance(screen, dict):
+        raise ManifestError(f'each screen is an object, not {screen!r}')
+    name = screen.get('name')
+    kinds = [kind for kind in ('url', 'image', 'ansi') if kind in screen]
+    if not isinstance(name, str) or not name or len(kinds) != 1:
+        raise ManifestError(
+            f'each screen needs "name" and one of url, image or ansi: {screen}'
+        )
+    if not isinstance(screen[kinds[0]], str):
+        raise ManifestError(f'{name}: {kinds[0]} is a path or address')
+    for step in screen.get('steps', []):
+        if not isinstance(step, dict) or len(step) != 1 or next(iter(step)) not in STEPS:
+            raise ManifestError(f'{name}: unknown step {step}')
+        ((action, value),) = step.items()
+        if action == 'fill':
+            valid = isinstance(value, list) and len(value) == 2
+        else:
+            valid = isinstance(value, str) or (
+                action == 'wait' and isinstance(value, (int, float))
+            )
+        if not valid:
+            raise ManifestError(f'{name}: bad value in step {step}')
+    for source in (screen, data):
+        sizes = source.get('sizes', [])
+        if not isinstance(sizes, list) or not all(map(is_size, sizes)):
+            raise ManifestError(f'{name}: "sizes" is a list of [width, height]')
+        themes = source.get('themes', [])
+        if not isinstance(themes, list) or not all(theme in THEMES for theme in themes):
+            raise ManifestError(f'{name}: "themes" is a list of light and dark')
+    if 'size' in screen and not is_size(screen['size']):
+        raise ManifestError(f'{name}: "size" is [width, height]')
+    return name, kinds[0]
 
 
 def load_manifest(path):
     """Return the title, the group and one shot per screen, size and theme."""
     path = Path(path).resolve()
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding='utf-8'))
     except (OSError, ValueError) as error:
         raise ManifestError(f"can't read {path}: {error}") from error
-    if not isinstance(data, dict) or not data.get("screens"):
+    if not isinstance(data, dict) or not data.get('screens'):
         raise ManifestError('the manifest needs a "screens" list')
 
     shots = []
     seen = set()
-    for screen in data["screens"]:
-        name = screen.get("name")
-        kinds = [kind for kind in ("url", "image", "ansi") if kind in screen]
-        if not name or len(kinds) != 1:
-            raise ManifestError(f'each screen needs "name" and one of url, image or ansi: {screen}')
-        for step in screen.get("steps", []):
-            if len(step) != 1 or next(iter(step)) not in STEPS:
-                raise ManifestError(f"{name}: unknown step {step}")
-
-        kind = kinds[0]
+    for screen in data['screens']:
+        name, kind = check_screen(screen, data)
         source = screen[kind]
-        if kind != "url" or "://" not in source:
+        if kind != 'url' or '://' not in source:
             file = path.parent / source
             if not file.is_file():
-                raise ManifestError(f"{name}: no such file {file}")
-            source = file.as_uri() if kind == "url" else str(file)
+                raise ManifestError(f'{name}: no such file {file}')
+            source = file.as_uri() if kind == 'url' else str(file)
 
-        sizes = [screen["size"]] if "size" in screen else screen.get("sizes")
-        themes = screen.get("themes")
-        if kind == "url":
-            sizes = sizes or data.get("sizes") or DEFAULT_SIZES
-            themes = themes or data.get("themes") or DEFAULT_THEMES
+        sizes = [screen['size']] if 'size' in screen else screen.get('sizes')
+        themes = screen.get('themes')
+        if kind == 'url':
+            sizes = sizes or data.get('sizes') or DEFAULT_SIZES
+            themes = themes or data.get('themes') or DEFAULT_THEMES
         else:
             sizes = sizes or [None]
-            themes = themes or ([None] if kind == "image" else DEFAULT_THEMES)
+            themes = themes or ([None] if kind == 'image' else TERMINAL_THEMES)
 
         for size in sizes:
             for theme in themes:
-                key = " ".join(
-                    [name, "x".join(map(str, size)) if size else "", theme or ""]
+                key = ' '.join(
+                    [name, 'x'.join(map(str, size)) if size else '', theme or '']
                 ).strip()
                 if key in seen:
-                    raise ManifestError(f"two screens are called {key}")
+                    raise ManifestError(f'two screens are called {key}')
                 seen.add(key)
                 file_slug = slug(key)
-                if len(file_slug) > 80 or slug(name) == "screen":
-                    file_slug = f"{file_slug[:60]}-{hashlib.sha1(key.encode()).hexdigest()[:8]}"
+                # Letters a slug drops can be all that tells two names apart.
+                if len(file_slug) > 80 or slug(name) == 'screen' or not name.isascii():
+                    file_slug = (
+                        f'{file_slug[:60]}-{hashlib.sha1(key.encode()).hexdigest()[:8]}'
+                    )
                 shots.append(
                     {
-                        "key": key,
-                        "slug": file_slug,
-                        "name": name,
-                        "kind": kind,
-                        "source": source,
-                        "size": size,
-                        "theme": theme,
-                        "label": screen.get("label"),
-                        "steps": screen.get("steps", []),
+                        'key': key,
+                        'slug': file_slug,
+                        'name': name,
+                        'kind': kind,
+                        'source': source,
+                        'size': size,
+                        'theme': theme,
+                        'label': screen.get('label'),
+                        'steps': screen.get('steps', []),
                     }
                 )
-    if len({shot["slug"] for shot in shots}) != len(shots):
-        raise ManifestError("two screen names differ only in punctuation or case")
-    return data.get("title") or path.stem, slug(data.get("group") or "screens"), shots
+    if len({shot['slug'] for shot in shots}) != len(shots):
+        raise ManifestError('two screen names differ only in punctuation or case')
+    return data.get('title') or path.stem, slug(data.get('group') or 'screens'), shots
 
 
 # Terminal output
@@ -153,8 +203,10 @@ PALETTE = [
     "#000000", "#cd3131", "#0dbc79", "#e5e510", "#2472c8", "#bc3fbc", "#11a8cd", "#e5e5e5",
     "#666666", "#f14c4c", "#23d18b", "#f5f543", "#3b8eea", "#d670d6", "#29b8db", "#ffffff",
 ]  # fmt: skip
-ESCAPE = re.compile(r"\x1b(?:\[([0-?]*)[ -/]*([@-~])|\][^\x07\x1b]*(?:\x07|\x1b\\)|[@-_()].?)")
-COLORS = {"light": ("#1f1f1f", "#ffffff"), "dark": ("#d4d4d4", "#1e1e1e")}
+ESCAPE = re.compile(
+    r'\x1b(?:\[([0-?]*)[ -/]*([@-~])|\][^\x07\x1b]*(?:\x07|\x1b\\)|[@-_()].?)'
+)
+COLORS = {'light': ('#1f1f1f', '#ffffff'), 'dark': ('#d4d4d4', '#1e1e1e')}
 
 
 def _color_256(index):
@@ -163,15 +215,35 @@ def _color_256(index):
     if index < 232:
         levels = [0, 95, 135, 175, 215, 255]
         index -= 16
-        return "#%02x%02x%02x" % (levels[index // 36], levels[index // 6 % 6], levels[index % 6])
+        return f'#{levels[index // 36]:02x}{levels[index // 6 % 6]:02x}{levels[index % 6]:02x}'
     gray = 8 + (index - 232) * 10
-    return "#%02x%02x%02x" % (gray, gray, gray)
+    return f'#{gray:02x}{gray:02x}{gray:02x}'
+
+
+def _sgr_codes(parameters):
+    """Flatten the colon forms, such as 4:3 for a curly underline, into plain codes."""
+    codes = []
+    for part in parameters.split(';'):
+        head, *rest = [int(code) if code.isdigit() else 0 for code in part.split(':')]
+        if not rest:
+            codes.append(head)
+        elif head == 4:
+            codes.append(4 if rest[0] else 24)
+        elif head in (38, 48):
+            codes += [head, 2, *rest[-3:]] if rest[0] == 2 else [head, *rest]
+    return codes
 
 
 def _apply_sgr(state, parameters):
-    codes = [int(code) if code.isdigit() else 0 for code in re.split("[;:]", parameters)]
-    flags = {1: "bold", 2: "dim", 3: "italic", 4: "underline", 7: "reverse", 9: "strike"}
-    offs = {22: ("bold", "dim"), 23: ("italic",), 24: ("underline",), 27: ("reverse",), 29: ("strike",)}
+    codes = _sgr_codes(parameters)
+    flags = {1: 'bold', 2: 'dim', 3: 'italic', 4: 'underline', 7: 'reverse', 9: 'strike'}
+    offs = {
+        22: ('bold', 'dim'),
+        23: ('italic',),
+        24: ('underline',),
+        27: ('reverse',),
+        29: ('strike',),
+    }
     while codes:
         code = codes.pop(0)
         if code == 0:
@@ -182,62 +254,69 @@ def _apply_sgr(state, parameters):
             for flag in offs[code]:
                 state.pop(flag, None)
         elif 30 <= code <= 37 or 90 <= code <= 97:
-            state["fg"] = PALETTE[code - 30 if code < 90 else code - 82]
+            state['fg'] = PALETTE[code - 30 if code < 90 else code - 82]
         elif 40 <= code <= 47 or 100 <= code <= 107:
-            state["bg"] = PALETTE[code - 40 if code < 100 else code - 92]
+            state['bg'] = PALETTE[code - 40 if code < 100 else code - 92]
         elif code in (39, 49):
-            state.pop("fg" if code == 39 else "bg", None)
-        elif code in (38, 48) and codes:
-            target = "fg" if code == 38 else "bg"
+            state.pop('fg' if code == 39 else 'bg', None)
+        elif code in (38, 48, 58) and codes:
             mode = codes.pop(0)
+            color = None
             if mode == 5 and codes:
-                state[target] = _color_256(codes.pop(0) % 256)
+                color = _color_256(codes.pop(0) % 256)
             elif mode == 2 and len(codes) >= 3:
-                state[target] = "#%02x%02x%02x" % tuple(codes.pop(0) % 256 for _ in range(3))
+                color = '#' + ''.join(f'{codes.pop(0) % 256:02x}' for _ in range(3))
+            # 58 colors the underline, which isn't shown, but its numbers have to be used up.
+            if color and code != 58:
+                state['fg' if code == 38 else 'bg'] = color
 
 
 def _span(text, state, theme):
     foreground, background = COLORS[theme]
-    fg, bg = state.get("fg"), state.get("bg")
-    if state.get("reverse"):
+    fg, bg = state.get('fg'), state.get('bg')
+    if state.get('reverse'):
         fg, bg = bg or background, fg or foreground
     css = [
-        fg and f"color:{fg}",
-        bg and f"background:{bg}",
-        state.get("bold") and "font-weight:bold",
-        state.get("dim") and "opacity:.6",
-        state.get("italic") and "font-style:italic",
+        fg and f'color:{fg}',
+        bg and f'background:{bg}',
+        state.get('bold') and 'font-weight:bold',
+        state.get('dim') and 'opacity:.6',
+        state.get('italic') and 'font-style:italic',
     ]
-    lines = [name for flag, name in (("underline", "underline"), ("strike", "line-through")) if state.get(flag)]
+    lines = [
+        name
+        for flag, name in (('underline', 'underline'), ('strike', 'line-through'))
+        if state.get(flag)
+    ]
     if lines:
-        css.append("text-decoration:" + " ".join(lines))
-    style = ";".join(filter(None, css))
+        css.append('text-decoration:' + ' '.join(lines))
+    style = ';'.join(filter(None, css))
     text = html.escape(text)
     return f'<span style="{style}">{text}</span>' if style else text
 
 
-def ansi_to_html(text, theme="dark"):
+def ansi_to_html(text, theme='dark'):
     """Turn terminal text with color codes into a self-contained HTML page."""
     state, parts, position = {}, [], 0
     for match in ESCAPE.finditer(text):
         if match.start() > position:
             parts.append(_span(text[position : match.start()], state, theme))
-        if match.group(2) == "m":
-            _apply_sgr(state, match.group(1) or "0")
+        if match.group(2) == 'm':
+            _apply_sgr(state, match.group(1) or '0')
         position = match.end()
     if position < len(text):
         parts.append(_span(text[position:], state, theme))
     foreground, background = COLORS[theme]
     return (
         f'<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{CSP}">'
-        f"<style>body{{margin:0;background:{background};color:{foreground}}}"
+        f'<style>body{{margin:0;background:{background};color:{foreground}}}'
         "pre{margin:0;padding:12px;font:14px/18px 'DejaVu Sans Mono',Menlo,Consolas,monospace}</style>"
-        f"<pre>\n{''.join(parts)}</pre>"
+        f'<pre>\n{"".join(parts)}</pre>'
     )
 
 
 def terminal_size(text):
-    lines = ESCAPE.sub("", text).rstrip("\n").split("\n")
+    lines = ESCAPE.sub('', text).rstrip('\n').split('\n')
     return [max(320, round(max(map(len, lines)) * 8.5) + 32), len(lines) * 18 + 32]
 
 
@@ -248,7 +327,9 @@ SETTLE_JS = """async () => {
     try { animation.finish(); } catch { animation.cancel(); }
   }
   await document.fonts.ready;
-  await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
+  // A lazy image that never starts to load never decodes either.
+  const images = Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
+  await Promise.race([images, new Promise((done) => setTimeout(done, 3000))]);
 }"""
 
 FREEZE_JS = r"""() => {
@@ -423,8 +504,20 @@ FREEZE_JS = r"""() => {
       return copy;
     }
     if (pixels) { copy.setAttribute('src', pixels); return copy; }
+    // Listed before its children, so that a layer lies below the layers inside it.
+    if (isLayered) layered.push([node, copy]);
 
     if (name === 'img') copy.setAttribute('src', placeholder(node.currentSrc || node.src));
+    // The size of an image chosen from a set doesn't follow from the one file that is copied.
+    if (name === 'img' && (node.srcset || node.parentElement?.localName === 'picture')) {
+      copy.setAttribute('style', 'width:' + style.width + ';height:' + style.height);
+    }
+    // A symbol kept in another file can't be referred to from the replica.
+    if (name === 'use' && node.ownerSVGElement && !node.href.baseVal.startsWith('#')) {
+      copy.removeAttribute('href');
+      copy.removeAttributeNS('http://www.w3.org/1999/xlink', 'href');
+      picture(node.ownerSVGElement);
+    }
     if (name === 'image' && node.href) copy.setAttribute('href', placeholder(new URL(node.href.baseVal, document.baseURI).href));
     if (name === 'input') {
       if (node.type === 'checkbox' || node.type === 'radio') copy.toggleAttribute('checked', node.checked);
@@ -447,10 +540,11 @@ FREEZE_JS = r"""() => {
     }
 
     if (node !== document.documentElement && node !== document.body && (node.scrollTop || node.scrollLeft)) {
-      scrolled.push([copy, node.scrollLeft, node.scrollTop, style.position === 'static']);
+      // A text area can't hold the marker that scrolls a container back.
+      if (name === 'textarea') picture(node);
+      else scrolled.push([copy, node.scrollLeft, node.scrollTop, style.position === 'static']);
     }
-    if (isLayered) { layered.push([node, copy]); return null; }
-    return copy;
+    return isLayered ? null : copy;
   }
 
   const root = walk(document.documentElement, false);
@@ -470,11 +564,17 @@ FREEZE_JS = r"""() => {
     body.append(backdrop, copy);
   });
 
+  // What is added to the body is placed from the body when the body is positioned.
+  const positioned = getComputedStyle(document.body).position !== 'static';
+  const bodyBox = document.body.getBoundingClientRect();
+  const originX = positioned ? bodyBox.left + scrollX + document.body.clientLeft : 0;
+  const originY = positioned ? bodyBox.top + scrollY + document.body.clientTop : 0;
+
   pictured.forEach(([left, top], index) => {
     const image = body.appendChild(out.createElement('img'));
     image.setAttribute('src', 'replica-raster:' + index);
     image.setAttribute('style', 'position:absolute;margin:0;z-index:2147483647;left:' +
-      (Math.max(left, 0) + scrollX) + 'px;top:' + (Math.max(top, 0) + scrollY) + 'px');
+      (Math.max(left, 0) + scrollX - originX) + 'px;top:' + (Math.max(top, 0) + scrollY - originY) + 'px');
   });
 
   // Without scripts, a snap point is what puts a scrolled container back where it was.
@@ -487,11 +587,7 @@ FREEZE_JS = r"""() => {
     holder.appendChild(mark);
   }
   for (const [copy, left, top, isStatic] of scrolled) restoreScroll(copy, copy, left, top, isStatic);
-  if (scrollX || scrollY) {
-    const positioned = getComputedStyle(document.body).position !== 'static';
-    restoreScroll(root, body, scrollX - (positioned ? document.body.offsetLeft : 0),
-      scrollY - (positioned ? document.body.offsetTop : 0), false);
-  }
+  if (scrollX || scrollY) restoreScroll(root, body, scrollX - originX, scrollY - originY, false);
 
   const faces = [], blocked = [];
   function collect(list, base) {
@@ -533,8 +629,8 @@ def inline_css_urls(css, base, fetch):
     """Replace every url() in `css` with the data it points to. `fetch` returns a data URI."""
 
     def replace(match):
-        url = next((group for group in match.groups() if group is not None), "")
-        if not url or url.startswith(("data:", "#")):
+        url = next((group for group in match.groups() if group is not None), '')
+        if not url or url.startswith(('data:', '#')):
             return match.group(0)
         return f'url("{fetch(urljoin(base, url))}")'
 
@@ -542,7 +638,7 @@ def inline_css_urls(css, base, fetch):
 
 
 def data_uri(body, content_type):
-    return f"data:{content_type};base64,{base64.b64encode(body).decode()}"
+    return f'data:{content_type};base64,{base64.b64encode(body).decode()}'
 
 
 def assemble(frozen, page_url, fetch, rasters):
@@ -551,20 +647,31 @@ def assemble(frozen, page_url, fetch, rasters):
 
     def fetch_or_reference(url):
         address, fragment = urldefrag(url)
-        return f"#{fragment}" if fragment and address == page else fetch(url)
+        return f'#{fragment}' if fragment and address == page else fetch(url)
 
-    faces = [inline_css_urls(face["css"], face["base"], fetch_or_reference) for face in frozen["faces"]]
-    css = "\n".join(faces + [inline_css_urls(frozen["css"], page_url, fetch_or_reference)])
-    document = frozen["html"]
-    document = re.sub(r"replica-url:(\d+)", lambda m: fetch(frozen["urls"][int(m[1])]), document)
-    document = re.sub(r"replica-raster:(\d+)", lambda m: rasters[int(m[1])], document)
+    faces = [
+        inline_css_urls(face['css'], face['base'], fetch_or_reference)
+        for face in frozen['faces']
+    ]
+    css = '\n'.join(
+        faces + [inline_css_urls(frozen['css'], page_url, fetch_or_reference)]
+    )
+    document = frozen['html']
+    document = re.sub(
+        r'replica-url:(\d+)', lambda m: fetch(frozen['urls'][int(m[1])]), document
+    )
+    document = re.sub(r'replica-raster:(\d+)', lambda m: rasters[int(m[1])], document)
     document = document.replace(
         '<meta charset="utf-8">',
         f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{CSP}">',
         1,
     )
-    document = document.replace("<style>replica-css</style>", "<style>" + css.replace("</", "<\\/") + "</style>", 1)
-    return frozen["doctype"] + document
+    document = document.replace(
+        '<style>replica-css</style>',
+        '<style>' + css.replace('</', '<\\/') + '</style>',
+        1,
+    )
+    return frozen['doctype'] + document
 
 
 # Browser work
@@ -574,33 +681,38 @@ def launch(playwright):
     try:
         return playwright.chromium.launch()
     except BrowserError as error:
-        installed = [shutil.which(name) for name in ("chromium", "chromium-browser", "google-chrome")]
-        for executable in filter(None, [os.environ.get("REPLICA_BROWSER"), *installed]):
-            return playwright.chromium.launch(executable_path=executable)
-        raise error
+        installed = [
+            shutil.which(name)
+            for name in ('chromium', 'chromium-browser', 'google-chrome')
+        ]
+        executable = next(
+            filter(None, [os.environ.get('REPLICA_BROWSER'), *installed]), None
+        )
+        if executable is None:
+            raise error
+        return playwright.chromium.launch(executable_path=executable)
 
 
 def run_step(page, step):
     (action, value), *_ = step.items()
-    if action == "fill":
+    if action == 'fill':
         page.fill(*value)
-    elif action == "press":
+    elif action == 'press':
         page.keyboard.press(value)
-    elif action == "wait" and isinstance(value, (int, float)):
+    elif action == 'wait' and isinstance(value, (int, float)):
         page.wait_for_timeout(value)
-    elif action == "wait":
+    elif action == 'wait':
         page.wait_for_selector(value)
-    elif action == "eval":
+    elif action == 'eval':
         page.evaluate(value)
     else:
         getattr(page, action)(value)
 
 
 def settle(page):
-    try:
-        page.wait_for_load_state("networkidle", timeout=3000)
-    except BrowserError:
-        pass  # A page that polls never goes idle.
+    # A page that polls never goes idle.
+    with contextlib.suppress(BrowserError):
+        page.wait_for_load_state('networkidle', timeout=3000)
     page.evaluate(SETTLE_JS)
 
 
@@ -608,17 +720,18 @@ def fetcher(context, page, missing):
     cache = {}
 
     def fetch(url):
-        if url.startswith("data:"):
+        if url.startswith('data:'):
             return url
         if url not in cache:
             try:
                 address = urldefrag(url).url
-                if address.startswith("file:") and page.url.startswith("file:"):
+                if address.startswith('file:') and page.url.startswith('file:'):
                     file = Path(url2pathname(urlsplit(address).path))
                     cache[url] = data_uri(
-                        file.read_bytes(), mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+                        file.read_bytes(),
+                        mimetypes.guess_type(file.name)[0] or 'application/octet-stream',
                     )
-                elif address.startswith("blob:"):
+                elif address.startswith('blob:'):
                     cache[url] = page.evaluate(
                         """async (url) => { const blob = await (await fetch(url)).blob();
                         return await new Promise((done) => { const reader = new FileReader();
@@ -629,45 +742,60 @@ def fetcher(context, page, missing):
                     response = context.request.get(address)
                     if not response.ok:
                         raise OSError(response.status)
-                    cache[url] = data_uri(response.body(), response.headers.get("content-type", "").split(";")[0])
+                    cache[url] = data_uri(
+                        response.body(),
+                        response.headers.get('content-type', '').split(';')[0],
+                    )
             except (OSError, BrowserError):
                 missing.append(url)
-                cache[url] = "data:,"
+                cache[url] = 'data:,'
         return cache[url]
 
     return fetch
 
 
-def picture(page, box, full_page):
+def picture_box(page, box, full_page):
     """Picture the part of the screen in `box`, taking the screenshot as `capture` does."""
     left, top, width, height = box
-    clip = {"x": max(left, 0), "y": max(top, 0), "width": width + min(left, 0), "height": height + min(top, 0)}
+    clip = {
+        'x': max(left, 0),
+        'y': max(top, 0),
+        'width': width + min(left, 0),
+        'height': height + min(top, 0),
+    }
     try:
-        return data_uri(page.screenshot(clip=clip, full_page=full_page), "image/png")
+        return data_uri(page.screenshot(clip=clip, full_page=full_page), 'image/png')
     except BrowserError:
-        return "data:,"  # The box is empty or off the screen.
+        return 'data:,'  # The box is empty or off the screen.
 
 
 def freeze(context, page, requested):
-    """Return the replica of what `page` shows now, what could not be copied and if it is scrolled."""
+    """Return the replica of what `page` shows now and what could not be copied."""
     missing = []
     fetch = fetcher(context, page, missing)
     frozen = page.evaluate(FREEZE_JS)
-    for href in frozen["blocked"]:
+    for href in frozen['blocked']:
         uri = fetch(href)
-        if uri == "data:,":
+        if uri == 'data:,':
             continue
-        text = base64.b64decode(uri.split(",", 1)[1]).decode("utf-8", errors="replace")
-        frozen["faces"] += [{"css": face, "base": href} for face in FONT_FACE.findall(text)]
+        text = base64.b64decode(uri.split(',', 1)[1]).decode('utf-8', errors='replace')
+        frozen['faces'] += [
+            {'css': face, 'base': href} for face in FONT_FACE.findall(text)
+        ]
 
     def used(face):
-        urls = [urljoin(face["base"], next(g for g in m.groups() if g is not None)) for m in URL_IN_CSS.finditer(face["css"])]
-        remote = [url for url in urls if url.startswith("http")]
+        urls = [
+            urljoin(face['base'], next(g for g in m.groups() if g is not None))
+            for m in URL_IN_CSS.finditer(face['css'])
+        ]
+        remote = [url for url in urls if url.startswith('http')]
         return not remote or any(url in requested for url in remote)
 
-    frozen["faces"] = [face for face in frozen["faces"] if used(face)]
-    rasters = [picture(page, box, not frozen["scrolled"]) for box in frozen["pictured"]]
-    return assemble(frozen, page.url, fetch, rasters), missing, frozen["scrolled"]
+    frozen['faces'] = [face for face in frozen['faces'] if used(face)]
+    rasters = [
+        picture_box(page, box, not frozen['scrolled']) for box in frozen['pictured']
+    ]
+    return assemble(frozen, page.url, fetch, rasters), missing
 
 
 COMPARE_JS = """async ([first, second, channel, size]) => {
@@ -712,114 +840,146 @@ COMPARE_JS = """async ([first, second, channel, size]) => {
 
 
 def compare(page, first, second):
-    result = page.evaluate(COMPARE_JS, [data_uri(first, "image/png"), data_uri(second, "image/png"), CHANNEL, TILE])
-    sizes = result.pop("sizes")
-    result["matches"] = sizes[0] == sizes[1] and result["different"] <= MAX_DIFFERENT and result["tile"] <= MAX_TILE
+    result = page.evaluate(
+        COMPARE_JS,
+        [data_uri(first, 'image/png'), data_uri(second, 'image/png'), CHANNEL, TILE],
+    )
+    sizes = result.pop('sizes')
+    result['matches'] = (
+        sizes[0] == sizes[1]
+        and result['different'] <= MAX_DIFFERENT
+        and result['tile'] <= MAX_TILE
+    )
     return result
 
 
 def capture(browser, shot, folder):
     """Render one url shot, write its replica and check it. Return the index entry."""
-    width, height = shot["size"]
-    options = {"viewport": {"width": width, "height": height}, "color_scheme": shot["theme"]}
-    checks = folder / "checks"
+    width, height = shot['size']
+    options = {
+        'viewport': {'width': width, 'height': height},
+        'color_scheme': shot['theme'],
+    }
+    checks = folder / 'checks'
     checks.mkdir(exist_ok=True)
-    app = checks / f"{shot['slug']}-app.png"
-    replica = folder / f"{shot['slug']}.html"
+    app = checks / f'{shot["slug"]}-app.png'
+    copy = folder / f'{shot["slug"]}.html'
 
     context = browser.new_context(**options)
     # The replica is opened under the other theme: it has to look the same for any viewer.
-    other = "light" if shot["theme"] == "dark" else "dark"
-    frozen_context = browser.new_context(java_script_enabled=False, **options | {"color_scheme": other})
+    other = 'light' if shot['theme'] == 'dark' else 'dark'
+    frozen_context = browser.new_context(
+        java_script_enabled=False, **options | {'color_scheme': other}
+    )
     try:
         page = context.new_page()
         page.set_default_timeout(10000)
         requested = set()
-        page.on("request", lambda request: requested.add(request.url))
-        page.goto(shot["source"])
-        for step in shot["steps"]:
+        page.on('request', lambda request: requested.add(request.url))
+        page.goto(shot['source'])
+        for step in shot['steps']:
             run_step(page, step)
         settle(page)
-        scrolled = page.evaluate("Boolean(scrollX || scrollY)")
+        scrolled = page.evaluate('Boolean(scrollX || scrollY)')
         app.write_bytes(page.screenshot(full_page=not scrolled))
-        document, missing, _ = freeze(context, page, requested)
-        replica.write_text(document, encoding="utf-8")
+        document, missing = freeze(context, page, requested)
+        copy.write_text(document, encoding='utf-8')
 
         view = frozen_context.new_page()
-        view.goto(replica.as_uri())
+        view.goto(copy.as_uri())
         view.wait_for_timeout(200)
-        picture = view.screenshot(full_page=not scrolled)
-        (checks / f"{shot['slug']}-replica.png").write_bytes(picture)
+        copied = view.screenshot(full_page=not scrolled)
+        (checks / f'{shot["slug"]}-replica.png').write_bytes(copied)
         blank = context.new_page()
-        result = compare(blank, app.read_bytes(), picture)
+        result = compare(blank, app.read_bytes(), copied)
     finally:
         context.close()
         frozen_context.close()
 
-    entry = {"different": result["different"], "missing": missing, "app": str(app)}
-    difference = checks / f"{shot['slug']}-diff.png"
+    entry = {'different': result['different'], 'missing': missing, 'app': str(app)}
+    difference = checks / f'{shot["slug"]}-diff.png'
     difference.unlink(missing_ok=True)
-    if result["matches"]:
-        entry |= {"file": replica.name, "label": shot["label"] or "Replica", "ok": True}
+    if result['matches']:
+        entry |= {'file': copy.name, 'label': shot['label'] or 'Replica', 'ok': True}
     else:
-        difference.write_bytes(base64.b64decode(result["diff"].split(",", 1)[1]))
-        fallback = folder / f"{shot['slug']}.png"
+        difference.write_bytes(base64.b64decode(result['diff'].split(',', 1)[1]))
+        fallback = folder / f'{shot["slug"]}.png'
         shutil.copyfile(app, fallback)
+        unmatched = "Screenshot: the replica didn't match"
         entry |= {
-            "file": fallback.name,
-            "label": "Screenshot: the replica didn't match",
-            "ok": False,
-            "diff": str(difference),
+            'file': fallback.name,
+            # The screen's own label says what it is, such as a proposal, so it stays.
+            'label': f'{shot["label"]} · {unmatched}' if shot['label'] else unmatched,
+            'ok': False,
+            'diff': str(difference),
         }
     return entry
 
 
 def place(shot, folder):
     """Copy a screenshot or turn terminal text into a page. Return the index entry."""
-    source = Path(shot["source"])
-    if shot["kind"] == "image":
-        target = folder / f"{shot['slug']}{source.suffix.lower()}"
+    source = Path(shot['source'])
+    if shot['kind'] == 'image':
+        target = folder / f'{shot["slug"]}{source.suffix.lower()}'
         shutil.copyfile(source, target)
-        return {"file": target.name, "label": shot["label"] or "Screenshot", "ok": True}
-    text = source.read_text(encoding="utf-8", errors="replace")
-    target = folder / f"{shot['slug']}.html"
-    target.write_text(ansi_to_html(text, shot["theme"]), encoding="utf-8")
+        return {'file': target.name, 'label': shot['label'] or 'Screenshot', 'ok': True}
+    text = source.read_text(encoding='utf-8', errors='replace')
+    target = folder / f'{shot["slug"]}.html'
+    target.write_text(ansi_to_html(text, shot['theme']), encoding='utf-8')
     return {
-        "file": target.name,
-        "label": shot["label"] or "Terminal output",
-        "ok": True,
-        "size": shot["size"] or terminal_size(text),
+        'file': target.name,
+        'label': shot['label'] or 'Terminal output',
+        'ok': True,
+        'size': shot['size'] or terminal_size(text),
     }
 
 
 # Index
 
 
-def save_entries(folder, title, entries):
-    """Add `entries` to the group in `folder`, replacing those with the same key."""
-    record = folder / "entries.json"
-    known = json.loads(record.read_text(encoding="utf-8"))["entries"] if record.is_file() else []
-    merged = {entry["key"]: entry for entry in known}
-    merged.update({entry["key"]: entry for entry in entries})
-    record.write_text(json.dumps({"title": title, "entries": list(merged.values())}, indent=1), encoding="utf-8")
+def save_entries(folder, title, entries, failed=()):
+    """Add `entries` to the group in `folder`, replacing those with the same key.
+
+    The keys in `failed` are removed, so that an older picture isn't shown as current.
+    """
+    record = folder / 'entries.json'
+    known = (
+        json.loads(record.read_text(encoding='utf-8'))['entries']
+        if record.is_file()
+        else []
+    )
+    merged = {entry['key']: entry for entry in known if entry['key'] not in failed}
+    merged.update({entry['key']: entry for entry in entries})
+    record.write_text(
+        json.dumps({'title': title, 'entries': list(merged.values())}, indent=1),
+        encoding='utf-8',
+    )
 
 
 def write_index(out):
     groups = [
-        (record.parent.name, json.loads(record.read_text(encoding="utf-8")))
-        for record in sorted(out.glob("*/entries.json"))
+        (record.parent.name, json.loads(record.read_text(encoding='utf-8')))
+        for record in sorted(out.glob('*/entries.json'))
     ]
-    title = html.escape(groups[0][1]["title"])
+    title = html.escape(groups[0][1]['title'])
+    several = len(groups) > 1
     links, sections = [], []
     for group, data in groups:
-        for entry in data["entries"]:
-            anchor = f"{group}-{entry['slug']}"
-            name = html.escape(entry["name"])
-            size, theme = entry.get("size"), entry.get("theme")
-            facts = [entry["label"], size and f"{size[0]} × {size[1]}", theme]
-            badges = "".join(f"<span>{html.escape(str(fact))}</span>" for fact in facts if fact)
-            path = html.escape(f"{group}/{entry['file']}")
-            if not entry["file"].endswith(".html"):
+        for entry in data['entries']:
+            anchor = f'{group}-{entry["slug"]}'
+            name = html.escape(entry['name'])
+            size, theme = entry.get('size'), entry.get('theme')
+            facts = [
+                entry['label'],
+                size and f'{size[0]} × {size[1]}',
+                theme,
+                several and group,
+            ]
+            badges = ''.join(
+                f'<span>{html.escape(str(fact))}</span>' for fact in facts if fact
+            )
+            path = html.escape(f'{group}/{entry["file"]}')
+            if not entry['file'].endswith('.html'):
                 frame = f'<img src="{path}" alt="{name}" loading="lazy">'
             else:
                 width, height = size
@@ -828,14 +988,14 @@ def write_index(out):
             sections.append(
                 f'<section id="{anchor}"><h2>{name}</h2><p>{badges}<a href="{path}">Open</a></p>{frame}</section>'
             )
-    (out / "index.html").write_text(
+    (out / 'index.html').write_text(
         f'<!doctype html><meta charset="utf-8"><title>{title}</title>'
-        "<style>body{margin:24px;font:14px system-ui,sans-serif;background:#d9d9de;color:#111}"
-        "h1{font-size:20px}h2{font-size:16px;margin:40px 0 4px}ul{padding:0;list-style:none;line-height:2}"
-        "span{display:inline-block;margin-right:8px;padding:0 8px;border-radius:10px;background:#fff;font-size:12px}"
-        "iframe,img{display:block;border:0;background:#fff;box-shadow:0 1px 6px #0004}</style>"
-        f"<h1>{title}</h1><ul>{''.join(links)}</ul>{''.join(sections)}",
-        encoding="utf-8",
+        '<style>body{margin:24px;font:14px system-ui,sans-serif;background:#d9d9de;color:#111}'
+        'h1{font-size:20px}h2{font-size:16px;margin:40px 0 4px}ul{padding:0;list-style:none;line-height:2}'
+        'span{display:inline-block;margin-right:8px;padding:0 8px;border-radius:10px;background:#fff;font-size:12px}'
+        'iframe,img{display:block;border:0;background:#fff;box-shadow:0 1px 6px #0004}</style>'
+        f'<h1>{title}</h1><ul>{"".join(links)}</ul>{"".join(sections)}',
+        encoding='utf-8',
     )
 
 
@@ -846,13 +1006,13 @@ def main(arguments):
     try:
         title, group, shots = load_manifest(arguments[0])
     except ManifestError as error:
-        print(f"replica: {error}", file=sys.stderr)
+        print(f'replica: {error}', file=sys.stderr)
         return 2
-    needs_browser = any(shot["kind"] == "url" for shot in shots)
+    needs_browser = any(shot['kind'] == 'url' for shot in shots)
     if needs_browser and sync_playwright is None:
         print(
-            "replica: this Python has no Playwright. Run it with one that does, "
-            "or ask the user before installing it.",
+            'replica: this Python has no Playwright. Run it with one that does, '
+            'or ask the user before installing it.',
             file=sys.stderr,
         )
         return 2
@@ -868,40 +1028,49 @@ def main(arguments):
             browser = launch(playwright)
         except BrowserError as error:
             playwright.stop()
-            print(f"replica: no browser. Ask the user before installing one.\n{error}", file=sys.stderr)
+            print(
+                f'replica: no browser. Ask the user before installing one.\n{error}',
+                file=sys.stderr,
+            )
             return 2
 
-    entries, failed = [], False
+    entries, failed, mismatched = [], [], False
     try:
         for shot in shots:
-            base = {name: shot[name] for name in ("key", "slug", "name", "size", "theme")}
+            base = {name: shot[name] for name in ('key', 'slug', 'name', 'size', 'theme')}
             try:
-                result = capture(browser, shot, folder) if shot["kind"] == "url" else place(shot, folder)
+                result = (
+                    capture(browser, shot, folder)
+                    if shot['kind'] == 'url'
+                    else place(shot, folder)
+                )
             except (BrowserError, OSError) as error:
-                failed = True
-                print(f"FAILED    {shot['key']}: {error}")
+                failed.append(shot['key'])
+                print(f'FAILED    {shot["key"]}: {error}')
                 continue
             entries.append(base | result)
-            failed |= not result["ok"]
-            line = f"{'ok' if result['ok'] else 'MISMATCH':<10}{shot['key']}"
-            if "different" in result:
-                line += f"  {result['different']:.3%} different  real screen: {result['app']}"
-            if result.get("diff"):
-                line += f"  difference: {result['diff']}"
+            mismatched |= not result['ok']
+            line = f'{"ok" if result["ok"] else "MISMATCH":<10}{shot["key"]}'
+            if 'different' in result:
+                line += (
+                    f'  {result["different"]:.3%} different  real screen: {result["app"]}'
+                )
+            if result.get('diff'):
+                line += f'  difference: {result["diff"]}'
             print(line)
-            for url in result.get("missing", []):
-                print(f"          not copied: {url[:200]}")
+            for url in result.get('missing', []):
+                print(f'          not copied: {url[:200]}')
     finally:
         if browser:
             browser.close()
             playwright.stop()
 
-    if entries:
-        save_entries(folder, title, entries)
+    if entries or (folder / 'entries.json').is_file():
+        save_entries(folder, title, entries, failed)
         write_index(out)
-        print(f"index: {out / 'index.html'}")
-    return 1 if failed else 0
+        print(f'index: {out / "index.html"}')
+    return 1 if failed or mismatched else 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))

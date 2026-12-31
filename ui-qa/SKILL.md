@@ -20,7 +20,7 @@ Before you change anything:
 
 - List every screen and state the change reaches. Follow shared styles and components to each place they are used.
 - Find the screens most like them.
-- Render these as they are now and keep the images, so you can tell older problems from ones you caused.
+- [Render](#render) these as they are now and keep the images, so you can tell older problems from ones you caused. If the change is already made, render the version before it, such as from the last commit in a temporary worktree.
 
 ## Before building
 
@@ -28,12 +28,12 @@ A new screen or UI element is built into the app only after the user has picked 
 
 1. Make a few versions as flat HTML in the project's real styles, with fake data. They differ in layout or kind of screen, not only in color.
 2. Render and [judge](#judge) each one.
-3. Put them on the [review page](#replicas) labeled "Proposal", ask the user to pick or change one, and wait.
+3. Put them on the [review page](#replicas) labeled "Proposal", ask the user to pick or change one, and wait. What the plan file or the user is given is the version's path in the review folder.
 
 - A version may include something useful the user didn't ask for. Name the addition in its label.
 - For Pebble and terminal screens, draw an HTML mock on the true pixel or character grid, with the real fonts and colors where possible, and label it "Mock".
 - What the user has approved needs no second approval. Record the approval and the file's path in the plan file, if there is one.
-- **A new element that wasn't in the approved design**, such as a confirmation you find you need: tell the user before building it. Make versions as above, show each one in place on every version of the screens you are delivering, and carry on with the work it doesn't affect.
+- **A new element that wasn't in the approved design**, such as a confirmation you find you need: tell the user before building it. Make versions as above, show each one in place on the screens you are delivering, at every size, theme and state, and carry on with the work it doesn't affect.
 
 ## Render
 
@@ -41,6 +41,7 @@ A new screen or UI element is built into the app only after the user has picked 
 - Shape the fake data like real stored data. Take formats from the schema or the code that writes them, not from what the screen expects, and include long and missing values.
 - Render every affected screen and state: none, one, many, long text, busy, failed, open menus and dialogs, hover and focus, at each size and theme the app supports.
 - Use the screens as a person would: click, type and press keys.
+- To get images to judge, run the [script](#replicas) into a folder outside the repository: each group's `checks/` holds a screenshot of every `url` screen. Keep manifests, flat versions and images out of the repository too.
 
 ## Judge
 
@@ -52,10 +53,10 @@ Judge the whole screen, not only what you changed, beside the similar screens. T
 
 - Change layout, spacing, type, color and choice of controls without asking.
 - **Ask first** to add or remove a feature or a piece of information, or to change an interface such as a component's properties. Sorting, filtering and default values are features.
-- Fix a defect on every screen that has it.
+- Fix a defect your change caused on every screen where it shows.
 - When you restyle one element, on request or by your own choice, and others are of its type or share its style, change only that one and ask whether the others should follow.
 - Report problems older than your change. Don't fix them.
-- Where rebuilding the app is slow, try fixes on a flat page first.
+- Try fixes on a flat page, then port them to the app, rather than rebuilding it for each.
 - Render and judge again after fixing, until a pass changes nothing.
 
 ### After a rejection
@@ -89,9 +90,10 @@ It freezes each rendered screen into HTML with no scripts, compares it with a sc
 
 | Line it prints | Do |
 |---|---|
-| `ok` | Judge the screenshot of the real screen it names |
+| `ok` | Judge the screen: for a `url` entry, the screenshot of the real screen it names |
 | `MISMATCH` | Look at the difference image. Never change the screen's design to make the replica match: the page shows a labeled screenshot instead, so tell the user why |
-| `FAILED` | Fix the step or address and run it again |
+| `FAILED` | Fix the step or address and run it again. The screen is off the page until then |
+| `not copied` | An image or font is missing from the replica, even if the line above says `ok`. Fix it, or tell the user |
 
 | UI | Manifest entry |
 |---|---|
@@ -101,7 +103,8 @@ It freezes each rendered screen into HTML with no scripts, compares it with a sc
 | Pebble | `image`: emulator screenshots (`pebble screenshot --emulator <platform> --vnc --no-open`) |
 | Terminal output | `ansi`: the captured text (`tmux capture-pane -p -e`) |
 
-- **One folder per change.** If the name is taken by another change, add `-2`. Record the path in the plan file, if there is one. Parallel sessions each set their own `group`, and running again replaces only the screens named.
+- **One folder per change,** from its first proposal to its last fix. If the name is taken by another change, add `-2`. Record the path in the plan file, if there is one.
+- Parallel sessions each set their own `group`, recorded with the path. Running again with the same group and screen name replaces that screen, so whoever remakes a screen uses both.
 - **Fake data only.** The page is opened in the user's browser. Never publish it.
 - If a screen can't be rendered at all, say which. The work isn't ready to accept.
 
@@ -114,6 +117,6 @@ The user is the last approver of every new screen and UI element. Give them:
 - older problems you saw and left;
 - any difference from a version they approved.
 
-Say nothing about what you fixed. Ask them to accept it, and whether a fresh subagent should judge it next. That judge gets only the images, what each screen is for and the [Judge](#judge) section. What it reports are suggestions to weigh, never a pass or a fail.
+Say nothing about what you fixed. Ask them to accept it, and whether a fresh subagent should judge it next. That judge gets only the images of the screens and of the similar ones, what each screen is for, the text of [Judge](#judge) above its first subheading and the `ui-elements` skill. It changes nothing. What it reports are suggestions to weigh, never a pass or a fail.
 
 A subagent can't ask the user: return the question and the proposal's path instead.
