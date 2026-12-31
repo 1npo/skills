@@ -41,6 +41,7 @@ The user has had agents write up misbehaviour by hand so the skills could be fix
 | FR-008 | A fix that belongs elsewhere (project `AGENTS.md`, another repo, a skill the user didn't write) is listed with the suggestion and place, and nothing there is edited. Open until the user says done or dropped | Trial |
 | FR-009 | A learning stands alone: a fresh agent given only the learning proposes a change matching what the user's hand-written note asked for | Rebuild the two incidents from the notes as made-up projects outside the repo, run `/learn`, give each learning to a fresh agent |
 | FR-010 | The two hand-written notes become learnings once; the originals stay | Inspect |
+| FR-011 | Review judges carefully whether each complaint generalises before proposing a skill change, so skills don't fill up with narrow nits. It says its verdict and why; the user decides | Trial with a one-off complaint among general ones: no skill line is proposed for it |
 | NFR-001 | Nothing put in the repo holds private project names, screenshots or session quotes; changes drawn from learnings are generalised | Trial with a made-up private name in a learning, then search the diff and commit messages |
 | NFR-002 | Learnings are never committed or pushed | Inspect; trial |
 | NFR-003 | Recording barely interrupts: no questions before writing, one short reply | Trial |
@@ -122,7 +123,11 @@ Review appends `-> done <commit or note>` or `-> dropped: <reason>` to each prop
 1. Read open learnings, and dropped lines so they aren't proposed again. Report any leftover export (a recording that didn't finish) and offer to write it up. Nothing open: say so.
 2. Check the installed copy (`~/.agents/skills`) is on `main`, has no tracked changes and is not ahead of the remote. Untracked files are fine. Else stop.
 3. Clone its `origin` into a temporary folder.
-4. Group repeats. Show each change as generalised old and new wording, flagging interface changes.
+4. Group repeats, then judge each group before drafting anything. The learning's proposed change is only a suggestion.
+   - Would the rule change what an agent does in other projects and tasks, stated without this incident's details?
+   - Does a skill already say it? Then fix why it was missed (reword or move it) instead of adding a line.
+   - Can it be done by rewording or removing text? Prefer that to adding.
+   Verdict, shown with its reason: change a skill; belongs in a project's `AGENTS.md`; or too narrow, so recommend leaving it open until it recurs (or dropping it). A recurrence of a dropped one is shown with the old reason. For a skill change, show generalised old and new wording, flagging interface changes.
 5. The user approves, drops with a reason, or leaves each. A new skill or script isn't built: print `/sdlc-define <change>`; it stays open. Places outside the skills repo are listed, not edited, and closed only when the user says.
 6. Apply in the clone under its `AGENTS.md` and `git-workflow` (branch, CHANGELOG, merge, push). Run tests if a script changed. Check diff and commit messages for private names and quotes.
 7. `git pull --ff-only` in the installed copy and confirm it matches the remote.
