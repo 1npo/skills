@@ -1,0 +1,99 @@
+---
+Status: Defining
+Level: Full
+Date: 2026-12-31
+Work branch: feat/learn
+Request: A new skill, `learn`, that records incidents where an agent misbehaved and later turns those records into changes to the skills
+---
+
+# The `learn` skill
+
+<!-- The agent's working file for one effort. The user doesn't read it. -->
+
+## Summary
+
+The user has had agents write up misbehaviour by hand so the skills could be fixed. `/learn` does the writing; `/learn review` turns the write-ups into approved, shipped skill changes.
+
+## Scope
+
+- `/learn`: record incidents from the current session as learnings.
+- `/learn review`: turn open learnings into skill changes and ship them.
+- Convert the two existing hand-written notes into learnings.
+
+## Out of scope
+
+- Syncing or backing up learnings. They stay on the machine where they were made.
+- The agent starting `learn` on its own.
+- Editing anything outside the skills repo during review.
+- An automated eval harness.
+
+## Requirements
+
+| ID | Requirement | Verified by |
+|---|---|---|
+| FR-001 | Only the user can start `learn` | Inspect frontmatter; in a trial, a corrected agent doesn't run it |
+| FR-002 | `/learn`, with optional words saying which, records each incident meant: anything the agent did that the user doesn't want repeated, resolved or not. It writes without interviewing, then shows what went wrong, why and the proposed fix, for correction. If it can't tell what is meant, it asks | Trial |
+| FR-003 | One learning per incident in `$HOME/dev/ai-meta/learning/`: what happened, what was wanted (and the accepted result), why, copied evidence (not only pointers), date, project, session, model, skills version, status. No secrets | Inspect |
+| FR-004 | The agent reads the skills concerned and says what should change: change or remove a skill, add one, a project's `AGENTS.md`, something else, or nothing yet | Trial |
+| FR-005 | `/learn review` runs from any directory, reads all open learnings on the machine, groups repeats and shows each proposed change as old and new wording. Nothing changes until approved, change by change. A rejected one is closed with the reason and not proposed again | Trial |
+| FR-006 | Approved changes are committed, merged, pushed and pulled into the installed copy, so installed copy and remote match at the end. Approving a change covers shipping it. On failure it stops, says what isn't synced and leaves the learnings open | Trial against a throwaway remote, including a failing push |
+| FR-007 | A large change (new skill or new script) goes to `sdlc-define`; its learning stays open | Trial |
+| FR-008 | A fix that belongs elsewhere (project `AGENTS.md`, another repo, a skill the user didn't write) is listed with the suggestion and place, and nothing there is edited. Open until the user says done or dropped | Trial |
+| FR-009 | A learning stands alone: a fresh agent given only the learning proposes a change matching what the user's hand-written note asked for | Rebuild the two incidents from the notes as made-up projects outside the repo, run `/learn`, give each learning to a fresh agent |
+| FR-010 | The two hand-written notes become learnings once; the originals stay | Inspect |
+| NFR-001 | Nothing put in the repo holds private project names, screenshots or session quotes; changes drawn from learnings are generalised | Trial with a made-up private name in a learning, then search the diff and commit messages |
+| NFR-002 | Learnings are never committed or pushed | Inspect; trial |
+| NFR-003 | Recording barely interrupts: no questions before writing, one short reply | Trial |
+| NFR-004 | Plain instructions; a script only where something needs one | Inspect |
+
+## Constraints
+
+- Repo `AGENTS.md`: `<name>/SKILL.md`; README row; CHANGELOG line; the repo is public.
+- `AGENTS.md` says changes start with `sdlc-define`. Review is an approved exception for small fixes (decision 3); the wording needs the user's approval.
+- Skills are synced across several machines; the installed copy is a clone at `~/.agents/skills`.
+
+## Quality attribute priorities
+
+1. A learning makes sense on its own.
+2. Recording barely interrupts.
+3. Little to maintain.
+
+Keeping private details out of the public repo is a fixed requirement, not a priority to trade.
+
+## Notes
+
+- Human-only skills use `disable-model-invocation: true` and a one-sentence description.
+- README: a row in Listing. It is not an `sdlc-*` stage skill.
+- No existing skill records agent mistakes. `skill-creator` (third party) edits and evals skills; review may use it.
+- A session knows its ID from `CLAUDE_CODE_SESSION_ID`; transcripts are `~/.claude/projects/*/<id>.jsonl`, kept 30 days by default. The context may be compacted by the time `/learn` is typed, so the transcript is the fuller source.
+- Skills version: `git -C ~/.agents/skills rev-parse --short HEAD`.
+- The two notes are in `$HOME` (names end `-ui-examples.md` and `-ui-review-mistakes.md`). One links a screenshot folder that isn't on this machine.
+- Trial skills in separate `claude -p` sessions from a scratch project's `.claude/skills/`, not subagents.
+- Already done outside this work: `ui-qa` reviews moved to `$HOME/dev/ai-meta/reviews/`.
+
+## Design
+
+## Alternatives considered
+
+- Record only: acting on records stays a manual job.
+- Record and fix in the same session: derails project work, overfits to one incident, private details close to a public repo.
+- Every review change through `sdlc-define`: too many gates for a one-line rule.
+- A private repo for learnings: rejected as too complex.
+
+## Decisions
+
+1. Two actions, `/learn` and `/learn review`.
+2. Name `learn`, not `sdlc-learn`: it covers non-SDLC skills and is no stage.
+3. Review is its own process for small fixes; large ones go to `sdlc-define`.
+4. Learnings are local; the skill is in the repo like the others.
+
+## Approvals
+
+| What | Approved on |
+|---|---|
+| Scope and requirements | |
+| Module responsibilities and seams, interfaces, dependencies and data ownership | |
+
+## Open questions
+
+- Design: how review ships from any directory (leaning: a temporary clone of the installed copy's remote). Blocks the handoff.
