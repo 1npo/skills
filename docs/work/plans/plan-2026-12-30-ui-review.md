@@ -18,6 +18,12 @@ The user loses time to UI defects the agent should have caught, and to the same 
 
 ## Outcome
 
+Produced: the `ui-qa` skill with `scripts/replica.py`, and its use in Define (step 3.13), Build and Review; README row and CHANGELOG lines; tests under `tests/`. On `feat/ui-qa`, not merged.
+
+Verified: 38 tests; the trial runs below. Not verified: that the standard makes screens better (proof waived), the redesign of FR-004 (not judged), a real app, Define step 3.13 and Review's UI section.
+
+Departures from the design: see Deviations.
+
 ## Scope
 
 - A new skill, `ui-qa`.
@@ -229,12 +235,7 @@ Not trialed: Define step 3.13, Review's UI section.
 
 ## Proof for FR-003/FR-004
 
-Proposed screens, not yet approved:
-
-1. Notes app: "Ask the user to confirm when a note is archived. Archived notes can be restored." (The better answer is likely not a dialog.)
-2. Backup tool: "Add a page showing each backup job: last run, duration, size, whether it failed and why, and a way to run it again."
-
-Three sessions per screen with `ui-qa`, three without (both with `ui-elements`), shown unlabeled and shuffled on one page; the user picks.
+**Waived by the user on 2026-12-31, not run.** The standard is unproven as an improvement, and the spike draft made screens worse. FR-004's trial page (`plant-care/2026-12-31-plant-table`) is also unjudged.
 
 ## Alternatives considered
 
@@ -268,6 +269,7 @@ Draft QA standard used in the spikes (from the smallest-change design): judge th
 | Module responsibilities and seams, interfaces, dependencies and data ownership | 2026-12-31 |
 | `AGENTS.md` rules (3.15) | 2026-12-31 |
 | Skip Plan: one build session | 2026-12-31 |
+| Waive the FR-003/FR-004 proof and run no comparison | 2026-12-31 |
 
 ## Open questions
 
@@ -277,7 +279,7 @@ None block the handoff.
 
 ## Progress
 
-- 2026-12-31: Build (one session, branch `feat/ui-qa`): skill, script, tests, Define/Build/Review edits and trial runs done. 38 tests pass. Left: the FR-003/FR-004 proof (screens proposed to the user, awaiting approval) and the user's judgment of the FR-004 redesign. Then write the Outcome.
+- 2026-12-31: Build finished (one session, branch `feat/ui-qa`); proof waived; handed to Review.
 - 2026-12-31: design approved; `AGENTS.md` and `CLAUDE.md` written; handed to Build.
 - 2026-12-31: design written, challenged and revised; understanding check added FR-014 and FR-015.
 - 2026-12-31: three designs and two spikes; the user chose one new skill.
@@ -285,15 +287,15 @@ None block the handoff.
 
 ## Next phase
 
-Read first: this file (Requirements, Trial runs, Proof for FR-003/FR-004, Notes on taste under Spike findings); `ui-qa/SKILL.md`.
-Goal: run the proof on the screens the user approves, rewrite or drop the standard if it loses, then write the Outcome.
-Current state: branch `feat/ui-qa`, committed.
-Open issues: the two screens await approval.
+Read first: this file (Requirements, Design, Trial runs, Deviations, Outcome).
+Goal: review `feat/ui-qa` against `main`.
+Current state: build finished and committed.
+Open issues: none. The waived proof is not to be reopened.
 
-Priming prompt (Build, unfinished):
+Priming prompt:
 
-Model: Sonnet 5.6, Medium (only the proof and the Outcome are left)
+Model: Sonnet 5.6, High (intricate browser-side code in `replica.py` and connected edits across four skills)
 
 ```text
-/sdlc-build docs/work/plans/plan-2026-12-30-ui-review.md, run the proof on the approved screens
+/sdlc-review docs/work/plans/plan-2026-12-30-ui-review.md
 ```
