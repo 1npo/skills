@@ -73,6 +73,11 @@ Keeping private details out of the public repo is a fixed requirement, not a pri
 
 ## Design
 
+User leanings before design comparison (2026-12-31), not decisions yet:
+
+- Who writes a learning: a fresh subagent reading the session history.
+- Evidence: excerpts plus a copy of the whole session history. Conflicts with FR-003's "No secrets" for the copy; needs the user's approval to scope that to the learning itself.
+
 ## Alternatives considered
 
 - Record only: acting on records stays a manual job.
@@ -86,6 +91,7 @@ Keeping private details out of the public repo is a fixed requirement, not a pri
 2. Name `learn`, not `sdlc-learn`: it covers non-SDLC skills and is no stage.
 3. Review is its own process for small fixes; large ones go to `sdlc-define`.
 4. Learnings are local; the skill is in the repo like the others.
+5. Review makes changes in the working copy at `$HOME/dev/projects/skills` (same path on every machine, assumed), then merges, pushes and pulls the installed copy. It stops if the working copy is missing.
 
 ## Approvals
 
@@ -96,4 +102,4 @@ Keeping private details out of the public repo is a fixed requirement, not a pri
 
 ## Open questions
 
-- Design: how review ships from any directory (leaning: a temporary clone of the installed copy's remote). Blocks the handoff.
+- Design: who writes a learning, and how much evidence it keeps. Blocks the handoff.
