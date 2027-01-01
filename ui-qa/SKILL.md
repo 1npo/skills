@@ -77,7 +77,7 @@ python <skill folder>/scripts/replica.py manifest.json "$HOME/dev/ai-meta/review
 ```json
 {
   "title": "Team invites",
-  "notes": "A bad address was accepted. It now shows an error. Decide which version to build.",
+  "notes": "## Problem\n- A bad address was accepted\n## What you are deciding\n- Which version to build",
   "sizes": [[1280, 800], [390, 844]],
   "themes": ["light", "dark"],
   "screens": [
@@ -120,7 +120,7 @@ The user is the last approver of every new screen and UI element. Give them:
 - older problems you saw and left;
 - any difference from a version they approved.
 
-The page explains itself to someone who hasn't read the chat: the problem, what changed, what to look at on each screen, what was seen and left, and what is being decided. Put this in the manifest's `notes` and each screen's `note`, as plain text. This text is asked for, so `ui-elements`' no-captions rule doesn't apply to it.
+The page explains itself to someone who hasn't read the chat: the problem, what changed, what to look at on each screen, what was seen and left, and what is being decided. Put this in the manifest's `notes` and each screen's `note`. Never write it as one block: give `notes` a `## ` heading per point and `- ` bullets under it, starting with what is being decided. Name a pair of screens `<screen>, before` and `<screen>, after`, so the page shows them side by side, light then dark. This text is asked for, so `ui-elements`' no-captions rule doesn't apply to it.
 
 Say nothing about what you fixed. Ask them to accept it, and whether a fresh subagent should judge it next. That judge gets only the images of the screens and of the similar ones, what each screen is for, the text of [Judge](#judge) above its first subheading and the `ui-elements` skill. It changes nothing. What it reports are suggestions to weigh, never a pass or a fail.
 

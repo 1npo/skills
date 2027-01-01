@@ -304,6 +304,34 @@ class TestWriteIndex:
         assert '<img src="screens/face.png"' in (tmp_path / 'index.html').read_text()
 
 
+class TestReadablePage:
+    def test_notes_become_headings_and_bullets_with_markup_escaped(self):
+        result = replica.prose('## Decide\n- **Now** <b>\n- Later\nDone')
+
+        assert result == (
+            '<div class="note"><h3>Decide</h3><ul><li><b>Now</b> &lt;b&gt;</li>'
+            '<li>Later</li></ul><p>Done</p></div>'
+        )
+
+    def test_before_and_after_are_paired_light_then_dark(self):
+        entries = [
+            {'name': f'{screen}, {side}', 'theme': theme, 'size': [800, 600]}
+            for screen in ('B', 'A')
+            for side in ('before', 'after')
+            for theme in ('light', 'dark')
+        ]
+
+        result = [(e['name'], e['theme']) for e in replica.paired(entries)]
+
+        assert result[:4] == [
+            ('B, before', 'light'),
+            ('B, after', 'light'),
+            ('B, before', 'dark'),
+            ('B, after', 'dark'),
+        ]
+        assert result[4][0] == 'A, before'
+
+
 class TestMain:
     def test_wrong_arguments_return_2(self):
         assert replica.main([]) == 2
@@ -346,8 +374,8 @@ class TestNotes:
         replica.main([str(path), str(tmp_path / 'review')])
 
         page = (tmp_path / 'review' / 'index.html').read_text()
-        assert '<p class="note">What changed</p>' in page
-        assert '<p class="note">Look at &lt;b&gt;</p>' in page
+        assert '<div class="note"><p>What changed</p></div>' in page
+        assert '<div class="note"><p>Look at &lt;b&gt;</p></div>' in page
 
     def test_run_without_notes_keeps_the_earlier_ones(self, tmp_path):
         replica.save_entries(tmp_path, 'T', [entry('a')], notes='What changed')
