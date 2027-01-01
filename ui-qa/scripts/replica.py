@@ -6,7 +6,7 @@ MANIFEST is JSON:
 
     {
       "title": "Team invites",
-      "notes": "What the problem was, what changed and what to decide.",
+      "notes": "## What you are deciding\n- Which invite dialog to build",
       "group": "session-1",
       "sizes": [[1280, 800], [390, 844]],
       "themes": ["light", "dark"],
@@ -22,8 +22,10 @@ MANIFEST is JSON:
 
 Only "screens" is required, and each screen needs "name" and one of "url", "image" (a
 screenshot) or "ansi" (text from `tmux capture-pane -p -e`). A screen may set its own "sizes"
-or "size", "themes", "label" and "note". "notes" and "note" are plain text shown on the page, at
-the top and above the screen. A run without "notes" keeps the group's earlier ones. The
+or "size", "themes", "label" and "note". "notes" and "note" are shown on the page, at the top and
+above the screen: a line "## ..." is a heading, "- ..." a bullet and **...** bold; the rest is
+text. Screens named "X, before" and "X, after" are shown together, before then after, the light
+theme before the dark. A run without "notes" keeps the group's earlier ones. The
 top-level "sizes" and "themes" apply to url screens only: terminal text is shown dark unless
 its screen sets "themes". Themes are "light" and "dark".
 Paths are relative to the manifest. Steps run in order:
@@ -977,8 +979,48 @@ def save_entries(folder, title, entries, failed=(), notes=None):
     )
 
 
-def paragraph(text):
-    return f'<p class="note">{html.escape(text)}</p>' if text else ''
+def prose(text):
+    """Headings, bullets, bold and paragraphs from `text`, with all its markup escaped."""
+    blocks, bullets = [], []
+
+    def close():
+        if bullets:
+            blocks.append(f'<ul>{"".join(bullets)}</ul>')
+            bullets.clear()
+
+    for line in (text or '').splitlines():
+        line = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(line.strip()))
+        if line.startswith('- '):
+            bullets.append(f'<li>{line[2:]}</li>')
+            continue
+        close()
+        if line.startswith('## '):
+            blocks.append(f'<h3>{line[3:]}</h3>')
+        elif line:
+            blocks.append(f'<p>{line}</p>')
+    close()
+    return f'<div class="note">{"".join(blocks)}</div>' if blocks else ''
+
+
+def paired(entries):
+    """Order `entries` so that each before and after of a screen sit side by side.
+
+    Screens keep the order they first appear in, and so do a screen's sizes.
+    """
+    screens, sizes = {}, {}
+
+    def key(entry):
+        match = re.fullmatch(r'(.*), (before|after)', entry['name'], re.IGNORECASE)
+        screen, side = (match[1], match[2].lower()) if match else (entry['name'], '')
+        size = str(entry.get('size'))
+        return (
+            screens.setdefault(screen, len(screens)),
+            sizes.setdefault((screen, size), len(sizes)),
+            entry.get('theme') == 'dark',
+            side != 'before',
+        )
+
+    return sorted(entries, key=key)
 
 
 def write_index(out):
@@ -989,9 +1031,9 @@ def write_index(out):
     title = html.escape(groups[0][1]['title'])
     several = len(groups) > 1
     links, sections = [], []
-    notes = ''.join(paragraph(data.get('notes')) for _, data in groups)
+    notes = ''.join(prose(data.get('notes')) for _, data in groups)
     for group, data in groups:
-        for entry in data['entries']:
+        for entry in paired(data['entries']):
             anchor = f'{group}-{entry["slug"]}'
             name = html.escape(entry['name'])
             size, theme = entry.get('size'), entry.get('theme')
@@ -1012,14 +1054,15 @@ def write_index(out):
                 frame = f'<iframe sandbox src="{path}" width="{width}" height="{height}" loading="lazy" title="{name}"></iframe>'
             links.append(f'<li><a href="#{anchor}">{name}</a> {badges}</li>')
             sections.append(
-                f'<section id="{anchor}"><h2>{name}</h2><p>{badges}<a href="{path}">Open</a></p>{paragraph(entry.get("note"))}{frame}</section>'
+                f'<section id="{anchor}"><h2>{name}</h2><p>{badges}<a href="{path}">Open</a></p>{prose(entry.get("note"))}{frame}</section>'
             )
     (out / 'index.html').write_text(
         f'<!doctype html><meta charset="utf-8"><title>{title}</title>'
         '<style>body{margin:24px;font:14px system-ui,sans-serif;background:#d9d9de;color:#111}'
         'h1{font-size:20px}h2{font-size:16px;margin:40px 0 4px}ul{padding:0;list-style:none;line-height:2}'
         'span{display:inline-block;margin-right:8px;padding:0 8px;border-radius:10px;background:#fff;font-size:12px}'
-        '.note{max-width:70ch;white-space:pre-wrap;line-height:1.5}'
+        '.note{max-width:70ch;line-height:1.5}.note h3{font-size:15px;margin:16px 0 4px}.note p{margin:4px 0}'
+        '.note ul{list-style:disc;padding-left:20px;margin:4px 0}'
         'iframe,img{display:block;border:0;background:#fff;box-shadow:0 1px 6px #0004}</style>'
         f'<h1>{title}</h1>{notes}<ul>{"".join(links)}</ul>{"".join(sections)}',
         encoding='utf-8',

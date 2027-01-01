@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - A `VERSION` file.
+- `ui-qa` review pages format notes with headings, bullets and bold, and order each screen before and after, light then dark.
 
 ## 2026-12-31
 
