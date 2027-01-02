@@ -65,11 +65,11 @@ The hypothesis is that following a structured process like this will help make s
 
 * Change requests are well-thought-out
 * Conventions are followed when implementing changes
-* Gates, checks, and reviews are performed when they should be
+* Gates, checks, and reviews are performed when and how they should be
 * Documentation for human review is clearly defined, concise, relevant, and digestible
 * Human- and agent-managed documentation (eg, plan, session, memory, or learning files) are kept separate
 * All documentation is maintained and kept current and aligned with the codebase
-* All projects following this standard are built and documented consistently
+* All projects following this process are built and documented consistently
 * This suite of skills can be modified quickly to account for:
   * Poor agent performance on certain tasks
   * Changes in taste, conventions, toolkit, or SDLC process
