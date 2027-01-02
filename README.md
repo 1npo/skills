@@ -50,14 +50,15 @@ My goals in defining this workflow with agent skills are to:
 1. Keep consistent human-readable documentation across all my projects
 1. Stay in the loop when making changes to any of my projects
 1. Stay aware of the design and behavior of my software as it changes
+1. Experiment with this workflow and refine it before adopting it at work
 
 It works like this:
 
 * I start each step in this process with a skill using a slash-command
-* The agent performs the given task and I review its outputs
-  * **If I'm happy with the output**, it starts the next step or gives me a prompt I can use in a new session to start the next step myself
-  * **If I'm not happy with the output**, I ask it to try again with some changes, then review its work
-  * Repeat until I'm happy with the output
+* The agent performs the task for that step and I review its output
+  * **If I'm happy with the output**, it starts the next step or gives me a prompt I can use to start the next step myself in a new session
+  * **If I'm not happy with the output**, I ask it to try again with some changes, then review its output
+  * Repeat until I'm happy with its output
 * Completing one cycle of this process produces a new application or a change to an existing application
 
 The hypothesis is that following a structured process like this will help make sure that:
