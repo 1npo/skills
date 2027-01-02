@@ -53,7 +53,11 @@ My goals in defining this workflow with agent skills are to:
 
 It works like this:
 
-* I kick off each stage in this process with a skill using a slash-command
+* I start each step in this process with a skill using a slash-command
+* The agent performs the given task and I review its outputs
+  * **If I'm happy with the output**, it starts the next step or gives me a prompt I can use in a new session to start the next step myself
+  * **If I'm not happy with the output**, I ask it to try again with some changes, then review its work
+  * Repeat until I'm happy with the output
 * Completing one cycle of this process produces a new application or a change to an existing application
 
 The hypothesis is that following a structured process like this will help make sure that:
@@ -62,9 +66,13 @@ The hypothesis is that following a structured process like this will help make s
 * Conventions are followed when implementing changes
 * Gates, checks, and reviews are performed when they should be
 * Documentation for human review is clearly defined, concise, relevant, and digestible
-* Human- and agent-managed documentation (eg, plan, session, or memory files) are kept separate
+* Human- and agent-managed documentation (eg, plan, session, memory, or learning files) are kept separate
 * All documentation is maintained and kept current and aligned with the codebase
 * All projects following this standard are built and documented consistently
+* This suite of skills can be modified quickly to account for:
+  * Poor agent performance on certain tasks
+  * Changes in taste, conventions, toolkit, or SDLC process
+  * [The Bitter Lesson](#the-bitter-lesson)
 
 ### Stages
 
@@ -141,6 +149,14 @@ docs/
 ```
 
 The [project documentation standard](sdlc/references/project-documentation.md) has the full rules.
+
+## The Bitter Lesson
+
+The Bitter Lesson is a brief [essay](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) where Rich Sutton argues that in the long run, general methods that rely on computation will beat methods that rely on human domain knowledge.
+
+When applied to AI agents, this means that hand-coded rules about how an agent should behave (ie, agent skills) will stop being helpful, or even degrade the model's performance, as LLMs get better.
+
+So while skills can be very helpful, they can also become obsolete, so it helps to keep your skill suite flexible and adaptable.
 
 ## Acknowledgements
 
