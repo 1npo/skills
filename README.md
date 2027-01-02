@@ -42,7 +42,7 @@ The skills follow the [Agent Skills specification](https://agentskills.io/specif
 
 ## Agentic SDLC
 
-This is my current workflow for agent-assisted software development. It's a traditional SDLC process reshaped to account for the fact that agents now write most code and draft most documentation.
+This is my current workflow for agent-assisted software development. It's a traditional SDLC process reshaped to account for the fact that agents now write most if not all code and draft most of the documentation.
 
 My goals in defining this workflow with agent skills are to:
 
@@ -144,10 +144,10 @@ The [project documentation standard](sdlc/references/project-documentation.md) h
 
 ## Acknowledgements
 
-- Thank you to [Matt Pocock](https://github.com/mattpocock), whose [skills](https://github.com/mattpocock/skills) gave me three starting points:
-  - `grilling`, now the [interview technique](sdlc/references/grilling.md)
-  - `codebase-design`, now the [vocabulary](sdlc/references/vocabulary.md), [design principles](sdlc/references/design-principles.md) and [design it twice](sdlc-define/references/design-it-twice.md)
-  - [`domain-modeling`](domain-modeling/SKILL.md), still its own skill
+* Thank you to [Matt Pocock](https://github.com/mattpocock), whose [skills](https://github.com/mattpocock/skills) gave me three starting points:
+  * `grilling`, now the [interview technique](sdlc/references/grilling.md)
+  * `codebase-design`, now the [vocabulary](sdlc/references/vocabulary.md), [design principles](sdlc/references/design-principles.md) and [design it twice](sdlc-define/references/design-it-twice.md)
+  * [`domain-modeling`](domain-modeling/SKILL.md), still its own skill
 
 ## License
 
